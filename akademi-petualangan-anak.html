@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Akademi Petualangan Anak — Belajar Seru Usia 5–15 Tahun</title>
+  <style>
+    /* 100% Zero-dependency CSS — works OFFLINE (Airplane Mode) & ONLINE */
+    :root {
+      --bg: #fffaf2;
+      --card: #ffffff;
+      --soft: #f5efe4;
+      --border: #e6dccb;
+      --text: #22201c;
+      --muted: #6b6458;
+      --primary: #0f766e;
+      --primary-fg: #ffffff;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --amber-text: #92400e;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --red: #b91c1c;
+      --red-soft: #fee2e2;
+      --blue: #1d4ed8;
+      --blue-soft: #dbeafe;
+      --purple: #6d28d9;
+      --purple-soft: #ede9fe;
+      --pink: #be185d;
+      --pink-soft: #fce7f3;
+      --shadow: 0 2px 10px -2px rgba(34, 32, 28, 0.08);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #14171a;
+        --card: #1d2227;
+        --soft: #252c33;
+        --border: #323b44;
+        --text: #f3f1ed;
+        --muted: #a6adb6;
+        --primary: #14b8a6;
+        --primary-fg: #081c19;
+        --amber: #fbbf24;
+        --amber-soft: #3a2f12;
+        --amber-text: #fde68a;
+        --green: #4ade80;
+        --green-soft: #133120;
+        --red: #f87171;
+        --red-soft: #3b1919;
+        --blue: #60a5fa;
+        --blue-soft: #162944;
+        --purple: #a78bfa;
+        --purple-soft: #281f45;
+        --pink: #f472b6;
+        --pink-soft: #3d182b;
+        --shadow: 0 4px 16px -4px rgba(0, 0, 0, 0.45);
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      max-width: 100%;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    button, input, select {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+      max-width: 100%;
+      min-width: 0;
+    }
+    button { cursor: pointer; background: transparent; border: none; padding: 0; }
+    .hidden { display: none !important; }
+
+    .container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 12px 36px;
+    }
+    @media (min-width: 640px) {
+      .container { padding: 20px 22px 48px; }
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .logo {
+      width: 40px; height: 40px;
+      border-radius: 12px;
+      background: var(--primary);
+      color: var(--primary-fg);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+      box-shadow: var(--shadow);
+    }
+    .brand h1 { font-size: 18px; font-weight: 800; line-height: 1.2; }
+    .brand p { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .status-pills { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* Profile Switcher */
+    .profiles {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .profile-btn {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 8px;
+      text-align: center;
+      transition: border-color 0.15s, background 0.15s, transform 0.1s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    .profile-btn:active { transform: scale(0.98); }
+    .profile-btn.active {
+      border-color: var(--primary);
+      background: var(--soft);
+    }
+    .profile-emoji { font-size: 22px; line-height: 1.1; }
+    .profile-name { font-size: 13px; font-weight: 800; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .profile-age { font-size: 11px; color: var(--muted); }
+
+    /* Nav Tabs (2x2 on mobile, 4 cols on desktop — no swipe!) */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    @media (min-width: 640px) {
+      .tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .tab-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 8px;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+      box-shadow: var(--shadow);
+    }
+
+    /* Cards & Helpers */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+    .stack > * + * { margin-top: 12px; }
+    .progress-bar {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--soft);
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--soft);
+      color: var(--text);
+      transition: opacity 0.15s, transform 0.1s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+    .btn-amber {
+      background: var(--amber-soft);
+      color: var(--amber-text);
+      border-color: var(--amber);
+    }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+
+    /* Story Grid */
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 640px) {
+      .story-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 900px) {
+      .story-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    .story-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.15s, transform 0.12s;
+      width: 100%;
+    }
+    .story-card:hover { border-color: var(--primary); transform: translateY(-1px); }
+    .story-card.done { border-color: var(--green); }
+    .story-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .story-icon { font-size: 32px; line-height: 1; }
+    .story-title { font-size: 15px; font-weight: 800; line-height: 1.3; margin-top: 6px; }
+    .story-sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .story-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* Skill Badges Colors */
+    .c-brain { background: var(--blue-soft); color: var(--blue); }
+    .c-emotion { background: var(--amber-soft); color: var(--amber-text); }
+    .c-brave { background: var(--red-soft); color: var(--red); }
+    .c-money { background: var(--green-soft); color: var(--green); }
+    .c-talk { background: var(--purple-soft); color: var(--purple); }
+    .c-create { background: var(--pink-soft); color: var(--pink); }
+
+    /* Story Reader View */
+    .reader-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .story-body {
+      font-size: 16px;
+      line-height: 1.75;
+      color: var(--text);
+    }
+    .story-body p + p { margin-top: 12px; }
+    .callout {
+      border-radius: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      background: var(--soft);
+    }
+    .callout-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 4px;
+    }
+    .quiz-opt {
+      width: 100%;
+      text-align: left;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--card);
+      font-size: 14px;
+      font-weight: 600;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.correct { border-color: var(--green); background: var(--green-soft); color: var(--green); }
+    .quiz-opt.wrong { border-color: var(--red); background: var(--red-soft); color: var(--red); }
+
+    /* Mini-Games Grid */
+    .games-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 720px) {
+      .games-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .emoji-board {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px;
+      border-radius: 14px;
+      background: var(--soft);
+      font-size: 32px;
+      min-height: 76px;
+      align-items: center;
+    }
+    .mem-choices {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .mem-btn {
+      font-size: 28px;
+      padding: 10px 4px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--card);
+    }
+    .mem-btn.selected { border-color: var(--primary); background: var(--soft); }
+
+    .jar-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .jar-box {
+      border-radius: 12px;
+      padding: 10px 6px;
+      background: var(--soft);
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+    .jar-val { font-size: 16px; font-weight: 800; margin-top: 2px; }
+    .jar-label { font-size: 11px; color: var(--muted); font-weight: 700; }
+
+    /* Badges Grid */
+    .badge-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (min-width: 640px) {
+      .badge-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    .trophy-card {
+      border-radius: 14px;
+      padding: 14px 10px;
+      text-align: center;
+      border: 1px solid var(--border);
+      background: var(--card);
+    }
+    .trophy-card.locked { opacity: 0.45; }
+    .trophy-emoji { font-size: 32px; line-height: 1.1; }
+    .trophy-name { font-size: 13px; font-weight: 800; margin-top: 6px; }
+    .trophy-desc { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--primary);
+      color: var(--primary-fg);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: var(--shadow);
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      max-width: calc(100% - 24px);
+      text-align: center;
+    }
+    .input-text {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+    }
+    .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .between { justify-content: space-between; }
+    .muted { color: var(--muted); font-size: 12px; }
+  </style>
+</head>
+<body>
+  <!-- MAIN APP -->
+  <div id="app-shell" class="container">
+    <header class="header">
+      <div class="brand">
+        <div class="logo">🚀</div>
+        <div>
+          <h1>Akademi Petualangan Anak</h1>
+          <p>Belajar Seru Pengganti Game • Usia 5–15 Tahun • 100% Offline</p>
+        </div>
+      </div>
+      <div class="status-pills">
+        <span class="pill">⭐ <span id="hdr-stars">0</span> Bintang</span>
+        <span class="pill">🏆 <span id="hdr-level">Lv.1</span></span>
+      </div>
+    </header>
+
+    <!-- Switcher Profil Anak -->
+    <div class="profiles" role="group" aria-label="Pilih Profil Anak">
+      <button type="button" class="profile-btn active" data-profile="p1">
+        <span class="profile-emoji">👧</span>
+        <span class="profile-name" id="pname-p1">Adik</span>
+        <span class="profile-age">5–7 Tahun</span>
+      </button>
+      <button type="button" class="profile-btn" data-profile="p2">
+        <span class="profile-emoji">👦</span>
+        <span class="profile-name" id="pname-p2">Kakak</span>
+        <span class="profile-age">8–11 Tahun</span>
+      </button>
+      <button type="button" class="profile-btn" data-profile="p3">
+        <span class="profile-emoji">🧑</span>
+        <span class="profile-name" id="pname-p3">Remaja</span>
+        <span class="profile-age">12–15 Tahun</span>
+      </button>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="tabs" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="stories">📖 Cerita</button>
+      <button type="button" class="tab-btn" data-tab="games">🎮 Mini-Game</button>
+      <button type="button" class="tab-btn" data-tab="badges">🏆 Lencana</button>
+      <button type="button" class="tab-btn" data-tab="parents">👨‍👩‍👧 Orang Tua</button>
+    </nav>
+
+    <!-- TAB 1: CERITA PETUALANGAN -->
+    <section id="tab-stories" class="stack">
+      <div class="card">
+        <div class="row between">
+          <div>
+            <div style="font-size:14px; font-weight:800;" id="welcome-title">Halo Penjelajah Cilik!</div>
+            <div class="muted" id="welcome-sub">Selesaikan cerita, jawab kuis, &amp; lakukan misi dunia nyata untuk dapat ⭐!</div>
+          </div>
+          <span class="badge c-money" id="progress-pill">0/6 Cerita</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="level-bar" style="width:0%"></div></div>
+      </div>
+
+      <div id="story-grid" class="story-grid"></div>
+    </section>
+
+    <!-- TAB 2: MINI-GAME PENGGANTI GAME HP -->
+    <section id="tab-games" class="hidden stack">
+      <div class="card">
+        <h2 style="font-size:16px; font-weight:800;">🎮 Mini-Game Latih Otak &amp; Uang</h2>
+        <p class="muted" style="margin-top:2px;">Main sebentar 3 menit sambil melatih ingatan tajam dan kebiasaan menabung! Setiap menang dapat +10 ⭐.</p>
+      </div>
+
+      <div class="games-grid">
+        <!-- Mini Game 1: Memory Detective -->
+        <div class="card stack">
+          <div>
+            <span class="badge c-brain">🧠 Latihan Ingatan Detektif</span>
+            <h3 style="font-size:15px; font-weight:800; margin-top:6px;">Ingat Benda Rahasia!</h3>
+            <p class="muted">Terinspirasi dari <em>The Complete Guide to Memory</em>. Hafalkan benda yang muncul dalam 4 detik, lalu pilih lagi!</p>
+          </div>
+          <div id="mem-board" class="emoji-board">Tekan Mulai!</div>
+          <div id="mem-choices" class="mem-choices hidden"></div>
+          <div id="mem-feedback" style="font-size:13px; font-weight:700; text-align:center;"></div>
+          <div class="row between">
+            <button type="button" id="mem-start-btn" class="btn btn-primary">Mulai Tantangan</button>
+            <span class="muted">Skor: <strong id="mem-score">0</strong></span>
+          </div>
+        </div>
+
+        <!-- Mini Game 2: Money Jars Simulation -->
+        <div class="card stack">
+          <div>
+            <span class="badge c-money">💰 Simulasi 3 Celengan</span>
+            <h3 style="font-size:15px; font-weight:800; margin-top:6px;">Atur Uang Jajan Rp10.000</h3>
+            <p class="muted">Terinspirasi dari <em>The Opposite of Spoiled</em>. Bagi uang jajan ke 3 celengan: <strong>Tabung</strong>, <strong>Belanja</strong>, dan <strong>Berbagi</strong>!</p>
+          </div>
+          <div class="jar-grid">
+            <div class="jar-box">
+              <div class="jar-label">🐷 Tabung</div>
+              <div class="jar-val" id="jar-save">Rp0</div>
+            </div>
+            <div class="jar-box">
+              <div class="jar-label">🍦 Belanja</div>
+              <div class="jar-val" id="jar-spend">Rp0</div>
+            </div>
+            <div class="jar-box">
+              <div class="jar-label">❤️ Berbagi</div>
+              <div class="jar-val" id="jar-give">Rp0</div>
+            </div>
+          </div>
+          <div class="muted" style="text-align:center;">Sisa uang belum dibagi: <strong id="jar-left">Rp10.000</strong></div>
+          <div class="row" style="justify-content:center;">
+            <button type="button" class="btn btn-sm" data-jar="save">+Rp2.000 Tabung</button>
+            <button type="button" class="btn btn-sm" data-jar="spend">+Rp2.000 Belanja</button>
+            <button type="button" class="btn btn-sm" data-jar="give">+Rp2.000 Berbagi</button>
+          </div>
+          <div id="jar-feedback" style="font-size:13px; font-weight:700; text-align:center;"></div>
+          <div class="row between">
+            <button type="button" id="jar-check-btn" class="btn btn-primary">Cek Pilihanku</button>
+            <button type="button" id="jar-reset-btn" class="btn btn-sm">Ulangi</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: LENCANA & PRESTASI -->
+    <section id="tab-badges" class="hidden stack">
+      <div class="card">
+        <h2 style="font-size:16px; font-weight:800;">🏆 Koleksi Lencana (<span id="badge-owner">Adik</span>)</h2>
+        <p class="muted" style="margin-top:2px;">Selesaikan cerita &amp; misi dunia nyata untuk membuka semua 6 lencana pahlawan!</p>
+      </div>
+      <div id="badge-grid" class="badge-grid"></div>
+    </section>
+
+    <!-- TAB 4: POJOK ORANG TUA -->
+    <section id="tab-parents" class="hidden stack">
+      <div class="card stack">
+        <div>
+          <h2 style="font-size:16px; font-weight:800;">👨‍👩‍👧 Pojok Orang Tua (Panduan 5 Menit)</h2>
+          <p class="muted" style="margin-top:3px;">Semua cerita di aplikasi ini diadaptasi ramah anak dari buku-buku terlaris lintas koleksi <strong>F15 Library</strong> (<em>Mind &amp; Behavior, Personal Growth, Parenting, Finance, &amp; Communication</em>).</p>
+        </div>
+        <div class="callout">
+          <div class="callout-title" style="color:var(--primary);">💡 Cara Mengalihkan Anak dari Game HP Tanpa Marah</div>
+          <ol style="padding-left:18px; margin-top:4px; font-size:13px; line-height:1.7;">
+            <li><strong>Aturan "Misi Dulu, Game Nanti":</strong> 1 cerita + 1 misi dunia nyata (total 7 menit) membuka waktu santai bersama keluarga.</li>
+            <li><strong>Untuk Adik (5 tahun):</strong> Gunakan tombol <strong>"🔊 Bacakan"</strong> atau bacakan dengan suara lucu sambil duduk bersebelahan.</li>
+            <li><strong>Untuk Kakak (10 tahun):</strong> Biarkan dia membaca sendiri, lalu tanyakan malam harinya: <em>"Misi dunia nyata apa yang paling seru hari ini?"</em></li>
+            <li><strong>Konsisten 1 cerita/hari:</strong> Jauh lebih ampuh daripada memaksa 5 cerita sekaligus.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="card stack">
+        <h3 style="font-size:15px; font-weight:800;">✏️ Ubah Nama Profil Anak</h3>
+        <div class="row" style="gap:10px;">
+          <div style="flex:1; min-width:130px;">
+            <label class="muted" for="edit-p1">Profil 5–7 Tahun</label>
+            <input id="edit-p1" class="input-text" type="text" placeholder="Adik" />
+          </div>
+          <div style="flex:1; min-width:130px;">
+            <label class="muted" for="edit-p2">Profil 8–11 Tahun</label>
+            <input id="edit-p2" class="input-text" type="text" placeholder="Kakak" />
+          </div>
+          <div style="flex:1; min-width:130px;">
+            <label class="muted" for="edit-p3">Profil 12–15 Tahun</label>
+            <input id="edit-p3" class="input-text" type="text" placeholder="Remaja" />
+          </div>
+        </div>
+        <div class="row">
+          <button type="button" id="save-names-btn" class="btn btn-primary">Simpan Nama</button>
+          <button type="button" id="export-btn" class="btn">Backup Data (.json)</button>
+          <label class="btn" style="cursor:pointer;">
+            Impor Backup
+            <input id="import-input" type="file" accept=".json" class="hidden" />
+          </label>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size:14px; font-weight:800;">📤 Bebas Dibagikan &amp; 100% Offline</h3>
+        <p class="muted" style="margin-top:4px;">File tunggal ini tidak memakai iklan, tidak melacak data, dan bisa dibuka langsung di HP/tablet lain tanpa kuota internet. Semua bintang dan progres tersimpan aman di perangkat masing-masing.</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- STORY READER VIEW (In-flow full page — reliable on all Android/iOS browsers) -->
+  <div id="reader-view" class="container hidden">
+    <div class="reader-bar">
+      <button type="button" id="reader-back-btn" class="btn btn-primary">← Kembali</button>
+      <div class="row">
+        <button type="button" id="tts-btn" class="btn btn-amber">🔊 Bacakan</button>
+      </div>
+    </div>
+
+    <div class="card stack">
+      <div>
+        <div class="row" style="margin-bottom:6px;">
+          <span id="rd-badge" class="badge"></span>
+          <span class="muted" id="rd-source"></span>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span id="rd-icon" style="font-size:38px; line-height:1;"></span>
+          <h2 id="rd-title" style="font-size:20px; font-weight:800; line-height:1.25;"></h2>
+        </div>
+      </div>
+
+      <div id="rd-body" class="story-body"></div>
+
+      <div class="callout" style="background:var(--amber-soft); border-color:var(--amber);">
+        <div class="callout-title" style="color:var(--amber-text);">💡 Pesan Emas</div>
+        <div id="rd-lesson" style="font-size:14px; font-weight:700;"></div>
+      </div>
+
+      <!-- Interactive Quiz -->
+      <div class="stack" style="padding-top:6px; border-top:1px solid var(--border);">
+        <div style="font-size:14px; font-weight:800;">❓ Kuis Tebak Seru (+10 ⭐)</div>
+        <div id="rd-quiz-q" style="font-size:14px; font-weight:600;"></div>
+        <div id="rd-quiz-opts" class="stack"></div>
+        <div id="rd-quiz-feedback" style="font-size:13px; font-weight:700;"></div>
+      </div>
+
+      <!-- Real World Mission -->
+      <div class="callout" style="background:var(--green-soft); border-color:var(--green);">
+        <div class="callout-title" style="color:var(--green);">🏡 Misi Dunia Nyata — Lepas HP! (+15 ⭐)</div>
+        <div id="rd-mission" style="font-size:14px; font-weight:600; margin-bottom:8px;"></div>
+        <button type="button" id="rd-mission-btn" class="btn btn-primary">Aku Sudah Melakukan Misinya! (+15 ⭐)</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // =========================================================================
+    // DATA: 6 SKILL SUPERPOWER & 18 CERITA PETUALANGAN (3 LEVEL USIA x 6 SKILL)
+    // =========================================================================
+    const SKILLS = {
+      brain:   { name: "Otak & Fokus", icon: "🧠", cls: "c-brain", badge: "Detektif Otak", desc: "Selesaikan cerita Otak & Fokus" },
+      emotion: { name: "Emosi & Hati", icon: "💛", cls: "c-emotion", badge: "Penjaga Emosi", desc: "Selesaikan cerita Emosi & Hati" },
+      brave:   { name: "Berani & Gigih", icon: "🦁", cls: "c-brave", badge: "Pahlawan Berani", desc: "Selesaikan cerita Berani & Gigih" },
+      money:   { name: "Uang & Bijak", icon: "💰", cls: "c-money", badge: "Kapten Tabungan", desc: "Selesaikan cerita Uang & Bijak" },
+      talk:    { name: "Bicara & Teman", icon: "🗣️", cls: "c-talk", badge: "Sahabat Hebat", desc: "Selesaikan cerita Bicara & Teman" },
+      create:  { name: "Imajinasi & Alam", icon: "✨", cls: "c-create", badge: "Penemu Kreatif", desc: "Selesaikan cerita Imajinasi & Alam" }
+    };
+
+    const STORIES = [
+      // ===================== LEVEL 1: 5–7 TAHUN (p1) =====================
+      {
+        id: "p1-emotion", level: "p1", skill: "emotion", icon: "🎈",
+        title: "Bubu & Balon Amarah",
+        source: "Adaptasi: How to Untie a Balloon",
+        paragraphs: [
+          "Suatu sore, menara balok milik Bubu si Beruang rubuh disenggol adiknya. Wajah Bubu langsung memerah! Rasanya seperti ada balon besar di perutnya yang mau MELETUS.",
+          "Ibu Beruang datang sambil tersenyum lembut. 'Bubu, sebelum berteriak, yuk kita lepas angin balonnya pelan-pelan.'",
+          "Bubu menarik napas lewat hidung seperti mencium bunga… lalu mengembuskannya pelan seperti meniup lilin ulang tahun. Satu, dua, tiga kali! Balon marahnya mengecil, lalu Bubu bisa bilang dengan tenang, 'Adik, lain kali hati-hati ya, kita bangun lagi bareng!'"
+        ],
+        lesson: "Saat marah seperti balon penuh angin, tarik napas pelan 3 kali dulu sebelum bicara!",
+        q: "Apa yang harus dilakukan Bubu saat marah hampir meledak?",
+        opts: [
+          "Berteriak sekeras-kerasnya kepada adiknya",
+          "Tarik napas pelan 3 kali seperti mencium bunga dan meniup lilin",
+          "Melempar semua balok mainannya"
+        ],
+        ans: 1,
+        explain: "Pintar sekali! Napas pelan membantu hati jadi tenang sehingga kita bisa bicara baik-baik.",
+        mission: "Coba lakukan 3 kali 'Napas Bunga & Lilin' bersama ayah atau ibu sekarang!"
+      },
+      {
+        id: "p1-brain", level: "p1", skill: "brain", icon: "🐢",
+        title: "Kiko & Lampu Layar Ajaib",
+        source: "Adaptasi: Your Stone Age Brain in the Screen Age",
+        paragraphs: [
+          "Kiko si Kura-kura punya mata yang suka sekali melihat cahaya layar HP. Tapi kalau terlalu lama menatap layar, mata Kiko jadi lelah dan kepalanya lupa cara bermain.",
+          "Kakek Burung Hantu berkata, 'Otak kita itu seperti tanaman bunga. Layar boleh dilihat sebentar, tapi otak paling cepat tumbuh kalau kita bermain di luar, menggambar, dan mendengarkan cerita!'",
+          "Sejak hari itu, Kiko menaruh HP saat bunyi alarm. Dia pun menemukan banyak hal seru: menyusun puzzle, melihat semut berbaris, dan tidur nyenyak setiap malam!"
+        ],
+        lesson: "Otak anak makin pintar saat banyak bergerak, bermain nyata, dan cukup istirahat dari layar!",
+        q: "Mana yang bikin otak Kiko tumbuh paling sehat dan cerdas?",
+        opts: [
+          "Menonton HP terus sampai malam",
+          "Bermain nyata, menggambar, dan mendengar cerita setelah waktu layar selesai",
+          "Tidak pernah mau tidur siang"
+        ],
+        ans: 1,
+        explain: "Hebat! Otak kita paling senang belajar dari dunia nyata dan tidur yang cukup.",
+        mission: "Simpan HP selama 15 menit, lalu cari 3 benda bulat yang ada di rumahmu!"
+      },
+      {
+        id: "p1-brave", level: "p1", skill: "brave", icon: "🐣",
+        title: "Cici Berani Mencoba",
+        source: "Adaptasi: Brave, Not Perfect",
+        paragraphs: [
+          "Cici si Anak Ayam ingin sekali belajar melompati genangan air. Tapi dia takut gagal dan bajunya kotor. 'Bagaimana kalau aku jatuh?' bisiknya pelan.",
+          "Ayah Ayam menepuk bahunya. 'Tidak ada yang langsung sempurna di percobaan pertama! Berani mencoba itu jauh lebih hebat daripada takut salah.'",
+          "Cici menarik napas dan melompat. Plup! Percobaan pertama memang belum jauh, tapi dia tertawa senang. Di percobaan ketiga, Cici berhasil melompat jauh sekali!"
+        ],
+        lesson: "Tidak apa-apa salah saat belajar — yang penting berani mencoba lagi!",
+        q: "Kalau gagal di percobaan pertama, apa yang dilakukan Cici?",
+        opts: [
+          "Menangis dan berhenti mencoba selamanya",
+          "Berani mencoba lagi dengan senyum",
+          "Marah kepada genangan airnya"
+        ],
+        ans: 1,
+        explain: "Benar! Setiap kali mencoba lagi, kita justru makin jago.",
+        mission: "Coba 1 hal kecil sendiri hari ini (misal merapikan bantal atau mewarnai rapi) tanpa takut jelek!"
+      },
+      {
+        id: "p1-money", level: "p1", skill: "money", icon: "🐷",
+        title: "Tiga Celengan Mimi",
+        source: "Adaptasi: The Opposite of Spoiled",
+        paragraphs: [
+          "Mimi si Kelinci mendapat koin dari kakeknya. Dia ingin langsung membeli semua permen! Tapi Ibu Kelinci memberinya 3 toples lucu: toples Tabung, Belanja, dan Berbagi.",
+          "'Toples Tabung untuk impian besarmu, Belanja untuk jajan kecil hari ini, dan Berbagi untuk membantu teman yang membutuhkan,' kata Ibu.",
+          "Mimi senang sekali! Saat minggu depan ada boneka kelinci mungil, uang di toples Tabung Mimi sudah cukup — dan Mimi juga bisa berbagi kue kepada temannya!"
+        ],
+        lesson: "Membagi uang ke Tabung, Belanja, dan Berbagi membuat kita senang sekarang dan nanti!",
+        q: "Apa nama 3 toples uang milik Mimi?",
+        opts: [
+          "Jajan, Permen, dan Mainan",
+          "Tabung, Belanja, dan Berbagi",
+          "Tidur, Main, dan Nonton"
+        ],
+        ans: 1,
+        explain: "Keren! Kamu sudah tahu rahasia menabung sejak kecil.",
+        mission: "Ambil 1 koin/uang kecil di rumah (minta ayah/ibu), lalu masukkan ke celengan atau kotak tabungan!"
+      },
+      {
+        id: "p1-talk", level: "p1", skill: "talk", icon: "🦒",
+        title: "Bahasa Jerapah si Pipi",
+        source: "Adaptasi: Nonviolent Communication",
+        paragraphs: [
+          "Di taman bermain, ada dua cara bicara: suara Serigala yang suka berteriak 'Kamu nakal!', dan suara Jerapah yang berleher tinggi serta berhati lembut.",
+          "Waktu bola Pipi terlempar jauh, Pipi memilih suara Jerapah. Dia bilang dengan sopan, 'Aku sedih karena bolaku hilang. Boleh bantu aku mencarinya?'",
+          "Teman-temannya langsung mau membantu! Bola Pipi cepat ketemu, dan mereka kembali bermain bersama dengan gembira."
+        ],
+        lesson: "Gunakan suara lembut untuk menceritakan perasaanmu — semua orang akan lebih senang membantu!",
+        q: "Kalimat mana yang memakai 'Bahasa Jerapah' yang lembut?",
+        opts: [
+          "Kamu jelek banget sih!",
+          "Aku sedih mainanku rusak, bisa bantu perbaiki bareng?",
+          "Pergi sana!"
+        ],
+        ans: 1,
+        explain: "Yeay! Bicara lembut membuat teman makin sayang dan mau menolong kita.",
+        mission: "Ucapkan 'Terima kasih' dan 'Tolong' dengan senyum manis kepada 2 orang di rumah hari ini!"
+      },
+      {
+        id: "p1-create", level: "p1", skill: "create", icon: "🍃",
+        title: "Petualangan Awan & Daun",
+        source: "Adaptasi: How to Raise a Wild Child",
+        paragraphs: [
+          "Dodi si Anak Rusa bosan di dalam kamar. Ayah mengajaknya duduk sebentar di teras untuk melihat langit dan pohon.",
+          "'Lihat awan itu!' seru Dodi. 'Bentuknya seperti gajah terbang!' Lalu ia menemukan daun hijau yang punya garis-garis indah seperti jalan raya semut.",
+          "Ternyata dunia nyata penuh dengan keajaiban yang lebih seru daripada layar kotak!"
+        ],
+        lesson: "Dunia di luar sana penuh bentuk, suara, dan cerita seru kalau kita mau melihat lebih dekat!",
+        q: "Apa yang ditemukan Dodi saat melihat langit dan pohon?",
+        opts: [
+          "Awan berbentuk gajah dan daun indah seperti jalan semut",
+          "Tidak ada apa-apa yang menarik",
+          "Game baru di dalam daun"
+        ],
+        ans: 0,
+        explain: "Bagus sekali! Imajinasimu makin hebat saat suka mengamati alam.",
+        mission: "Pergi ke jendela atau halaman selama 2 menit, lalu tebak 1 bentuk awan atau daun yang unik!"
+      },
+
+      // ===================== LEVEL 2: 8–11 TAHUN (p2) =====================
+      {
+        id: "p2-brain", level: "p2", skill: "brain", icon: "🕵️",
+        title: "Rahasia Otak Detektif",
+        source: "Adaptasi: The Complete Guide to Memory",
+        paragraphs: [
+          "Raka sering lupa isi pelajaran yang baru saja dibaca 10 menit lalu. Dia mengira otaknya tidak pintar. Tapi sang Guru Detektif tertawa ramah, 'Otakmu tidak pelupa, Raka — kamu cuma belum memakai teknik Jembatan Gambar!'",
+          "Caranya gampang: daripada menghafal kata kering, ubah setiap fakta menjadi gambar lucu di dalam kepala. Misalnya, untuk mengingat 3 kata: *apel, sepatu, bulan*, bayangkan sepatu raksasa menendang apel sampai ke bulan!",
+          "Semakin aneh dan lucu gambarnya, semakin kuat otak mengingatnya. Saat ulangan esok hari, semua jawabannya langsung muncul seperti film!"
+        ],
+        lesson: "Ingatan tajam bukan bakat lahir — ubah fakta jadi gambar cerita lucu supaya otakmu langsung ingat!",
+        q: "Cara terbaik agar cepat mengingat daftar pelajaran adalah...",
+        opts: [
+          "Membaca ulang pelan-pelan sambil mengantuk",
+          "Mengubah kata menjadi gambar/cerita lucu di kepala",
+          "Menunggu keesokan paginya baru dibuka"
+        ],
+        ans: 1,
+        explain: "Tepat! Otak manusia jauh lebih mudah mengingat gambar unik daripada tulisan datar.",
+        mission: "Buka tab 'Mini-Game' di aplikasi ini dan selesaikan 1 ronde Latihan Ingatan Detektif!"
+      },
+      {
+        id: "p2-emotion", level: "p2", skill: "emotion", icon: "🎧",
+        title: "Superpower Pendengar Hebat",
+        source: "Adaptasi: Just Listen & I Hear You",
+        paragraphs: [
+          "Teman sebangku Raka, bernama Dina, tampak murung karena kalah lomba menggambar. Kebanyakan anak langsung bilang, 'Ah, gitu aja sedih, besok juga menang!' — tapi itu justru bikin Dina makin diam.",
+          "Raka mencoba jurus rahasia: dia mendengarkan sampai Dina selesai cerita, lalu berkata, 'Pasti sedih banget ya sudah latihan lama tapi belum menang. Bagian mana yang paling bikin kamu kecewa?'",
+          "Tiba-tiba mata Dina berbinar. Dia merasa dimengerti! Hanya dengan mendengarkan tanpa menyela, Raka menjadi sahabat yang paling dipercaya di kelas."
+        ],
+        lesson: "Saat teman sedang sedih, dia tidak butuh nasihat cepat — dia butuh didengarkan dan dipahami dulu!",
+        q: "Mana balasan terbaik saat temanmu curhat karena kalah lomba?",
+        opts: [
+          "Gitu aja nangis, aku dulu lebih parah!",
+          "Pasti sedih ya sudah usaha keras. Mau cerita bagian yang paling berat?",
+          "Udah ah, jangan dipikirin lagi."
+        ],
+        ans: 1,
+        explain: "Jitu! Validasi perasaan membuat teman merasa aman dan tidak sendirian.",
+        mission: "Hari ini, saat adik, teman, atau orang tua cerita, dengarkan sampai selesai tanpa memotong kalimatnya!"
+      },
+      {
+        id: "p2-brave", level: "p2", skill: "brave", icon: "🧗",
+        title: "Kekuatan Kata 'Belum'",
+        source: "Adaptasi: Fostering Grit & Fail Fast, Fail Often",
+        paragraphs: [
+          "Saat mencoba bermain rubik, Bima gagal berkali-kali. Dia hampir melemparnya sambil berkata, 'Aku memang nggak bisa!'",
+          "Kakaknya menambahkan satu kata kecil yang ajaib: 'Bukan nggak bisa, Bima — tapi *BELUM* bisa!'",
+          "Kata *belum* mengingatkan otak bahwa setiap kesalahan hanyalah petunjuk cara yang salah, supaya percobaan berikutnya semakin dekat ke berhasil. Tiga minggu kemudian, Bima berhasil menyusun satu sisi rubik!"
+        ],
+        lesson: "Tambahkan kata 'BELUM' di setiap kalimat 'Aku nggak bisa' — otakmu akan terus mau belajar!",
+        q: "Kenapa kata 'BELUM' itu sangat kuat saat belajar hal baru?",
+        opts: [
+          "Karena berarti kita bisa menyerah sekarang",
+          "Karena otak diingatkan bahwa kita masih dalam proses menuju bisa",
+          "Karena tidak perlu berlatih lagi"
+        ],
+        ans: 1,
+        explain: "Mantap! Orang yang punya 'grit' (daya juang) selalu percaya latihan mengubah 'belum' menjadi 'bisa'.",
+        mission: "Tulis atau ucapkan 1 hal sulit yang ingin kamu kuasai dengan kalimat: 'Aku BELUM bisa ___, tapi aku sedang belajar!'"
+      },
+      {
+        id: "p2-money", level: "p2", skill: "money", icon: "🛒",
+        title: "Jebakan Butuh vs Ingin",
+        source: "Adaptasi: Buy This, Not That & The Opposite of Spoiled",
+        paragraphs: [
+          "Setiap kali lewat toko, selalu ada barang keren yang memanggil: 'Beli aku!'. Padahal tidak semua barang yang kita sukai benar-benar kita butuhkan.",
+          "Aturan Detektif Uang sangat simpel: sebelum membeli sesuatu dari uang jajan, tunggu dulu 24 jam (besok) dan tanya 2 hal: 'Ini *BUTUH* atau cuma *INGIN*?' dan 'Apakah 1 minggu lagi aku masih senang memakainya?'",
+          "Dengan aturan ini, Raka tidak lagi kehabisan uang jajan di hari Rabu — malah tabungannya penuh untuk membeli sepeda impian!"
+        ],
+        lesson: "Tanyakan 'Butuh atau Ingin?' sebelum belanja — uangmu akan selalu cukup untuk hal yang benar-benar keren!",
+        q: "Apa yang sebaiknya kamu lakukan sebelum membeli mainan yang tiba-tiba bikin tergoda?",
+        opts: [
+          "Langsung beli sekarang takut keburu habis",
+          "Tunggu dulu besok dan cek apakah itu butuh atau cuma ingin",
+          "Pinjam uang semua teman untuk beli"
+        ],
+        ans: 1,
+        explain: "Cerdas sekali! Jeda 24 jam adalah senjata rahasia supaya tidak menyesal setelah belanja.",
+        mission: "Mainkan 'Simulasi 3 Celengan Rp10.000' di tab Mini-Game untuk melatih insting menabungmu!"
+      },
+      {
+        id: "p2-talk", level: "p2", skill: "talk", icon: "🤝",
+        title: "Kunci Berteman Tanpa Sok Keren",
+        source: "Adaptasi: How to Win Friends and Influence People",
+        paragraphs: [
+          "Banyak anak mengira cara punya banyak teman adalah pamer barang mahal atau cerita betapa hebatnya diri sendiri. Anehnya, orang justru cepat bosan mendengarnya!",
+          "Dale Carnegie menemukan rahasia yang jauh lebih hebat: *ingat nama temanmu*, *puji hal baik yang nyata*, dan *ajukan pertanyaan tentang hobi mereka*.",
+          "Saat kamu benar-benar tertarik pada cerita orang lain, kamu tidak perlu berusaha keras terlihat keren — mereka sendiri yang akan senang mengajakmu bermain!"
+        ],
+        lesson: "Cara tercepat punya banyak teman adalah menjadi pendengar ramah yang ingat nama dan peduli pada cerita mereka!",
+        q: "Apa trik terbaik supaya teman baru cepat nyaman ngobrol denganmu?",
+        opts: [
+          "Cerita terus tentang semua mainan mahalmu",
+          "Ingat namanya, tersenyum, dan tanya apa hobi yang dia suka",
+          "Diam saja sampai dia mulai bicara duluan"
+        ],
+        ans: 1,
+        explain: "Keren! Setiap orang suka merasa diperhatikan dan dihargai.",
+        mission: "Ajukan 1 pertanyaan tentang hobi atau kegiatan favorit kepada 1 teman atau anggota keluarga hari ini!"
+      },
+      {
+        id: "p2-create", level: "p2", skill: "create", icon: "💡",
+        title: "Gudang Ide 10 Kali Sehari",
+        source: "Adaptasi: Ideas Are Your Only Currency & The Playful Way",
+        paragraphs: [
+          "Di masa depan, bukan hanya orang yang pintar menghafal yang hebat — tapi orang yang punya *ide kreatif*. Kabar baiknya, imajinasi itu seperti otot: makin sering dilatih, makin kuat!",
+          "Coba permainan 'Bagaimana Kalau?': *Bagaimana kalau sepatu bisa menyala saat hujan? Bagaimana kalau botol minum bisa mengingatkan kita minum air?*",
+          "Tidak ada ide yang terlalu konyol saat mulai! Dari 10 ide lucu, biasanya ada 1 ide jenius yang bisa membuat hidup banyak orang lebih mudah."
+        ],
+        lesson: "Latih otot imajinasimu setiap hari dengan pertanyaan ajaib: 'Bagaimana kalau...?'",
+        q: "Mengapa tidak boleh langsung menertawakan ide aneh saat mencari ide baru?",
+        opts: [
+          "Karena ide kreatif yang hebat sering berawal dari pertanyaan lucu dan berani",
+          "Karena semua ide pasti langsung laku dijual",
+          "Karena ide hanya boleh dari buku sekolah"
+        ],
+        ans: 0,
+        explain: "Brilian! Semua penemu besar mulai dari berani berimajinasi hal yang belum ada.",
+        mission: "Gambar atau tulis 1 ide penemuan masa depan versimu sendiri di secarik kertas (tanpa HP)!"
+      },
+
+      // ===================== LEVEL 3: 12–15 TAHUN (p3) =====================
+      {
+        id: "p3-brain", level: "p3", skill: "brain", icon: "🎯",
+        title: "Otak Zaman Batu vs Algoritma HP",
+        source: "Adaptasi: Your Stone Age Brain in the Screen Age & Critical Thinking",
+        paragraphs: [
+          "Aplikasi game dan video pendek dirancang oleh ribuan ahli supaya otakmu terus penasaran dan lupa waktu. Masalahnya, otak manusia masih bekerja seperti otak zaman dulu: gampang kaget dan ketagihan hadiah cepat (dopamin).",
+          "Berpikir kritis artinya **berhenti 5 detik** sebelum bereaksi: 'Apakah aku benar-benar ingin membuka aplikasi ini, atau cuma bosan sebentar?'",
+          "Remaja yang mampu mengendalikan layarnya (bukan dikendalikan layar) punya keuntungan besar: fokus lebih tajam, belajar 2× lebih cepat, dan pikiran jauh lebih tenang."
+        ],
+        lesson: "Siapa yang memegang kendali atas layar dan perhatiannya, dialah yang memegang kendali atas masa depannya!",
+        q: "Apa langkah pertama agar tidak mudah 'ketelan' scrolling HP berjam-jam?",
+        opts: [
+          "Berharap besok tiba-tiba malas main HP",
+          "Berhenti 5 detik dan tanya: 'Aku lagi butuh ini atau cuma bosan?'",
+          "Membuka lebih banyak tab supaya cepat bosan"
+        ],
+        ans: 1,
+        explain: "Tajam! Kesadaran 5 detik memutus kebiasaan otomatis yang digerakkan algoritma.",
+        mission: "Matikan notifikasi 1 aplikasi paling mengganggu di HP-mu selama 24 jam ke depan!"
+      },
+      {
+        id: "p3-emotion", level: "p3", skill: "emotion", icon: "⚖️",
+        title: "Beda Pendapat Tanpa Musuhan",
+        source: "Adaptasi: Conflict Resilience & I Respectfully Disagree",
+        paragraphs: [
+          "Di SMP dan SMA, kamu pasti sering berbeda pendapat — di tugas kelompok, grup chat, atau dengan orang tua. Banyak remaja memilih 2 ekstrem: meledak marah, atau diam memendam kesal.",
+          "Ada jalan ketiga yang jauh lebih dewasa: **pisahkan masalahnya dari orangnya**. Gunakan kalimat netral: 'Aku menghargai idemu, tapi aku khawatir soal waktunya. Gimana kalau kita cek opsi ini juga?'",
+          "Orang yang mampu berbeda pendapat dengan tenang langsung terlihat menonjol dan dipercaya sebagai pemimpin di lingkungannya."
+        ],
+        lesson: "Tujuan diskusi bukan menjatuhkan lawan, melainkan menemukan solusi terbaik bersama sambil menjaga pertemanan!",
+        q: "Kalimat mana yang paling dewasa saat tidak setuju dengan ketua kelompok?",
+        opts: [
+          "Idemu ribet banget, nggak bakal jalan!",
+          "Aku setuju tujuannya keren. Bagian jadwalnya boleh kita atur ulang biar semua sempat kerjakan?",
+          "Terserah deh (lalu mengeluh di belakang)"
+        ],
+        ans: 1,
+        explain: "Keren! Kamu menghargai orangnya sambil tetap tegas pada masalahnya.",
+        mission: "Di diskusi berikutnya, coba awali perbedaan pendapatmu dengan 1 hal positif yang kamu setujui dulu."
+      },
+      {
+        id: "p3-brave", level: "p3", skill: "brave", icon: "🛡️",
+        title: "Berani Bilang 'Tidak' Tanpa Merasa Bersalah",
+        source: "Adaptasi: The Art of Saying NO & How to Be Bold",
+        paragraphs: [
+          "Tekanan teman sebaya (*peer pressure*) itu nyata. Kadang kita takut bilang 'tidak' karena khawatir dianggap tidak asyik atau dijauhi.",
+          "Padahal, berkata *ya* pada hal yang merugikan dirimu sendiri (misal ikut menyontek, begadang tanpa arah, atau membuang uang) adalah cara tercepat kehilangan rasa hormat pada diri sendiri.",
+          "Menolak yang elegan itu singkat, jelas, dan sopan — tidak perlu alasan berbelit-belit: 'Makasih ajakannya, kali ini aku skip dulu ya. Besok kalau ada acara lain kabari lagi!'"
+        ],
+        lesson: "Teman sejati tetap menghormatimu saat kamu berani berkata 'tidak' demi kebaikan dirimu sendiri!",
+        q: "Bagaimana cara terbaik menolak ajakan teman yang kurang cocok?",
+        opts: [
+          "Mengarang alasan panjang yang penuh kebohongan",
+          "Menolak dengan sopan, jelas, dan singkat tanpa perlu marah",
+          "Ikut terpaksa supaya tidak dibilang cupu"
+        ],
+        ans: 1,
+        explain: "Mantap! Kejelasan dan sopan santun jauh lebih dihormati daripada ikut-ikutan karena takut.",
+        mission: "Siapkan 1 kalimat penolakan sopan versimu sendiri untuk situasi yang sering membuatmu tidak nyaman."
+      },
+      {
+        id: "p3-money", level: "p3", skill: "money", icon: "📈",
+        title: "Aturan Main Uang yang Jarang Diajarkan Sekolah",
+        source: "Adaptasi: Money & Buy This, Not That",
+        paragraphs: [
+          "Di usia 12–15 tahun, kamu mulai pegang uang jajan lebih besar. Kebiasaanmu memperlakukan uang Rp20.000 sekarang akan sangat menentukan caramu mengelola uang jutaan nanti!",
+          "Tiga hukum emas uang sejak remaja: (1) **Sisihkan dulu** sebelum jajan, bukan menabung sisanya; (2) **Waspadai beli karena gengsi** (ikut tren demi kelihatan kaya); (3) **Investasikan juga pada skill** (buku, kursus, alat berkarya).",
+          "Uang paling berharga bukan yang dipakai pamer hari ini, melainkan yang memberimu kebebasan memilih masa depan."
+        ],
+        lesson: "Menabung dari awal (sisihkan dulu, bukan sisa) adalah kebiasaan kecil yang efeknya raksasa di masa depan!",
+        q: "Urutan mana yang benar saat menerima uang jajan mingguan?",
+        opts: [
+          "Jajan sepuasnya dulu, kalau ada sisa baru ditabung",
+          "Sisihkan sebagian untuk tabungan/berbagi dulu, sisanya baru untuk jajan",
+          "Habiskan untuk barang tren supaya ikut teman"
+        ],
+        ans: 1,
+        explain: "Luar biasa! Kamu sudah memahami prinsip 'Pay Yourself First' lebih cepat dari banyak orang dewasa!",
+        mission: "Catat di kertas: berapa % dari uang jajan minggu ini yang mau kamu sisihkan ke tabungan?"
+      },
+      {
+        id: "p3-talk", level: "p3", skill: "talk", icon: "🎤",
+        title: "Presentasi 3 Menit yang Langsung Kena",
+        source: "Adaptasi: The 3-Minute Rule & The Art of Explanation",
+        paragraphs: [
+          "Banyak presentasi sekolah membosankan bukan karena topiknya jelek, tapi karena terlalu panjang berputar-putar dan slide penuh teks kecil.",
+          "Aturan 3 menit: **Tentukan 1 kalimat inti** dulu! Jika teman sekelas hanya boleh mengingat *satu* hal dari presentasimu besok pagi, kalimat apa itu?",
+          "Gunakan struktur sederhana: (1) Pembuka menarik/cerita 20 detik → (2) Maksimal 3 poin utama → (3) Penutup singkat yang jelas."
+        ],
+        lesson: "Pembicara hebat bukan yang paling lama di panggung, melainkan yang paling jernih dalam menyampaikan 1 ide utama!",
+        q: "Apa kesalahan paling sering saat remaja membuat slide presentasi?",
+        opts: [
+          "Memakai terlalu sedikit teks",
+          "Menulis seluruh paragraf di slide lalu membacanya kata demi kata",
+          "Menyiapkan 1 cerita pendek di awal"
+        ],
+        ans: 1,
+        explain: "Betul! Slide itu pendamping visual — bukan skrip untuk dibaca seperti koran.",
+        mission: "Pilih 1 topik pelajaran, lalu coba jelaskan intinya dengan suara lantang dalam waktu 60 detik saja!"
+      },
+      {
+        id: "p3-create", level: "p3", skill: "create", icon: "🔭",
+        title: "Melihat Apa yang Luput dari Orang Lain",
+        source: "Adaptasi: Non-Obvious Thinking & Ideas Are Your Only Currency",
+        paragraphs: [
+          "Dunia penuh dengan masalah kecil di sekitar kita: antrean kantin panjang, buku catatan berantakan, jadwal belajar sering bentrok. Orang biasa cuma mengeluh — pemikir kreatif bertanya: *'Bisa nggak ini dibuat lebih simpel?'*",
+          "Cobalah biasakan menulis **'Catatan Ide & Pengamatan'** di buku kecil: 1 hal unik yang kamu lihat hari ini, dan 1 pertanyaan *'Kenapa begini?'*.",
+          "Rasa ingin tahu adalah bahan bakar paling mahal di era AI dan masa depan. Mesin bisa menjawab cepat, tapi manusia yang kritis tahu *pertanyaan mana yang penting untuk ditanyakan*."
+        ],
+        lesson: "Rasa ingin tahu dan keberanian bertanya 'Kenapa?' adalah superpower paling berharga di masa depan!",
+        q: "Di zaman serba AI dan teknologi cepat, skill apa yang justru makin berharga?",
+        opts: [
+          "Menghafal tanpa mengerti artinya",
+          "Rasa ingin tahu, berpikir kritis, dan kemampuan merumuskan pertanyaan tepat",
+          "Meniru apa pun yang lagi viral tanpa cek fakta"
+        ],
+        ans: 1,
+        explain: "Keren banget! Kamu sedang melatih otak masa depan yang tidak mudah tergantikan.",
+        mission: "Amati 1 hal di sekolah/rumah yang sering bikin repot, lalu tulis 1 ide sederhana untuk memperbaikinya!"
+      }
+    ];
+
+    // =========================================================================
+    // STATE & LOCALSTORAGE
+    // =========================================================================
+    const STORE_KEY = "akademi_petualangan_anak_v1";
+    const defaultProfile = () => ({ stars: 0, quizDone: {}, missionDone: {}, memWins: 0, jarWins: 0 });
+    const defaultData = {
+      activeProfile: "p1",
+      names: { p1: "Adik", p2: "Kakak", p3: "Remaja" },
+      profiles: { p1: defaultProfile(), p2: defaultProfile(), p3: defaultProfile() }
+    };
+    function clone(o) { return JSON.parse(JSON.stringify(o)); }
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (!raw) return clone(defaultData);
+        const p = JSON.parse(raw);
+        return {
+          activeProfile: p.activeProfile || "p1",
+          names: { ...defaultData.names, ...(p.names || {}) },
+          profiles: {
+            p1: { ...defaultProfile(), ...(p.profiles?.p1 || {}) },
+            p2: { ...defaultProfile(), ...(p.profiles?.p2 || {}) },
+            p3: { ...defaultProfile(), ...(p.profiles?.p3 || {}) }
+          }
+        };
+      } catch (e) { return clone(defaultData); }
+    }
+    let data = loadData();
+    function saveData() { try { localStorage.setItem(STORE_KEY, JSON.stringify(data)); } catch (e) {} }
+    function cur() { return data.profiles[data.activeProfile]; }
+    function curName() { return data.names[data.activeProfile] || "Teman"; }
+
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.style.opacity = "1";
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => { el.style.opacity = "0"; }, 2400);
+    }
+
+    // =========================================================================
+    // RENDER HEADER, PROFILES, TABS, STORIES, BADGES
+    // =========================================================================
+    function getLevel(stars) {
+      return Math.floor(stars / 40) + 1;
+    }
+
+    function renderAll() {
+      const pf = cur();
+      const pid = data.activeProfile;
+      document.getElementById("hdr-stars").textContent = pf.stars;
+      document.getElementById("hdr-level").textContent = "Lv." + getLevel(pf.stars);
+      document.getElementById("pname-p1").textContent = data.names.p1;
+      document.getElementById("pname-p2").textContent = data.names.p2;
+      document.getElementById("pname-p3").textContent = data.names.p3;
+      document.getElementById("badge-owner").textContent = curName();
+      document.getElementById("edit-p1").value = data.names.p1;
+      document.getElementById("edit-p2").value = data.names.p2;
+      document.getElementById("edit-p3").value = data.names.p3;
+
+      document.querySelectorAll(".profile-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.profile === pid);
+      });
+
+      const list = STORIES.filter(s => s.level === pid);
+      const doneCount = list.filter(s => pf.quizDone[s.id] && pf.missionDone[s.id]).length;
+      const partialCount = list.filter(s => pf.quizDone[s.id] || pf.missionDone[s.id]).length;
+      document.getElementById("welcome-title").textContent = `Halo, ${curName()}! 👋`;
+      document.getElementById("progress-pill").textContent = `${doneCount}/${list.length} Tuntas`;
+      document.getElementById("level-bar").style.width = Math.round((partialCount / list.length) * 100) + "%";
+
+      // Story cards
+      const grid = document.getElementById("story-grid");
+      grid.innerHTML = list.map(s => {
+        const sk = SKILLS[s.skill];
+        const qOk = !!pf.quizDone[s.id];
+        const mOk = !!pf.missionDone[s.id];
+        const isDone = qOk && mOk;
+        const statusTxt = isDone ? "✅ Tuntas!" : (qOk || mOk) ? "⭐ Setengah jalan" : "Mulai baca →";
+        return `
+          <button type="button" class="story-card ${isDone ? "done" : ""}" data-open-story="${s.id}">
+            <div>
+              <div class="story-top">
+                <span class="badge ${sk.cls}">${sk.icon} ${sk.name}</span>
+                <span class="story-icon">${s.icon}</span>
+              </div>
+              <div class="story-title">${s.title}</div>
+              <div class="story-sub">${s.source}</div>
+            </div>
+            <div class="story-foot">
+              <span style="color:${isDone ? "var(--green)" : "var(--primary)"}">${statusTxt}</span>
+              <span class="muted">${qOk ? "❓✓" : "❓"} ${mOk ? "🏡✓" : "🏡"}</span>
+            </div>
+          </button>
+        `;
+      }).join("");
+      grid.querySelectorAll("[data-open-story]").forEach(btn => {
+        btn.addEventListener("click", () => openStory(btn.dataset.openStory));
+      });
+
+      // Badges
+      const bg = document.getElementById("badge-grid");
+      bg.innerHTML = Object.entries(SKILLS).map(([k, sk]) => {
+        const story = list.find(s => s.skill === k);
+        const unlocked = story && pf.quizDone[story.id] && pf.missionDone[story.id];
+        return `
+          <div class="trophy-card ${unlocked ? "" : "locked"}">
+            <div class="trophy-emoji">${unlocked ? sk.icon : "🔒"}</div>
+            <div class="trophy-name">${sk.badge}</div>
+            <div class="trophy-desc">${unlocked ? "Berhasil dibuka!" : sk.desc}</div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("mem-score").textContent = pf.memWins || 0;
+    }
+
+    // Profile Switch
+    document.querySelectorAll(".profile-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        data.activeProfile = btn.dataset.profile;
+        saveData();
+        renderAll();
+        toast(`Profil aktif: ${curName()}!`);
+      });
+    });
+
+    // Tabs
+    function switchTab(name) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
+      ["stories", "games", "badges", "parents"].forEach(t => {
+        document.getElementById("tab-" + t).classList.toggle("hidden", t !== name);
+      });
+    }
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    // =========================================================================
+    // STORY READER + QUIZ + MISSION + TTS (SUARA OTOMATIS)
+    // =========================================================================
+    let activeStoryId = null;
+    function stopSpeech() {
+      try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (e) {}
+      document.getElementById("tts-btn").textContent = "🔊 Bacakan";
+    }
+
+    function openStory(id) {
+      const s = STORIES.find(x => x.id === id);
+      if (!s) return;
+      activeStoryId = id;
+      stopSpeech();
+      const sk = SKILLS[s.skill];
+      const pf = cur();
+
+      const badgeEl = document.getElementById("rd-badge");
+      badgeEl.className = "badge " + sk.cls;
+      badgeEl.textContent = `${sk.icon} ${sk.name}`;
+      document.getElementById("rd-source").textContent = s.source;
+      document.getElementById("rd-icon").textContent = s.icon;
+      document.getElementById("rd-title").textContent = s.title;
+      document.getElementById("rd-body").innerHTML = s.paragraphs.map(p => `<p>${p}</p>`).join("");
+      document.getElementById("rd-lesson").textContent = s.lesson;
+
+      // Quiz
+      document.getElementById("rd-quiz-q").textContent = s.q;
+      const optsWrap = document.getElementById("rd-quiz-opts");
+      const fb = document.getElementById("rd-quiz-feedback");
+      fb.textContent = pf.quizDone[id] ? `✅ Hebat! Kamu sudah menjawab benar (+10 ⭐). ${s.explain}` : "";
+      fb.style.color = "var(--green)";
+      optsWrap.innerHTML = s.opts.map((o, idx) =>
+        `<button type="button" class="quiz-opt ${pf.quizDone[id] && idx === s.ans ? "correct" : ""}" data-opt="${idx}">${o}</button>`
+      ).join("");
+      optsWrap.querySelectorAll("[data-opt]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const picked = Number(btn.dataset.opt);
+          optsWrap.querySelectorAll(".quiz-opt").forEach(b => b.classList.remove("correct", "wrong"));
+          if (picked === s.ans) {
+            btn.classList.add("correct");
+            fb.style.color = "var(--green)";
+            fb.textContent = "🎉 Benar! " + s.explain;
+            if (!pf.quizDone[id]) {
+              pf.quizDone[id] = true;
+              pf.stars += 10;
+              saveData();
+              renderAll();
+              toast("Yeay! +10 ⭐ Bintang dari Kuis!");
+            }
+          } else {
+            btn.classList.add("wrong");
+            fb.style.color = "var(--red)";
+            fb.textContent = "Belum tepat nih — coba baca lagi bagian ceritanya ya! 💪";
+          }
+        });
+      });
+
+      // Mission
+      document.getElementById("rd-mission").textContent = s.mission;
+      const mBtn = document.getElementById("rd-mission-btn");
+      if (pf.missionDone[id]) {
+        mBtn.textContent = "✅ Misi Sudah Selesai! (+15 ⭐)";
+        mBtn.style.opacity = "0.75";
+      } else {
+        mBtn.textContent = "Aku Sudah Melakukan Misinya! (+15 ⭐)";
+        mBtn.style.opacity = "1";
+      }
+
+      document.getElementById("app-shell").classList.add("hidden");
+      document.getElementById("reader-view").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
+
+    document.getElementById("rd-mission-btn").addEventListener("click", () => {
+      if (!activeStoryId) return;
+      const pf = cur();
+      if (pf.missionDone[activeStoryId]) {
+        toast("Misi ini sudah tercatat selesai!");
+        return;
+      }
+      pf.missionDone[activeStoryId] = true;
+      pf.stars += 15;
+      saveData();
+      renderAll();
+      document.getElementById("rd-mission-btn").textContent = "✅ Misi Sudah Selesai! (+15 ⭐)";
+      document.getElementById("rd-mission-btn").style.opacity = "0.75";
+      toast("Luar biasa! +15 ⭐ Bintang Misi Dunia Nyata!");
+    });
+
+    document.getElementById("reader-back-btn").addEventListener("click", () => {
+      stopSpeech();
+      document.getElementById("reader-view").classList.add("hidden");
+      document.getElementById("app-shell").classList.remove("hidden");
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "auto" });
+    });
+
+    // TTS Read Aloud (Offline if device has id-ID voice)
+    document.getElementById("tts-btn").addEventListener("click", () => {
+      if (!("speechSynthesis" in window)) {
+        toast("Browser ini belum mendukung fitur suara otomatis.");
+        return;
+      }
+      const btn = document.getElementById("tts-btn");
+      if (window.speechSynthesis.speaking) {
+        stopSpeech();
+        return;
+      }
+      const s = STORIES.find(x => x.id === activeStoryId);
+      if (!s) return;
+      const fullText = s.title + ". " + s.paragraphs.join(" ") + " Pesan emas: " + s.lesson;
+      const utt = new SpeechSynthesisUtterance(fullText);
+      utt.lang = "id-ID";
+      utt.rate = 0.92;
+      utt.onend = () => { btn.textContent = "🔊 Bacakan"; };
+      utt.onerror = () => { btn.textContent = "🔊 Bacakan"; };
+      btn.textContent = "⏹ Hentikan";
+      window.speechSynthesis.speak(utt);
+    });
+
+    // =========================================================================
+    // MINI-GAME 1: MEMORY DETECTIVE
+    // =========================================================================
+    const POOL_EMOJIS = ["🍎","🚀","🐼","🎈","🎸","⭐","🐢","📚"];
+    let memTarget = [];
+    let memPicked = [];
+    let memTimer = null;
+
+    document.getElementById("mem-start-btn").addEventListener("click", () => {
+      clearTimeout(memTimer);
+      memPicked = [];
+      const shuffled = [...POOL_EMOJIS].sort(() => Math.random() - 0.5);
+      const count = data.activeProfile === "p1" ? 3 : data.activeProfile === "p2" ? 4 : 5;
+      memTarget = shuffled.slice(0, count);
+
+      const board = document.getElementById("mem-board");
+      const choices = document.getElementById("mem-choices");
+      const fb = document.getElementById("mem-feedback");
+      choices.classList.add("hidden");
+      fb.style.color = "var(--text)";
+      fb.textContent = `Hafalkan ${count} benda ini dalam 4 detik!`;
+      board.textContent = memTarget.join("  ");
+
+      memTimer = setTimeout(() => {
+        board.textContent = "❓ Benda apa saja tadi?";
+        fb.textContent = `Pilih tepat ${count} benda yang tadi muncul!`;
+        choices.classList.remove("hidden");
+        choices.innerHTML = POOL_EMOJIS.map(em =>
+          `<button type="button" class="mem-btn" data-em="${em}">${em}</button>`
+        ).join("");
+        choices.querySelectorAll("[data-em]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const em = btn.dataset.em;
+            if (memPicked.includes(em)) {
+              memPicked = memPicked.filter(x => x !== em);
+              btn.classList.remove("selected");
+            } else if (memPicked.length < memTarget.length) {
+              memPicked.push(em);
+              btn.classList.add("selected");
+            }
+            if (memPicked.length === memTarget.length) {
+              const win = memTarget.every(t => memPicked.includes(t));
+              choices.classList.add("hidden");
+              board.textContent = memTarget.join("  ");
+              if (win) {
+                cur().stars += 10;
+                cur().memWins = (cur().memWins || 0) + 1;
+                saveData();
+                renderAll();
+                fb.style.color = "var(--green)";
+                fb.textContent = "🎉 Ingatanmu tajam banget! +10 ⭐";
+                toast("Hebat! Detektif Otak +10 ⭐");
+              } else {
+                fb.style.color = "var(--amber-text)";
+                fb.textContent = "Hampir tepat! Coba lagi dengan 'Jembatan Gambar' ya 💪";
+              }
+            }
+          });
+        });
+      }, 4000);
+    });
+
+    // =========================================================================
+    // MINI-GAME 2: 3 MONEY JARS (Rp10.000)
+    // =========================================================================
+    let jars = { save: 0, spend: 0, give: 0 };
+    function updateJars() {
+      const used = jars.save + jars.spend + jars.give;
+      document.getElementById("jar-save").textContent = "Rp" + jars.save.toLocaleString("id-ID");
+      document.getElementById("jar-spend").textContent = "Rp" + jars.spend.toLocaleString("id-ID");
+      document.getElementById("jar-give").textContent = "Rp" + jars.give.toLocaleString("id-ID");
+      document.getElementById("jar-left").textContent = "Rp" + (10000 - used).toLocaleString("id-ID");
+    }
+    document.querySelectorAll("[data-jar]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const used = jars.save + jars.spend + jars.give;
+        if (used >= 10000) {
+          toast("Semua Rp10.000 sudah dibagi! Tekan 'Cek Pilihanku'.");
+          return;
+        }
+        jars[btn.dataset.jar] += 2000;
+        updateJars();
+      });
+    });
+    document.getElementById("jar-reset-btn").addEventListener("click", () => {
+      jars = { save: 0, spend: 0, give: 0 };
+      document.getElementById("jar-feedback").textContent = "";
+      updateJars();
+    });
+    document.getElementById("jar-check-btn").addEventListener("click", () => {
+      const used = jars.save + jars.spend + jars.give;
+      const fb = document.getElementById("jar-feedback");
+      if (used < 10000) {
+        fb.style.color = "var(--amber-text)";
+        fb.textContent = "Bagi dulu semua Rp10.000-nya ke celengan ya!";
+        return;
+      }
+      if (jars.save >= 2000 && jars.give >= 2000) {
+        cur().stars += 10;
+        cur().jarWins = (cur().jarWins || 0) + 1;
+        saveData();
+        renderAll();
+        fb.style.color = "var(--green)";
+        fb.textContent = "🎉 Keren banget! Kamu sudah menabung & berbagi sekaligus! +10 ⭐";
+        toast("Kapten Tabungan! +10 ⭐");
+      } else {
+        fb.style.color = "var(--amber-text)";
+        fb.textContent = "Boleh dicoba lagi? Pastikan ada bagian untuk Tabung dan Berbagi ya!";
+      }
+    });
+
+    // =========================================================================
+    // PARENTS: EDIT NAMES & BACKUP
+    // =========================================================================
+    document.getElementById("save-names-btn").addEventListener("click", () => {
+      data.names.p1 = document.getElementById("edit-p1").value.trim() || "Adik";
+      data.names.p2 = document.getElementById("edit-p2").value.trim() || "Kakak";
+      data.names.p3 = document.getElementById("edit-p3").value.trim() || "Remaja";
+      saveData();
+      renderAll();
+      toast("Nama profil anak berhasil disimpan! ✅");
+    });
+
+    document.getElementById("export-btn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "backup-akademi-petualangan-anak.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      toast("Backup berhasil diunduh!");
+    });
+
+    document.getElementById("import-input").addEventListener("change", (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          const parsed = JSON.parse(r.result);
+          if (parsed && parsed.profiles) {
+            data = parsed;
+            saveData();
+            renderAll();
+            toast("Backup berhasil dipulihkan! ✅");
+          }
+        } catch (err) {
+          toast("File backup tidak valid.");
+        }
+      };
+      r.readAsText(f);
+    });
+
+    // INIT
+    renderAll();
+    updateJars();
+  </script>
+</body>
+</html>

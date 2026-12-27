@@ -1,0 +1,2094 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buku Saku Komunikasi — 364 Buku F15 Library</title>
+  <style>
+    /* Zero-dependency pure CSS — works 100% OFFLINE & ONLINE */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    body {
+      font-size: 14px;
+      line-height: 1.5;
+      background-color: var(--background);
+      color: var(--foreground);
+    }
+    h1, h2, h3, p, ol, ul { margin: 0; }
+    ol, ul { padding: 0; list-style: none; }
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+      max-width: 100%;
+      min-width: 0;
+    }
+    button { background: transparent; border: none; padding: 0; }
+    a { color: inherit; text-decoration: none; }
+    strong { font-weight: 700; }
+    em { font-style: italic; }
+
+    /* Layout & Display */
+    .hidden { display: none !important; }
+    .block { display: block; }
+    .inline-block { display: inline-block; }
+    .flex { display: flex; }
+    .inline-flex { display: inline-flex; }
+    .grid { display: grid; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .flex-1 { flex: 1 1 0%; }
+    .shrink-0 { flex-shrink: 0; }
+    .items-center { align-items: center; }
+    .justify-center { justify-content: center; }
+    .justify-between { justify-content: space-between; }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .col-span-full { grid-column: 1 / -1; }
+
+    /* Position & Z-index */
+    .relative { position: relative; }
+    .absolute { position: absolute; }
+    .fixed { position: fixed; }
+    .sticky { position: sticky; }
+    .inset-0 { inset: 0; }
+    .top-0 { top: 0; }
+    .bottom-4 { bottom: 1rem; }
+    .left-1\/2 { left: 50%; }
+    .-translate-x-1\/2 { transform: translateX(-50%); }
+    .z-10 { z-index: 10; }
+    .z-\[60\] { z-index: 60; }
+
+    /* Sizing */
+    .w-full { width: 100%; }
+    .w-8 { width: 2rem; }
+    .h-8 { height: 2rem; }
+    .h-1\.5 { height: 0.375rem; }
+    .h-2 { height: 0.5rem; }
+    .h-full { height: 100%; }
+    .min-w-0 { min-width: 0; }
+    .min-h-\[260px\] { min-height: 260px; }
+    .max-w-3xl { max-width: 48rem; }
+    .max-w-5xl { max-width: 64rem; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+
+    /* Spacing */
+    .m-0 { margin: 0; }
+    .mr-1 { margin-right: 0.25rem; }
+    .mb-1 { margin-bottom: 0.25rem; }
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mt-1 { margin-top: 0.25rem; }
+    .mt-2 { margin-top: 0.5rem; }
+    .mt-3 { margin-top: 0.75rem; }
+    .my-2 { margin-top: 0.5rem; margin-bottom: 0.5rem; }
+    .my-4 { margin-top: 1rem; margin-bottom: 1rem; }
+    .p-0 { padding: 0; }
+    .p-3 { padding: 0.75rem; }
+    .p-3\.5 { padding: 0.875rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .p-6 { padding: 1.5rem; }
+    .px-1 { padding-left: 0.25rem; padding-right: 0.25rem; }
+    .px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+    .pt-0\.5 { padding-top: 0.125rem; }
+    .pt-1 { padding-top: 0.25rem; }
+    .pt-2 { padding-top: 0.5rem; }
+    .pt-3 { padding-top: 0.75rem; }
+    .pb-3 { padding-bottom: 0.75rem; }
+    .pl-3 { padding-left: 0.75rem; }
+    .gap-1 { gap: 0.25rem; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-4 { gap: 1rem; }
+    .space-y-1 > :not(:first-child) { margin-top: 0.25rem; }
+    .space-y-1\.5 > :not(:first-child) { margin-top: 0.375rem; }
+    .space-y-2 > :not(:first-child) { margin-top: 0.5rem; }
+    .space-y-2\.5 > :not(:first-child) { margin-top: 0.625rem; }
+    .space-y-3 > :not(:first-child) { margin-top: 0.75rem; }
+    .space-y-4 > :not(:first-child) { margin-top: 1rem; }
+
+    /* Typography */
+    .text-xs { font-size: 0.75rem; line-height: 1.4; }
+    .text-sm { font-size: 0.875rem; line-height: 1.5; }
+    .text-base { font-size: 1rem; line-height: 1.5; }
+    .text-lg { font-size: 1.125rem; line-height: 1.35; }
+    .text-xl { font-size: 1.25rem; line-height: 1.3; }
+    .text-4xl { font-size: 2.25rem; line-height: 1.1; }
+    .font-normal { font-weight: 400; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .italic { font-style: italic; }
+    .underline { text-decoration: underline; text-underline-offset: 2px; }
+    .uppercase { text-transform: uppercase; }
+    .tracking-tight { letter-spacing: -0.025em; }
+    .tracking-wide { letter-spacing: 0.04em; }
+    .leading-tight { line-height: 1.25; }
+    .leading-snug { line-height: 1.375; }
+    .leading-relaxed { line-height: 1.625; }
+    .text-left { text-align: left; }
+    .text-center { text-align: center; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .whitespace-pre-wrap { white-space: pre-wrap; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .list-decimal { list-style-type: decimal; }
+    .list-inside { list-style-position: inside; }
+    .select-none { user-select: none; -webkit-user-select: none; }
+
+    /* Borders & Radius */
+    .border { border: 1px solid var(--border); }
+    .border-2 { border: 2px solid var(--border); }
+    .border-b { border-bottom: 1px solid var(--border); }
+    .border-t { border-top: 1px solid var(--border); }
+    .border-l-2 { border-left: 2px solid var(--primary); }
+    .rounded { border-radius: 0.25rem; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-full { border-radius: 9999px; }
+
+    /* Colors (Theme Variables) */
+    .bg-\[var\(--background\)\] { background-color: var(--background); }
+    .bg-\[var\(--card\)\] { background-color: var(--card); }
+    .bg-\[var\(--primary\)\] { background-color: var(--primary); }
+    .bg-\[var\(--secondary\)\] { background-color: var(--secondary); }
+    .bg-\[var\(--success\)\] { background-color: var(--success); }
+    .border-\[var\(--border\)\] { border-color: var(--border); }
+    .border-\[var\(--card-border\)\] { border-color: var(--card-border); }
+    .border-\[var\(--primary\)\] { border-color: var(--primary); }
+    .text-\[var\(--foreground\)\] { color: var(--foreground); }
+    .text-\[var\(--muted-foreground\)\] { color: var(--muted-foreground); }
+    .text-\[var\(--primary-foreground\)\] { color: var(--primary-foreground); }
+    .text-\[var\(--link\)\] { color: var(--link); }
+    .text-\[var\(--success\)\] { color: var(--success); }
+    .text-\[var\(--warning\)\] { color: var(--warning); }
+    .text-\[var\(--error\)\] { color: var(--error); }
+    .placeholder\:text-\[var\(--muted-foreground\)\]::placeholder { color: var(--muted-foreground); }
+
+    /* Effects & Interaction */
+    .shadow-sm { box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
+    .shadow-lg { box-shadow: 0 10px 25px -5px rgba(0,0,0,0.18); }
+    .opacity-0 { opacity: 0; }
+    .opacity-75 { opacity: 0.75; }
+    .overflow-hidden { overflow: hidden; }
+    .overflow-x-hidden { overflow-x: hidden; }
+    .overflow-y-auto { overflow-y: auto; }
+    .cursor-pointer { cursor: pointer; }
+    .pointer-events-none { pointer-events: none; }
+    .transition { transition: color 0.15s, background-color 0.15s, border-color 0.15s, opacity 0.15s; }
+    .transition-all { transition: all 0.2s ease; }
+    .transition-opacity { transition: opacity 0.2s ease; }
+    .duration-200 { transition-duration: 200ms; }
+    .duration-300 { transition-duration: 300ms; }
+    .hover\:border-\[var\(--primary\)\]:hover { border-color: var(--primary); }
+    .hover\:text-\[var\(--foreground\)\]:hover { color: var(--foreground); }
+    .hover\:opacity-80:hover { opacity: 0.8; }
+    .hover\:opacity-85:hover { opacity: 0.85; }
+    .hover\:opacity-90:hover { opacity: 0.9; }
+    .focus\:outline-none:focus { outline: none; }
+    .focus\:ring-2:focus { box-shadow: 0 0 0 2px var(--primary); }
+    .focus\:ring-\[var\(--primary\)\]:focus { box-shadow: 0 0 0 2px var(--primary); }
+
+    /* Responsive Breakpoints */
+    @media (min-width: 640px) {
+      .sm\:flex-row { flex-direction: row; }
+      .sm\:items-center { align-items: center; }
+      .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .sm\:py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+      .sm\:p-5 { padding: 1.25rem; }
+      .sm\:p-6 { padding: 1.5rem; }
+      .sm\:text-sm { font-size: 0.875rem; line-height: 1.5; }
+      .sm\:text-lg { font-size: 1.125rem; line-height: 1.35; }
+      .sm\:text-xl { font-size: 1.25rem; line-height: 1.3; }
+      .sm\:w-auto { width: auto; }
+    }
+    @media (min-width: 768px) {
+      .md\:grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      .md\:col-span-2 { grid-column: span 2 / span 2; }
+      .md\:col-span-3 { grid-column: span 3 / span 3; }
+    }
+    @media (min-width: 1024px) {
+      .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    /* Standalone theme: only activates when opened directly outside Antigravity iframe */
+    body.standalone-theme {
+      --background: #f6f4ef;
+      --content: #f6f4ef;
+      --card: #ffffff;
+      --sidebar: #f0ece4;
+      --card-border: #ece7de;
+      --border: #dfd9cd;
+      --foreground: #1e1d1a;
+      --muted-foreground: #666156;
+      --placeholder: #8a8376;
+      --primary: #0f766e;
+      --primary-foreground: #ffffff;
+      --secondary: #ebe6dc;
+      --secondary-foreground: #1e1d1a;
+      --accent: #e6f4f1;
+      --link: #0f766e;
+      --success: #15803d;
+      --warning: #b45309;
+      --error: #b91c1c;
+      --chart-1: #0f766e;
+      --chart-2: #2563eb;
+      --chart-3: #d97706;
+      --chart-4: #7c3aed;
+      --chart-5: #db2777;
+      --chart-6: #0891b2;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      body.standalone-theme {
+        --background: #141517;
+        --content: #141517;
+        --card: #1d1f23;
+        --sidebar: #181a1d;
+        --card-border: #2a2d34;
+        --border: #32363e;
+        --foreground: #f1f0ec;
+        --muted-foreground: #a1a6b0;
+        --placeholder: #737985;
+        --primary: #14b8a6;
+        --primary-foreground: #0b1917;
+        --secondary: #282b31;
+        --secondary-foreground: #f1f0ec;
+        --accent: #16302d;
+        --link: #2dd4bf;
+        --success: #4ade80;
+        --warning: #fbbf24;
+        --error: #f87171;
+      }
+    }
+    body.standalone-theme #app-shell,
+    body.standalone-theme #book-modal {
+      min-height: 100vh;
+    }
+    .tab-btn[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+      box-shadow: 0 2px 8px -2px rgba(15, 118, 110, 0.35);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .flashcard-inner {
+      transition: transform 0.45s cubic-bezier(.22,1,.36,1);
+      transform-style: preserve-3d;
+    }
+    .flashcard.flipped .flashcard-inner {
+      transform: rotateY(180deg);
+    }
+    .flashcard-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flashcard-back {
+      transform: rotateY(180deg);
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div id="app-shell" class="w-full max-w-5xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4 overflow-x-hidden">
+
+    <!-- Header -->
+    <header class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[var(--border)]">
+      <div class="min-w-0">
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-bold text-sm shrink-0">K</span>
+          <h1 class="text-lg sm:text-xl font-bold tracking-tight truncate">Buku Saku Komunikasi</h1>
+        </div>
+        <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
+          364 buku F15 Library • Sesi baca 15 menit/hari • Anti-lupa & ramah pemula
+        </p>
+      </div>
+      <div class="flex items-center gap-2 text-xs">
+        <span id="streak-badge" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[var(--card)] border border-[var(--border)] font-medium">
+          🔥 <span id="streak-count">0</span> hari
+        </span>
+        <span id="progress-badge" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[var(--card)] border border-[var(--border)] font-medium tabular-nums">
+          ✅ <span id="done-count">0</span>/364
+        </span>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs (All visible, no swiping needed) -->
+    <nav role="tablist" aria-label="Navigasi utama" class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+      <button role="tab" data-tab="today" aria-selected="true" class="tab-btn w-full px-2.5 py-2.5 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--card)] transition cursor-pointer flex items-center justify-center gap-1.5 text-center leading-tight">
+        <span>☀️</span><span>Hari Ini (15m)</span>
+      </button>
+      <button role="tab" data-tab="library" aria-selected="false" class="tab-btn w-full px-2.5 py-2.5 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--card)] transition cursor-pointer flex items-center justify-center gap-1.5 text-center leading-tight">
+        <span>📚</span><span>Rak 364 Buku</span>
+      </button>
+      <button role="tab" data-tab="flashcard" aria-selected="false" class="tab-btn w-full px-2.5 py-2.5 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--card)] transition cursor-pointer flex items-center justify-center gap-1.5 text-center leading-tight">
+        <span>🧠</span><span>Flashcard</span>
+      </button>
+      <button role="tab" data-tab="notes" aria-selected="false" class="tab-btn w-full px-2.5 py-2.5 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--card)] transition cursor-pointer flex items-center justify-center gap-1.5 text-center leading-tight">
+        <span>📝</span><span>Peta &amp; Catatan</span>
+      </button>
+    </nav>
+
+    <!-- TAB 1: HARI INI -->
+    <section id="tab-today" class="space-y-4">
+      <!-- Mentor Warm Greeting -->
+      <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="space-y-1 min-w-0">
+            <div class="text-xs font-semibold text-[var(--link)]">👋 Pesan Mentor Harian</div>
+            <p id="mentor-greeting" class="text-sm leading-relaxed">
+              Selamat datang kembali! Ingat aturan emas belajar komunikasi: <strong>jangan kejar banyak buku sekaligus</strong>. Cukup <strong>1 buku, 1 analogi, 1 contoh nyata</strong> selama 15 menit hari ini. Kalau kamu catat dengan bahasamu sendiri, otakmu akan mengingatnya jauh lebih lama!
+            </p>
+          </div>
+          <button id="mark-today-btn" class="shrink-0 px-3 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer">
+            Tandai Sesi Hari Ini
+          </button>
+        </div>
+        <div class="mt-3 pt-3 border-t border-[var(--card-border)] flex flex-col sm:flex-row sm:items-center gap-3">
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between text-xs mb-1">
+              <span class="text-[var(--muted-foreground)]">Progres Koleksi 364 Buku</span>
+              <span id="overall-pct" class="font-mono font-semibold tabular-nums">0%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-[var(--secondary)] overflow-hidden">
+              <div id="overall-bar" class="h-full bg-[var(--primary)] rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+          <div class="flex items-center gap-3 text-xs text-[var(--muted-foreground)] shrink-0">
+            <span>📖 Sedang: <strong id="reading-count" class="text-[var(--foreground)] tabular-nums">0</strong></span>
+            <span>⭐ Favorit: <strong id="fav-count" class="text-[var(--foreground)] tabular-nums">0</strong></span>
+            <span>📝 Catatan: <strong id="notes-count" class="text-[var(--foreground)] tabular-nums">0</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Daily 15-min Focus Timer + Book of the Day -->
+      <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+        <!-- Timer -->
+        <div class="md:col-span-2 rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 flex flex-col justify-between gap-3">
+          <div>
+            <div class="text-xs font-semibold text-[var(--muted-foreground)]">⏱️ Timer Fokus Baca</div>
+            <div id="timer-display" class="text-4xl font-mono font-bold tracking-tight tabular-nums mt-2">15:00</div>
+            <div class="w-full h-2 rounded-full bg-[var(--secondary)] overflow-hidden mt-3">
+              <div id="timer-bar" class="h-full bg-[var(--success)] rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <p id="timer-hint" class="text-xs text-[var(--muted-foreground)] mt-2">
+              Ritme ideal: 10 menit baca + 3 menit catat poin emas + 2 menit bayangkan 1 contoh nyata.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="timer-start" class="flex-1 px-3 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">
+              Mulai 15 Menit
+            </button>
+            <button id="timer-reset" class="px-3 py-2 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] hover:opacity-80 cursor-pointer">
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <!-- Daily Recommended Book -->
+        <div class="md:col-span-3 rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 flex flex-col justify-between gap-3">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold text-[var(--link)]">🌟 Rekomendasi Buku Hari Ini</span>
+              <button id="shuffle-daily-btn" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] underline cursor-pointer">
+                Acak buku lain
+              </button>
+            </div>
+            <div id="daily-book-card" class="space-y-1.5"></div>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-2 border-t border-[var(--card-border)]">
+            <button id="daily-open-btn" class="flex-1 px-3 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">
+              Buka Ringkasan Mentor
+            </button>
+            <a id="daily-f15-link" href="#" target="_blank" rel="noopener" class="px-3 py-2 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] hover:opacity-80 inline-flex items-center gap-1">
+              Baca di F15 Library ↗
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review Card (Anti-Lupa) -->
+      <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-semibold text-[var(--warning)]">🔁 Pengingat Cepat 1 Menit (Anti-Lupa)</span>
+          <button id="next-review-btn" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] underline cursor-pointer">
+            Ganti pengingat
+          </button>
+        </div>
+        <div id="review-card-body" class="text-sm leading-relaxed"></div>
+      </div>
+
+      <!-- 8 Pillars Quick Grid -->
+      <div class="space-y-2">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-bold">🗺️ Peta 8 Pilar Komunikasi (Klik untuk filter)</h2>
+          <span class="text-xs text-[var(--muted-foreground)]">Total 364 buku</span>
+        </div>
+        <div id="pillar-overview-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: RAK 364 BUKU -->
+    <section id="tab-library" class="hidden space-y-3 min-w-0">
+      <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-3 space-y-2.5 min-w-0 overflow-hidden shadow-sm">
+        <div class="space-y-2 min-w-0">
+          <input id="search-input" type="search" placeholder="Cari judul, penulis, atau catatan..." class="w-full min-w-0 px-3 py-2.5 rounded-lg text-xs bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 min-w-0">
+            <select id="pillar-filter" class="w-full min-w-0 px-2.5 py-2.5 rounded-lg text-xs bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] truncate">
+              <option value="all">Semua 8 Pilar</option>
+            </select>
+            <select id="status-filter" class="w-full min-w-0 px-2.5 py-2.5 rounded-lg text-xs bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] truncate">
+              <option value="all">Semua Status</option>
+              <option value="masterclass">⭐ 50 Buku Inti (Masterclass)</option>
+              <option value="unread">Belum Dibaca</option>
+              <option value="reading">Sedang Dibaca</option>
+              <option value="done">Sudah Selesai</option>
+              <option value="fav">Favorit</option>
+              <option value="hasnote">Punya Catatan</option>
+            </select>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+          <span>Menampilkan <strong id="result-count" class="text-[var(--foreground)] tabular-nums">364</strong> dari 364 buku</span>
+          <button id="reset-filters-btn" class="underline hover:text-[var(--foreground)] cursor-pointer">Reset filter</button>
+        </div>
+      </div>
+
+      <div id="book-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+      <div id="load-more-wrap" class="text-center pt-2 hidden">
+        <button id="load-more-btn" class="px-4 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)] hover:opacity-85 cursor-pointer">
+          Tampilkan lebih banyak buku
+        </button>
+      </div>
+    </section>
+
+    <!-- TAB 3: FLASHCARD ANTI-LUPA -->
+    <section id="tab-flashcard" class="hidden space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-sm font-bold">🧠 Latihan Memori 3 Menit (Flashcard)</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Ketuk kartu untuk melihat kunci jawaban, analogi anak 10 tahun, &amp; contoh nyatanya.</p>
+        </div>
+        <select id="fc-mode" class="w-full sm:w-auto min-w-0 px-2.5 py-2 rounded-lg text-xs bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]">
+          <option value="masterclass">50 Buku Inti (Masterclass Mentor)</option>
+          <option value="notes">Kartu dari Catatan Pribadiku</option>
+        </select>
+      </div>
+
+      <div id="fc-empty" class="hidden rounded-xl bg-[var(--card)] border border-[var(--border)] p-6 text-center text-xs text-[var(--muted-foreground)]">
+        Belum ada catatan pribadi yang disimpan. Buka buku mana saja di <strong>Rak 364 Buku</strong>, tulis minimal 1 poin penting, lalu otomatis muncul sebagai kartu latihan di sini!
+      </div>
+
+      <div id="fc-stage" class="space-y-3">
+        <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+          <span>Kartu <strong id="fc-index" class="text-[var(--foreground)] tabular-nums">1</strong> / <span id="fc-total" class="tabular-nums">50</span></span>
+          <span id="fc-pillar-badge" class="px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--border)]"></span>
+        </div>
+
+        <div id="flashcard" class="flashcard cursor-pointer select-none min-h-[260px]" style="perspective: 1200px;">
+          <div class="flashcard-inner relative w-full min-h-[260px]">
+            <!-- Front -->
+            <div class="flashcard-face rounded-2xl bg-[var(--card)] border-2 border-[var(--border)] p-5 sm:p-6 flex flex-col justify-between min-h-[260px]">
+              <div class="text-xs font-semibold text-[var(--link)]" id="fc-front-label">SITUASI / PERTANYAAN</div>
+              <div id="fc-front-text" class="text-base sm:text-lg font-bold leading-snug my-4"></div>
+              <div class="text-xs text-[var(--muted-foreground)]">Ketuk kartu untuk balik &amp; lihat jawaban mentor →</div>
+            </div>
+            <!-- Back -->
+            <div class="flashcard-face flashcard-back absolute inset-0 rounded-2xl bg-[var(--card)] border-2 border-[var(--primary)] p-5 sm:p-6 flex flex-col justify-between min-h-[260px] overflow-y-auto">
+              <div class="text-xs font-semibold text-[var(--success)]">KUNCI MENTOR &amp; CONTOH</div>
+              <div id="fc-back-text" class="text-xs sm:text-sm leading-relaxed space-y-2 my-2"></div>
+              <div class="text-xs text-[var(--muted-foreground)]" id="fc-back-source"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-2">
+          <button id="fc-prev" class="px-3.5 py-2 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)] hover:opacity-85 cursor-pointer">
+            ← Sebelumnya
+          </button>
+          <button id="fc-flip-btn" class="px-4 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">
+            Balik Kartu
+          </button>
+          <button id="fc-next" class="px-3.5 py-2 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)] hover:opacity-85 cursor-pointer">
+            Berikutnya →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: PETA & CATATAN SAYA -->
+    <section id="tab-notes" class="hidden space-y-4">
+      <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-bold">📝 Buku Catatan Pribadi &amp; Backup</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Semua catatan, status baca, favorit, dan streak disimpan otomatis di browser perangkatmu.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="export-md-btn" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] hover:opacity-85 cursor-pointer">
+              Unduh Catatan (.md)
+            </button>
+            <button id="export-json-btn" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] hover:opacity-85 cursor-pointer">
+              Backup JSON
+            </button>
+            <label class="px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] hover:opacity-85 cursor-pointer">
+              Impor JSON
+              <input id="import-json-input" type="file" accept=".json" class="hidden" />
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2.5">
+        <h3 class="text-xs font-bold uppercase tracking-wide text-[var(--muted-foreground)]">Progres per Pilar Komunikasi</h3>
+        <div id="pillar-progress-list" class="space-y-2.5"></div>
+      </div>
+
+      <div class="space-y-2">
+        <h3 class="text-sm font-bold">Daftar Catatan yang Pernah Kamu Tulis</h3>
+        <div id="saved-notes-list" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- READER DETAIL VIEW (Full-page, works reliably in all WebViews & mobile screens) -->
+  <div id="book-modal" style="display: none;" class="w-full bg-[var(--background)]">
+    <div class="w-full max-w-3xl mx-auto px-3 sm:px-6 py-4 space-y-4">
+      <!-- Sticky reader header -->
+      <div class="sticky top-0 z-10 flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--card)] shadow-sm">
+        <div class="flex items-center gap-2 min-w-0">
+          <button id="modal-close-btn" type="button" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer shrink-0">← Kembali</button>
+          <span id="modal-pillar-badge" class="px-2 py-0.5 rounded-full text-xs font-medium border border-[var(--border)] truncate"></span>
+          <span id="modal-master-badge" class="hidden px-2 py-0.5 rounded-full text-xs font-semibold bg-[var(--secondary)] text-[var(--foreground)] border border-[var(--border)] shrink-0">Masterclass</span>
+        </div>
+        <button id="modal-fav-btn" type="button" class="px-2.5 py-1 rounded-lg text-xs border border-[var(--border)] bg-[var(--background)] hover:opacity-85 cursor-pointer shrink-0" title="Favorit">☆ Simpan</button>
+      </div>
+
+      <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-4">
+        <!-- Title -->
+        <div>
+          <h2 id="modal-title" class="text-lg sm:text-xl font-bold leading-snug"></h2>
+          <p id="modal-author" class="text-xs text-[var(--muted-foreground)] mt-0.5"></p>
+          <p id="modal-tagline" class="text-sm italic text-[var(--foreground)] mt-2 pl-3 border-l-2 border-[var(--primary)]"></p>
+        </div>
+
+        <!-- Status buttons -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs text-[var(--muted-foreground)] mr-1">Status:</span>
+          <button type="button" data-set-status="unread" class="status-opt px-3 py-1 rounded-lg text-xs border border-[var(--border)] cursor-pointer">Belum Dibaca</button>
+          <button type="button" data-set-status="reading" class="status-opt px-3 py-1 rounded-lg text-xs border border-[var(--border)] cursor-pointer">📖 Sedang Dibaca</button>
+          <button type="button" data-set-status="done" class="status-opt px-3 py-1 rounded-lg text-xs border border-[var(--border)] cursor-pointer">✅ Selesai</button>
+        </div>
+
+        <!-- Mentor Guide Body -->
+        <div id="modal-mentor-content" class="space-y-3"></div>
+
+        <!-- Personal Anti-Forget Note -->
+        <div class="rounded-xl bg-[var(--background)] border border-[var(--border)] p-3.5 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <label for="modal-note-input" class="text-xs font-bold">📝 Catatan Anti-Lupa Pribadi (Otomatis Tersimpan)</label>
+            <span id="note-saved-msg" class="text-xs text-[var(--success)] opacity-0 transition">✓ Tersimpan</span>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)]">
+            Tulis dengan bahasamu sendiri seperti menjelaskan ke anak 10 tahun: 1) Apa intinya? 2) Contoh apa yang mau kamu coba besok?
+          </p>
+          <textarea id="modal-note-input" rows="4" placeholder="Contoh: Inti buku ini adalah dengarkan dulu sampai orang selesai cerita sebelum memberi saran. Besok saya mau coba tahan diri 3 detik saat teman curhat..." class="w-full px-3 py-2 rounded-lg text-xs leading-relaxed bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"></textarea>
+        </div>
+
+        <!-- Direct link to F15 Library -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--card-border)]">
+          <a id="modal-f15-link" href="#" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90">
+            Baca Ringkasan Asli di F15 Library ↗
+          </a>
+          <button id="modal-done-next-btn" type="button" class="px-3.5 py-2 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] hover:opacity-85 cursor-pointer">
+            Tandai Selesai &amp; Kembali
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-[60] px-4 py-2 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold shadow-lg opacity-0 pointer-events-none transition-opacity duration-200"></div>
+
+  <script>
+    // =========================================================================
+    // 1. 8 PILAR KOMUNIKASI (Mental Model Ramah Pemula)
+    // =========================================================================
+    const PILLARS = {
+      listen: {
+        name: "Mendengar & Empati",
+        icon: "👂",
+        color: "var(--chart-1)",
+        simple: "Belajar mendengar dengan hati sebelum sibuk menyiapkan balasan.",
+        analogy: "Bayangkan dua orang bermain oper bola. Pendengar yang buruk sibuk menggenggam bolanya sendiri dan tidak mau menangkap. Pendengar hebat menangkap bolanya dulu sampai erat, baru mengoper balik.",
+        rule: "Validasi perasaannya dulu ('Wajar banget kamu kesel...'), baru tawarkan solusi kalau dia minta.",
+        exampleWrong: "Ah, gitu aja dipikirin. Harusnya kamu langsung bilang aja.",
+        exampleRight: "Kedengarannya melelahkan banget ya menghadapi itu. Bagian mana yang paling bikin kamu kepikiran?",
+        prompt: "Siapa satu orang di dekatmu yang hari ini cukup butuh didengarkan tanpa dinasihati?"
+      },
+      connect: {
+        name: "Obrolan, Relasi & Karisma",
+        icon: "🤝",
+        color: "var(--chart-2)",
+        simple: "Seni membuat orang lain merasa nyaman, dihargai, dan senang ngobrol denganmu.",
+        analogy: "Orang tidak terlalu ingat betapa pintarnya kamu, tapi mereka selalu ingat bagaimana rasanya berada di dekatmu—hangat seperti matahari pagi atau dingin seperti kulkas.",
+        rule: "Tertariklah pada orang lain dulu (tanya tentang mereka), jangan sibuk mencoba terlihat menarik.",
+        exampleWrong: "Kalau aku sih kemarin lebih parah lagi pengalamannya...",
+        exampleRight: "Wah seru banget! Apa bagian yang paling kamu suka dari pengalaman itu?",
+        prompt: "Sebutkan nama lawan bicaramu dengan tulus dan ajukan 1 pertanyaan terbuka ('apa/bagaimana')."
+      },
+      conflict: {
+        name: "Bicara Sulit & Konflik",
+        icon: "🛡️",
+        color: "var(--chart-3)",
+        simple: "Berani membahas masalah yang tidak enak tanpa berteriak, menyalahkan, atau menghindar.",
+        analogy: "Seperti dokter gigi yang lembut: masalahnya tetap dibersihkan sampai tuntas, tapi tidak membuat pasien trauma dan takut kembali.",
+        rule: "Pisahkan masalah dari orangnya. Gunakan kalimat 'Aku merasa...' alih-alih menyerang dengan 'Kamu selalu...'.",
+        exampleWrong: "Kamu selalu telat dan nggak peduli sama tim ini!",
+        exampleRight: "Saat rapat mulai terlambat 15 menit, aku khawatir waktu diskusi kita berkurang. Gimana biar kita bisa mulai tepat waktu?",
+        prompt: "Apakah ada 1 hal kecil yang perlu kamu sampaikan dengan jujur dan tenang minggu ini?"
+      },
+      speak: {
+        name: "Public Speaking & Presentasi",
+        icon: "🎤",
+        color: "var(--chart-4)",
+        simple: "Bicara jernih, tenang, dan mudah diikuti baik di depan 3 orang maupun 300 orang.",
+        analogy: "Presentasi bukan memindahkan isi gudang ke kepala penonton, melainkan menyalakan 1 senter terang agar mereka langsung melihat jalan yang sama.",
+        rule: "Satu pesan utama! Kalau penonton hanya boleh ingat 1 kalimat besok pagi, kalimat apa itu?",
+        exampleWrong: "Jadi hari ini saya mau bahas latar belakang, metodologi, sejarah, dan 25 grafik...",
+        exampleRight: "Hari ini ada satu hal penting yang ingin saya bagikan: kenapa ide ini bisa menghemat waktu tim kita 3 jam setiap minggu.",
+        prompt: "Latih menyampaikan intinya dalam 30 detik saja sebelum masuk ke detail."
+      },
+      story: {
+        name: "Storytelling & Pesan Melekat",
+        icon: "📖",
+        color: "var(--chart-5)",
+        simple: "Mengubah fakta kering menjadi cerita hidup yang langsung terbayang di kepala.",
+        analogy: "Fakta itu seperti sayur mentah tanpa bumbu—bergizi tapi cepat dilupakan. Cerita itu seperti sup hangat—otak kita langsung melahap dan mengingat rasanya.",
+        rule: "Mulai dari momen kecil yang nyata: masalah apa yang terjadi, apa perubahannya, lalu apa pelajarannya?",
+        exampleWrong: "Pelayanan kami meningkatkan kepuasan pelanggan sebesar 34%.",
+        exampleRight: "Kemarin ada ibu yang panik karena paket obatnya terlambat. Tim kami antar langsung malam itu—besoknya beliau mengirim ucapan terima kasih.",
+        prompt: "Ceritakan 1 kejadian kecil hari ini yang ada 'momen berubah'-nya."
+      },
+      negotiate: {
+        name: "Negosiasi, Persuasi & Debat",
+        icon: "⚖️",
+        color: "var(--chart-6)",
+        simple: "Seni mencapai kesepakatan dan memengaruhi keputusan tanpa memaksa.",
+        analogy: "Seperti bermain jungkat-jungkit: kalau kamu cuma ingin menang sendiri, lawan akan turun dan permainan selesai. Kalau keduanya cari keseimbangan, sama-sama bisa menikmati.",
+        rule: "Cari tahu apa yang paling dibutuhkan pihak lawan (bukan cuma posisinya saat ini) dan gunakan pertanyaan 'Bagaimana...' atau 'Apa...'.",
+        exampleWrong: "Pokoknya harga segini, ambil atau tinggal!",
+        exampleRight: "Anggaranmu sekarang terbatas di angka itu. Bagaimana kita bisa menyesuaikan paketnya supaya tetap pas dan kualitasnya terjaga?",
+        prompt: "Sebelum berunding, tulis dulu: apa kebutuhan tersembunyi di balik permintaan lawan?"
+      },
+      work_write: {
+        name: "Menulis & Komunikasi Kerja",
+        icon: "✍️",
+        color: "var(--chart-1)",
+        simple: "Menulis email, chat, dan memimpin rapat yang singkat, jelas, dan langsung menggerakkan.",
+        analogy: "Pembaca sibuk seperti orang yang berlari di stasiun. Jangan beri dia novel—beri dia papan petunjuk besar yang bisa dibaca dalam 3 detik.",
+        rule: "Taruh kesimpulan atau permintaan utama di KALIMAT PERTAMA, bukan di paragraf paling bawah.",
+        exampleWrong: "Halo Pak, sebelumnya saya mau cerita kronologi panjang dari bulan lalu sampai akhirnya...",
+        exampleRight: "Halo Pak, saya butuh persetujuan untuk anggaran X sebelum Kamis jam 15.00. Berikut ringkasan 3 poinnya...",
+        prompt: "Potong setengah kata yang tidak perlu dari pesan/email pentingmu berikutnya."
+      },
+      sales_read: {
+        name: "Penjualan & Membaca Orang",
+        icon: "🔍",
+        color: "var(--chart-2)",
+        simple: "Membantu orang memecahkan masalahnya sambil peka membaca bahasa tubuh dan niat.",
+        analogy: "Sales hebat bukan tukang paksa jual payung saat cuaca cerah, tapi teman yang memperhatikan awan mendung lalu menawarkan bantuan dengan tulus.",
+        rule: "Amati perubahan sikap (kontak mata, nada suara, gerak tubuh), jangan menebak dari satu gerakan saja.",
+        exampleWrong: "Produk kami nomor satu dan paling lengkap, ayo beli sekarang!",
+        exampleRight: "Bagian mana dari proses kerjamu sekarang yang paling sering bikin repot? Kita cek bareng apakah solusi ini cocok.",
+        prompt: "Perhatikan nada suara dan ekspresi orang yang sedang bicara hari ini—apakah cocok dengan kata-katanya?"
+      }
+    };
+
+    // =========================================================================
+    // 2. 24 MASTERCLASS MENTOR GUIDES (3 Core Books per Pillar)
+    // =========================================================================
+    const MASTERCLASS = {
+      // --- LISTEN ---
+      345: {
+        analogy: "Saat orang sedang marah atau panik, otaknya seperti panci air yang mendidih. Jangan buru-buru menyuruhnya dingin—buka tutupnya pelan-pelan dengan mendengarkan, maka uapnya akan keluar sendiri.",
+        points: [
+          "Tahan keinginan untuk langsung membela diri atau memberi nasihat.",
+          "Bantu lawan bicara merasa 'dimengerti' dulu—karena begitu merasa dimengerti, emosi langsung turun drastis.",
+          "Gunakan pertanyaan singkat yang tenang seperti 'Terus apa yang paling bikin kamu khawatir?'."
+        ],
+        wrong: "Kamu terlalu lebay deh, masalah gitu aja panik.",
+        right: "Kedengarannya situasinya bikin kamu stres banget ya. Mau cerita bagian mana yang paling berat?",
+        challenge: "Hari ini, saat seseorang mengeluh, hitung 3 detik dalam hati sebelum menjawab dan ulangi inti perasaannya dulu.",
+        hook: "Orang yang merasa didengarkan tidak lagi perlu berteriak untuk didengar."
+      },
+      265: {
+        analogy: "Saat temanmu jatuh dari sepeda, dia tidak langsung butuh pelajaran fisika soal keseimbangan. Dia butuh pelukan dan kalimat 'Aduh, pasti sakit banget ya!'. Itulah validasi.",
+        points: [
+          "Validasi BUKAN berarti kamu harus setuju 100% dengan pendapatnya—kamu cuma mengakui perasaannya masuk akal.",
+          "Gunakan 4 langkah sederhana: Dengarkan → Validasi → Tanyakan apakah dia mau solusi → Baru bantu.",
+          "Jangan pernah memulai kalimat dengan kata 'Tapi...' setelah memvalidasi, karena itu menghapus semua empatimu."
+        ],
+        wrong: "Aku ngerti kamu capek, tapi kan kamu sendiri yang milih kerjaan itu.",
+        right: "Wajar banget kamu capek habis lembur segitu berat. Kamu lagi butuh ditemani cerita atau mau kita cari jalan bareng?",
+        challenge: "Ucapkan minimal 1 kalimat validasi tanpa kata 'tapi' hari ini.",
+        hook: "Sebagian besar orang curhat bukan mencari solusi, melainkan mencari rasa dimengerti."
+      },
+      339: {
+        analogy: "Cara bicara kita itu bisa seperti 'Serigala' (menggigit, menyalahkan, menuntut) atau seperti 'Jerapah' (berleher tinggi, melihat gambaran besar dengan hati yang lembut).",
+        points: [
+          "Rumus 4 langkah NVC: Fakta (apa yang terjadi) → Perasaan (apa yang kurasa) → Kebutuhan (apa yang kubutuhkan) → Permintaan jelas.",
+          "Bedakan fakta murni ('kamu datang jam 9.20') dengan penilaian ('kamu pemalas').",
+          "Permintaan itu boleh dijawab 'tidak' dengan tenang; kalau marah saat ditolak, itu berarti tuntutan."
+        ],
+        wrong: "Kamu nggak pernah menghargai waktuku!",
+        right: "Waktu kita janjian jam 9 dan kamu datang 9.20 (Fakta), aku merasa kecewa (Perasaan) karena aku butuh kepastian jadwal (Kebutuhan). Besok bisa kabari kalau terlambat 10 menit? (Permintaan)",
+        challenge: "Ubah 1 keluhan di kepalamu hari ini memakai rumus Fakta–Perasaan–Kebutuhan–Permintaan.",
+        hook: "Di balik setiap kemarahan seseorang, selalu ada kebutuhan kecil yang belum terpenuhi."
+      },
+      // --- CONNECT ---
+      363: {
+        analogy: "Kalau mau memancing ikan, jangan pakai umpan sate padang kesukaanmu—pakai cacing kesukaan ikan. Dalam bergaul, bicaralah tentang hal yang disukai lawan bicaramu.",
+        points: [
+          "Jangan mengkritik, menyalahkan, atau mengeluh—orang yang tersinggung tidak akan mau berubah.",
+          "Berikan pujian yang jujur dan spesifik (bukan basa-basi palsu).",
+          "Ingat nama orang lain; bagi setiap orang, namanya sendiri adalah suara paling merdu di dunia."
+        ],
+        wrong: "Biar orang suka sama aku, aku harus pamer semua prestasiku.",
+        right: "Tanyakan kabar, dengarkan ceritanya dengan antusias, dan sebut namanya dengan hangat.",
+        challenge: "Berikan 1 pujian tulus dan spesifik kepada seseorang hari ini.",
+        hook: "Kamu bisa dapat lebih banyak teman dalam 2 bulan dengan tertarik pada orang lain, dibanding 2 tahun berusaha menarik perhatian."
+      },
+      249: {
+        analogy: "Basa-basi (small talk) itu bukan buang waktu—itu seperti 'salaman' sebelum main bersama. Tanpanya, pintu obrolan dalam tidak akan pernah terbuka.",
+        points: [
+          "Mulai duluan! Jangan menunggu orang lain menyapa, karena biasanya mereka juga sama-sama malu.",
+          "Hindari pertanyaan yang jawabannya cuma 'Ya/Tidak'; gunakan pertanyaan pembuka ('Bagaimana awalnya kamu...?').",
+          "Siapkan 2–3 topik ringan cadangan tentang sekitar: tempat, acara, cuaca, atau hal yang sama-sama kalian lihat."
+        ],
+        wrong: "Kerja di sini ya? (jawab: iya) — lalu hening canggung.",
+        right: "Apa bagian yang paling seru dari kerjaanmu minggu ini?",
+        challenge: "Sapa 1 orang baru (barista, satpam, rekan kantor) dengan senyum dan 1 pertanyaan ringan.",
+        hook: "Hampir semua persahabatan dan peluang besar berawal dari obrolan kecil 30 detik."
+      },
+      323: {
+        analogy: "Percakapan itu seperti lagu dansa. Masalah terjadi kalau satu orang sedang menari 'praktis' (minta solusi), sementara pasangannya malah menari 'emosional' (curhat perasaan).",
+        points: [
+          "Kenali 3 jenis percakapan: Praktis (bahas solusi), Emosional (bahas perasaan), dan Sosial (bahas siapa kita).",
+          "Tanyakan dulu dalam hati: 'Dia sekarang lagi butuh jawaban, pelukan, atau obrolan identitas?'.",
+          "Ulangi inti ucapan lawan dengan kata-katamu sendiri untuk memastikan kalian berada di 'saluran' yang sama."
+        ],
+        wrong: "Istri cerita sedih soal bosnya, suami langsung jawab langkah-langkah resign.",
+        right: "Tanya lembut: 'Kamu lagi mau dibantu cari solusi, atau cuma mau didengerin dulu?'",
+        challenge: "Pada 1 obrolan hari ini, tebak: ini tipe Praktis, Emosional, atau Sosial?",
+        hook: "Komunikator hebat bukan yang paling pandai bicara, melainkan yang paling cepat menyamakan frekuensi."
+      },
+      // --- CONFLICT ---
+      360: {
+        analogy: "Saat berdebat, kita sering merasa seperti pemain tinju: kalau tidak memukul (marah), ya lari dari ring (diam). Padahal kuncinya adalah membuat ruang diskusinya tetap 'aman'.",
+        points: [
+          "Percakapan jadi 'krusial' saat taruhannya tinggi, pendapat berbeda, dan emosi mulai memanas.",
+          "Pantau diri sendiri: apakah kamu mulai masuk mode 'Diam' (menghindar) atau 'Kekerasan' (memaksa)?",
+          "Mulai dengan Fakta dulu, baru ceritakan sudut pandangmu dengan rendah hati, lalu ajak lawan berbagi pandangannya."
+        ],
+        wrong: "Kamu jelas-jelas nggak mau kerja sama! Ya udah terserah kamu aja!",
+        right: "Aku lihat 2 deadline kemarin mundur. Aku jadi khawatir proyek kita molor. Gimana pandanganmu soal kendala kemarin?",
+        challenge: "Saat emosi naik hari ini, berhenti sebentar, tarik napas, dan tanyakan: 'Apa sebenarnya tujuan terbaiku di obrolan ini?'",
+        hook: "Selama suasana terasa aman, orang mau membicarakan masalah sesulit apa pun."
+      },
+      1: {
+        analogy: "Kata-kata itu seperti saklar lampu: ada kalimat yang langsung menyalakan tombol 'marah' (dimulai dengan 'Kamu...'), dan ada kalimat saklar 'tenang' yang membuka kerja sama.",
+        points: [
+          "Hindari pembuka kalimat tuduhan seperti 'Kamu selalu...' atau 'Kenapa kamu tidak pernah...'.",
+          "Gunakan kalimat netral yang fokus pada jalan keluar: 'Bantu aku memahami...', 'Bagaimana menurutmu kalau kita...'.",
+          "Jaga nada suara tetap rendah dan datar saat lawan bicara mulai meninggikan suara."
+        ],
+        wrong: "Kamu salah hitung lagi! Ini harusnya gampang banget!",
+        right: "Ada angka yang belum cocok di sini. Yuk kita cek bareng biar langsung beres.",
+        challenge: "Simpan 1 kalimat ajaib: 'Bantu aku memahami sudut pandangmu ya.'",
+        hook: "Kamu tidak bisa mengendalikan sikap orang sulit, tapi kamu 100% mengendalikan kalimat pembukamu."
+      },
+      247: {
+        analogy: "Menerima kritik (feedback) itu seperti membuka kado yang dibungkus koran jelek: isinya mungkin berguna banget, tapi kita sering keburu kesal melihat bungkusnya.",
+        points: [
+          "Kenali 3 pemicu yang bikin kita defensif: Kebenaran (salah data), Relasi (tidak suka pengkritiknya), dan Identitas (merasa gagal total).",
+          "Jangan langsung membantah; katakan dulu 'Terima kasih sudah bilang, bisa kasih 1 contoh konkret?'.",
+          "Ambil bagian yang benar-benar bermanfaat, sisanya boleh disaring dengan tenang."
+        ],
+        wrong: "Ah nggak mungkin, kamu aja yang nggak ngerti kerjaanku!",
+        right: "Makasih masukannya. Biar aku bisa perbaiki, bagian mana tepatnya yang paling perlu diubah?",
+        challenge: "Saat dikritik kecil hari ini, ucapkan 'Terima kasih masukannya' tanpa langsung membela diri.",
+        hook: "Cara kita menerima kritik menentukan seberapa cepat kita bertumbuh."
+      },
+      121: {
+        analogy: "Waktu dan energimu itu seperti tas punggung. Setiap kali kamu bilang 'ya' pada hal yang sebenarnya tidak sanggup, tasmu makin berat sampai kamu tidak bisa jalan.",
+        points: [
+          "Menolak permintaan bukan berarti menolak orangnya.",
+          "Tolak dengan jelas, singkat, dan sopan—tidak perlu mengarang alasan panjang lebar.",
+          "Kalau mau tetap membantu, tawarkan alternatif yang masih masuk batas kemampuanmu."
+        ],
+        wrong: "Iya deh aku coba kerjain (padahal stres, lalu hasilnya berantakan atau terlambat).",
+        right: "Terima kasih sudah mengajak, tapi minggu ini jadwalku penuh jadi aku belum bisa bantu. Gimana kalau kita cek lagi Senin depan?",
+        challenge: "Tolak 1 permintaan kecil yang menguras energi hari ini dengan sopan dan tanpa rasa bersalah.",
+        hook: "Setiap 'tidak' pada hal yang kurang penting adalah 'ya' bagi prioritas utamamu."
+      },
+      // --- SPEAK ---
+      342: {
+        analogy: "Bayangkan kamu sedang bercerita di depan api unggun bersama teman-teman. Presentasi yang hebat terasa seperti itu—hangat, bersemangat, bukan seperti robot membaca buku.",
+        points: [
+          "Bicara tentang sesuatu yang benar-benar membuatmu antusias (emosi itu menular!).",
+          "Batasi poin utama menjadi maksimal 3 ide besar supaya mudah diingat otak penonton.",
+          "Sisipkan cerita, humor ringan, dan jeda diam 2 detik sebelum kalimat penting."
+        ],
+        wrong: "Menyusun 40 slide penuh teks kecil lalu membacanya satu per satu.",
+        right: "Buka dengan 1 cerita mengejutkan, bahas 3 poin besar dengan visual simpel, tutup dengan 1 ajakan jelas.",
+        challenge: "Pilih 1 ide kerja/belajar lalu ringkas jadi tepat 3 poin utama di atas kertas.",
+        hook: "Orang boleh melupakan angkanya, tapi mereka akan selalu mengingat bagaimana presentasimu membuat mereka merasa."
+      },
+      176: {
+        analogy: "Otak orang sibuk itu seperti saringan air. Kalau kamu menuangkan ember berisi air terlalu banyak dalam 10 menit, semuanya tumpah. Sajikan dalam 1 gelas kecil 3 menit saja.",
+        points: [
+          "Rumus WHAC (What, How, Are you sure, Can you do it): jelaskan 'Ini tentang apa' dan 'Kenapa penting' dulu.",
+          "Buang detail yang cuma menarik buatmu sendiri, bukan buat pendengar.",
+          "Bicara singkat memberi ruang bagi lawan bicara untuk bertanya bagian yang benar-benar mereka butuhkan."
+        ],
+        wrong: "Menceritakan sejarah proyek 15 menit sebelum sampai ke inti ide.",
+        right: "Dalam 3 menit: 'Ini idenya, ini cara kerjanya, ini buktinya, dan ini langkah pertamanya.'",
+        challenge: "Latih menjelaskan proyek atau buku favoritmu dalam waktu maksimal 180 detik.",
+        hook: "Kalau idemu belum bisa dijelaskan dalam 3 menit, berarti kamu sendiri belum selesai merapikannya."
+      },
+      181: {
+        analogy: "Bayangkan dua orang guru: satu bicara cepat sambil gemetar, satu bicara tenang dengan napas teratur dan jeda. Sekalipun kata-katanya sama, kita otomatis percaya guru kedua.",
+        points: [
+          "Gravitas (wibawa tenang) dibangun dari 3 hal: Napas dalam, Postur tegak santai, dan Kecepatan bicara yang tenang.",
+          "Jangan takut jeda diam! Jeda 2 detik membuat kalimatmu terdengar jauh lebih meyakinkan daripada 'eee... um...'.",
+          "Turunkan sedikit nada suara di akhir kalimat agar terdengar tegas, bukan seperti bertanya."
+        ],
+        wrong: "Bicara ngebut tanpa titik koma karena takut waktu habis.",
+        right: "Tarik napas sebelum mulai, tatap mata pendengar, bicara pelan, dan beri jeda di kalimat penting.",
+        challenge: "Hari ini, ganti kata 'eee / um' dengan diam tenang 1 detik saja.",
+        hook: "Semakin tenang pembawaanmu, semakin berat bobot setiap kata yang keluar dari mulutmu."
+      },
+      // --- STORY ---
+      361: {
+        analogy: "Kenapa kita hafal cerita 'Kancil Mencuri Timun', tapi lupa isi rapat kemarin? Karena cerita yang menempel itu sederhana, tak terduga, konkret, dan punya emosi.",
+        points: [
+          "Rumus SUCCESs: Simple (sederhana), Unexpected (kejutan), Concrete (bisa dibayangkan), Credible (masuk akal), Emotional (menyentuh), Stories (berbentuk cerita).",
+          "Jangan bilang 'berkualitas tinggi'—katakan 'garansi 10 tahun dan tetap dingin 24 jam'.",
+          "Selalu cari 'satu inti' dulu sebelum membumbui dengan data."
+        ],
+        wrong: "Kami menawarkan solusi produktivitas holistik terintegrasi.",
+        right: "Alat ini merapikan semua tugasmu di satu layar dalam 10 detik.",
+        challenge: "Ubah 1 kalimat abstrak di pekerjaan/belajar menjadi kalimat konkret yang bisa dibayangkan anak 10 tahun.",
+        hook: "Kalau pesanmu berarti sepuluh hal sekaligus, di telinga orang lain itu berarti nol."
+      },
+      49: {
+        analogy: "Cerita hebat tidak harus tentang naik gunung Everest. Cerita paling menyentuh justru tentang 'momen 5 detik' saat cara pandangmu tentang hidup berubah.",
+        points: [
+          "Biasakan latihan 'Homework for Life': tiap malam tulis 1 kalimat kejadian paling berkesan hari ini.",
+          "Mulai cerita dari aksi langsung dan tempat yang nyata—bukan dari basa-basi panjang.",
+          "Puncak cerita bukan kecelakaan hebat, tapi 'siapa dirimu sebelumnya' vs 'siapa dirimu sesudahnya'."
+        ],
+        wrong: "Ya dulu pas 2019 sih biasa aja, terus suatu hari pokoknya seru deh...",
+        right: "Sabtu pagi di depan minimarket, aku cuma punya uang pas buat beli roti. Di situlah pertama kalinya aku...",
+        challenge: "Malam ini tulis 1 kalimat tentang momen kecil paling berkesan hari ini.",
+        hook: "Hidup kita penuh dengan cerita hebat yang hanya butuh diperhatikan selama 1 menit setiap malam."
+      },
+      364: {
+        analogy: "Di setiap film seru, selalu ada Pahlawan (pembeli/audiensmu) yang punya Masalah, lalu bertemu Pemandu bijak (kamu) yang memberinya Rencana jelas.",
+        points: [
+          "Jangan jadikan dirimu/produkmu sebagai pahlawan—jadikan AUDIENS/PELANGGAN sebagai pahlawan, dan kamu adalah pemandunya.",
+          "Jika kamu membingungkan orang, kamu kehilangan mereka. Sederhanakan pesanmu!",
+          "Tunjukkan dengan jelas: 1) Apa yang mereka dapat, 2) 3 langkah mudah memulainya, 3) Apa akibat kalau tidak bertindak."
+        ],
+        wrong: "Perusahaan kami berdiri sejak 2010 dan meraih banyak penghargaan.",
+        right: "Bingung kelola waktu? Ikuti 3 langkah ini supaya pekerjaan selesai lebih cepat tanpa lembur.",
+        challenge: "Cek 1 pesan promosimu atau bio profilmu: sudah jelas dalam 5 detik siapa yang kamu bantu?",
+        hook: "Manusia selalu mencari pemandu yang bisa membantu mereka memenangkan cerita hidup mereka sendiri."
+      },
+      // --- NEGOTIATE ---
+      358: {
+        analogy: "Kalau kamu bermain tarik tambang lalu cuma menarik sekuat tenaga, lawan pasti ikut menarik. Mantan negosiator FBI Chris Voss justru mengajak lawan merasa aman dulu supaya tali itu tidak putus.",
+        points: [
+          "Gunakan 'Mirroring': ulangi 1–3 kata terakhir lawan dengan nada lembut untuk membuat mereka bercerita lebih dalam.",
+          "Gunakan 'Labeling': sebutkan emosi lawan ('Sepertinya ini keputusan yang berat ya...').",
+          "Tanya dengan pertanyaan kalibrasi 'Bagaimana...' atau 'Apa...' agar lawan ikut memikirkan solusi untukmu."
+        ],
+        wrong: "Diskon 30% atau saya batal beli!",
+        right: "Sepertinya angka itu berat untuk timmu ya. Bagaimana caranya supaya kita tetap bisa kerja sama dengan anggaran saya sekarang?",
+        challenge: "Coba teknik Mirroring (ulangi 2 kata terakhir dengan ramah) 1 kali dalam obrolan hari ini.",
+        hook: "Jangan pernah 'membagi dua sama rata' di tengah jalan kalau keduanya justru sama-sama dirugikan."
+      },
+      356: {
+        analogy: "Dua anak berebut 1 buah jeruk. Kalau dibagi dua, masing-masing cuma dapat setengah. Kalau ditanya tujuannya: satu butuh kulitnya buat kue, satu butuh airnya buat jus—keduanya dapat 100%!",
+        points: [
+          "Pisahkan orangnya dari masalahnya: keras pada masalah, lembut pada manusianya.",
+          "Fokus pada KEPENTINGAN (kenapa dia mau itu), bukan sekadar POSISI (apa yang dia tuntut).",
+          "Cari ukuran yang adil bersama dan selalu siapkan rencana cadangan (BATNA) sebelum berunding."
+        ],
+        wrong: "Debat mati-matian siapa yang paling benar soal posisi harga.",
+        right: "Tanyakan: 'Apa hal terpenting yang kamu harapkan tercapai dari kerja sama ini?'",
+        challenge: "Pada perbedaan pendapat hari ini, tebak apa 'kepentingan asli' di balik permintaan lawanmu.",
+        hook: "Negosiasi terbaik adalah ketika kedua pihak pulang sambil tersenyum dan mau bekerja sama lagi besok."
+      },
+      39: {
+        analogy: "Memaksa orang itu seperti mendorong pintu yang bertuliskan 'TARIK'. Memengaruhi yang hebat adalah memahami ke mana mereka ingin pergi, lalu membukakan pintunya.",
+        points: [
+          "Jadilah orang yang mudah disukai dan tulus peduli—kita cenderung berkata 'ya' pada orang yang kita percaya.",
+          "Kekuatan pertanyaan ajaib: tanyakan dengan sopan apa yang kamu mau (banyak orang gagal cuma karena tidak pernah meminta!).",
+          "Kalau mau meyakinkan seseorang, dengarkan dulu kekhawatiran terbesarnya dan bantu bereskan hambatan itu."
+        ],
+        wrong: "Memaksa pakai argumen panjang sampai lawan merasa terpojok.",
+        right: "Tanya tulus: 'Apa yang perlu terjadi supaya ide ini terasa nyaman buat kamu?'",
+        challenge: "Beranikan diri meminta 1 hal kecil yang baik hari ini dengan jelas dan ramah.",
+        hook: "Pengaruh sejati bukan tentang memanipulasi, melainkan membuat orang senang melangkah bersama kita."
+      },
+      // --- WORK WRITE ---
+      171: {
+        analogy: "Kalau kamu memberi tahu teman lokasi harta karun, sebut dulu lokasinya di kalimat pertama! Jangan bercerita 10 halaman sejarah hutan baru menyebut lokasinya di akhir.",
+        points: [
+          "Mulai dari JAWABAN/KESIMPULAN di paling atas, baru alasan-alasannya di bawahnya.",
+          "Kelompokkan alasan menjadi maksimal 3–4 kelompok yang rapi dan tidak tumpang tindih.",
+          "Gunakan alur SCQA (Situasi–Masalah–Pertanyaan–Jawaban) untuk laporan atau email penting."
+        ],
+        wrong: "Paragraf 1-4 bahas latar belakang panjang, kesimpulan baru muncul di baris terakhir.",
+        right: "Kesimpulan: Saya rekomendasikan Pilihan B karena menghemat biaya 20%. Berikut 3 alasannya...",
+        challenge: "Tulis 1 chat/email kerja hari ini dengan taruh kesimpulan utamanya di baris paling pertama.",
+        hook: "Pembaca sibuk tidak punya waktu mencari kesimpulanmu—taruh di depan pintu!"
+      },
+      202: {
+        analogy: "Otak manusia di zaman HP itu seperti burung pipit yang cepat berpindah dahan. Pesan pendek yang tajam langsung dipahami; paragraf panjang langsung dilewati.",
+        points: [
+          "Potong 30–50% kata yang cuma jadi basa-basi pembuka.",
+          "Pakai format yang ramah mata: 1 kalimat inti (Tebal), lalu poin 'Kenapa ini penting', lalu poin 'Apa langkah selanjutnya'.",
+          "Tulis sesingkat mungkin sehingga bisa dibaca dalam 15–30 detik."
+        ],
+        wrong: "Satu blok teks 12 baris tanpa spasi, tanpa poin, tanpa huruf tebal.",
+        right: "Judul tajam + 1 kalimat inti + 3 bullet pendek dengan huruf tebal di awal setiap poin.",
+        challenge: "Sebelum kirim pesan penting hari ini, hapus minimal 1 kalimat pembuka yang kurang perlu.",
+        hook: "Keringkasan adalah bentuk rasa hormat terbesar kepada waktu pembacamu."
+      },
+      332: {
+        analogy: "Mentor atau teman terbaik itu yang berani bilang 'Eh, ada bayam nyangkut di gigimu' dengan lembut—bukan yang diam saja supaya terlihat sopan (Empati Palsu).",
+        points: [
+          "Radical Candor = Peduli secara tulus + Berani berkata jujur langsung.",
+          "Jangan jatuh ke 'Ruinous Empathy' (terlalu takut menyakiti sampai tidak berani kasih tahu kesalahannya).",
+          "Jangan juga jadi 'Obnoxious Aggression' (jujur tapi kasar dan tidak peduli perasaannya)."
+        ],
+        wrong: "Bagus kok presentasimu! (padahal di belakang bingung dan tidak puas).",
+        right: "Aku suka datamu jelas banget. Satu saran buat makin keren: kurangi teks di slide 4 supaya penonton fokus mendengarmu.",
+        challenge: "Berikan 1 apresiasi spesifik + 1 saran jujur yang membangun dengan nada hangat.",
+        hook: "Jujur sambil peduli adalah hadiah langka yang membuat semua orang di sekitarmu bertumbuh."
+      },
+      // --- SALES & READ ---
+      336: {
+        analogy: "Kata-kata bisa memakai topeng, tapi kaki dan bahu kita jujur seperti anak kecil! Kalau seseorang sangat ingin pergi, ujung sepatunya diam-diam sudah mengarah ke pintu.",
+        points: [
+          "Jangan cuma menatap wajah—kaki, tangan, dan bahu sering jauh lebih jujur membaca rasa nyaman atau tidak nyaman.",
+          "Perhatikan 'baseline' (kebiasaan normal orang itu) dulu sebelum menyimpulkan dia gugup atau berbohong.",
+          "Saat nyaman, tubuh cenderung terbuka dan condong mendekat; saat tidak nyaman, tubuh menutup atau menjauh."
+        ],
+        wrong: "Oh tangannya dilipat, berarti dia pasti bohong atau benci sama aku!",
+        right: "Cek konteksnya (bisa saja kedinginan), dan perhatikan apakah sikapnya tiba-tiba berubah saat topik tertentu dibahas.",
+        challenge: "Di 1 rapat atau obrolan hari ini, amati apakah arah kaki & tubuh lawan bicara terbuka atau mulai menutup.",
+        hook: "Tubuh selalu berbisik tentang apa yang sedang dirasakan sebelum mulut sempat mengucapkannya."
+      },
+      233: {
+        analogy: "Orang karismatik itu tidak punya sihir—mereka memancarkan 2 sinyal sekaligus: Hangat ('Aku peduli padamu') dan Kompeten ('Aku bisa diandalkan').",
+        points: [
+          "Terlalu kompeten tapi kurang hangat membuat orang segan dan menjauh; terlalu hangat tanpa kompeten bikin orang ragu.",
+          "Gunakan isyarat positif: senyum tulus, anggukan pelan, telapak tangan terbuka, dan suara yang bertenaga.",
+          "Cocokkan bahasa tubuh dengan isi pesanmu agar orang merasa kamu autentik."
+        ],
+        wrong: "Bicara berita bagus tapi dengan wajah datar dan suara lemas.",
+        right: "Tersenyum hangat, bahu rileks, dan nada suara jelas yang memancarkan antusiasme.",
+        challenge: "Ucapkan 1 kalimat antusias hari ini dengan senyum tulus dan bahu terbuka.",
+        hook: "Karisma bukan bakat lahir, melainkan kombinasi 'Hangat + Kompeten' yang bisa dilatih."
+      },
+      352: {
+        analogy: "Dokter hebat tidak langsung menyodorkan obat begitu pasien masuk pintu. Dia bertanya dulu: 'Sakitnya di mana? Sejak kapan? Apa efeknya buat aktivitasmu?'.",
+        points: [
+          "Gunakan 4 tahap pertanyaan SPIN: Situation (kondisi sekarang) → Problem (masalahnya) → Implication (akibat jika dibiarkan) → Need-payoff (manfaat jika teratasi).",
+          "Di penjualan besar, mendorong terlalu cepat justru bikin pembeli kabur.",
+          "Biarkan calon pembeli sendiri yang menyadari dan mengucapkan nilai dari solusimu."
+        ],
+        wrong: "Pak, ini barangnya canggih, fitur A-Z lengkap, beli ya!",
+        right: "Kendala apa yang paling sering bikin tim Bapak kewalahan? Kalau dibiarkan sebulan lagi, dampaknya apa?",
+        challenge: "Saat ingin meyakinkan orang, ganti 1 pernyataan promosi menjadi 1 pertanyaan tentang masalah mereka.",
+        hook: "Bukan penjual yang paling jago bicara yang menang, melainkan yang paling jago mengajukan pertanyaan."
+      },
+      // --- BATCH 2: +25 BUKU INTI (TOTAL 50 MASTERCLASS) ---
+      316: {
+        analogy: "Mendengar setengah hati itu seperti membaca pesan chat sambil nonton film: kata-katanya masuk mata, tapi maknanya sama sekali tidak sampai ke hati.",
+        points: [
+          "Orang tidak selalu berhenti bicara karena sudah selesai—seringnya mereka berhenti karena melihatmu tidak benar-benar mendengarkan.",
+          "Ajukan pertanyaan terbuka yang tulus, bukan pertanyaan jebakan yang sudah punya jawaban di kepalamu.",
+          "Jangan langsung menyambar cerita dengan 'Aku juga pernah...'—tahan dulu, biarkan ceritanya menjadi pusat perhatian."
+        ],
+        wrong: "Baru dengar 1 kalimat teman curhat, langsung potong: 'Oh aku juga pernah gitu, malah lebih parah!'",
+        right: "Tunggu sampai dia selesai, lalu tanya pelan: 'Terus waktu itu apa yang paling bikin kamu kaget?'",
+        challenge: "Hari ini di 1 obrolan, jangan cerita tentang dirimu dulu sampai lawan bicara selesai bercerita penuh.",
+        hook: "Mendengarkan bukan menunggu giliran bicara, melainkan benar-benar ingin mengerti."
+      },
+      65: {
+        analogy: "Ada 5 lantai dalam gedung mendengarkan. Kebanyakan orang berhenti di lantai 1 (mendengar diri sendiri). Pendengar hebat naik sampai lantai 5 (membantu orang mendengar isi pikirannya sendiri).",
+        points: [
+          "Kurangi gangguan sebelum obrolan penting: tutup tab laptop, taruh HP terbalik.",
+          "Hitung 3 detik dalam hati setelah lawan bicara berhenti, karena sering kali kalimat terpenting baru keluar setelah jeda itu.",
+          "Perhatikan bukan cuma kata yang diucapkan, tapi juga emosi dan kata yang sengaja dihindari."
+        ],
+        wrong: "Sambil melirik notifikasi HP: 'Iya terus aja, aku dengerin kok.'",
+        right: "Taruh HP, tatap mata lawan, dan biarkan hening 2–3 detik setelah dia selesai bicara.",
+        challenge: "Latih jeda 3 detik setelah teman atau rekan selesai bicara sebelum kamu menjawab.",
+        hook: "Apa yang kita dengarkan sering jauh lebih sedikit dari apa yang sebenarnya ingin mereka sampaikan."
+      },
+      130: {
+        analogy: "Mendengar secara dalam itu seperti menyelam pakai kacamata renang: di permukaan cuma kelihatan riak ombak, tapi di bawah air kamu melihat terumbu karangnya.",
+        points: [
+          "Masuk ke obrolan dengan niat 'belajar dari dia', bukan 'mengubah pikirannya'.",
+          "Cerminkan kembali intinya dengan bahasamu: 'Kalau aku nggak salah tangkap, berarti yang bikin berat itu...'.",
+          "Berani menanyakan pertanyaan lembut yang membantu lawan merasa benar-benar terlihat."
+        ],
+        wrong: "Berdebat mencari siapa yang paling benar saat teman hanya sedang bingung.",
+        right: "Bilang dengan hangat: 'Aku pengin beneran ngerti sudut pandangmu. Ceritain dari awal yuk.'",
+        challenge: "Di 1 percakapan hari ini, rangkum ulang inti ucapan lawan bicara sebelum memberi pendapatmu.",
+        hook: "Saat seseorang merasa benar-benar dilihat, dinding pertahanannya runtuh dengan sendirinya."
+      },
+      353: {
+        analogy: "Ada 92 trik kecil dalam pergaulan seperti bumbu dapur—sedikit saja (senyum hangat, tatap mata ramah, sapa duluan) langsung bikin suasana obrolan terasa lezat.",
+        points: [
+          "Teknik 'Flooding Smile': jangan langsung nyengir kaku—tunggu 1 detik saat melihat seseorang, lalu biarkan senyum tulus melebar.",
+          "Jaga 'Sticky Eyes': pertahankan kontak mata lembut sedikit lebih lama saat lawan bicara sedang menceritakan hal penting.",
+          "Jadilah 'Detektif Perhatian': ingat detail kecil tentang hobi atau rencana temanmu, lalu tanyakan lagi di pertemuan berikutnya."
+        ],
+        wrong: "Masuk ruangan sambil menunduk main HP dan berharap orang lain mengajak ngobrol duluan.",
+        right: "Angkat kepala, sapa 1 orang dengan senyum hangat, dan tanya kabar spesifik tentang hal yang pernah ia ceritakan.",
+        challenge: "Praktikkan 'Flooding Smile' (senyum pelan & tulus) kepada 3 orang yang kamu temui hari ini.",
+        hook: "Bukan kalimat yang rumit yang membuat orang menyukaimu, melainkan kehangatan kecil yang konsisten."
+      },
+      204: {
+        analogy: "Obrolan hebat itu seperti main badminton: kalau kamu terus memegang kok dan tidak mau mengoper balik (monolog), permainannya langsung mati.",
+        points: [
+          "Jangan multitasking saat ngobrol—hadirlah penuh di momen itu.",
+          "Jangan menggurui: anggap selalu ada sesuatu yang baru yang bisa kamu pelajari dari siapa pun.",
+          "Berani berkata singkat dan jelas, serta jangan malu mengakui 'Aku nggak tahu' dengan jujur."
+        ],
+        wrong: "Menghujani lawan bicara dengan nasihat panjang padahal dia baru saja selesai menyapa.",
+        right: "Ajukan 1 pertanyaan terbuka ('Bagaimana rasanya...?') lalu nikmati mendengarkan ceritanya.",
+        challenge: "Selama 10 menit ngobrol hari ini, taruh HP di luar jangkauan tanganmu.",
+        hook: "Kualitas percakapanmu menentukan kualitas hubunganmu dengan dunia."
+      },
+      244: {
+        analogy: "Mantan agen FBI pakai rumus pertemanan sederhana: Kedekatan + Frekuensi + Lama waktu + Intensitas = Rasa Suka. Semakin sering kamu memberi sinyal 'aman', semakin cepat orang percaya.",
+        points: [
+          "Gunakan 3 sinyal ramah tanpa suara: alis sedikit terangkat sekilas, kepala sedikit miring tanda mendengar, dan senyum tulus.",
+          "Berlakukan 'Aturan Emas': buat orang lain merasa bangga tentang dirinya saat berada di dekatmu.",
+          "Uji kecocokan bertahap—jangan langsung curhat rahasia berat di pertemuan pertama."
+        ],
+        wrong: "Wajah tegang tanpa ekspresi dan sibuk bicara soal kehebatan diri sendiri.",
+        right: "Kepala miring santai saat mendengar, senyum ramah, dan puji hal positif yang nyata dari lawan bicara.",
+        challenge: "Buat 1 orang tersenyum hari ini hanya dengan memberinya rasa dihargai dan didengarkan.",
+        hook: "Jika kamu membuat orang merasa nyaman dengan dirinya sendiri, mereka otomatis menyukaimu."
+      },
+      253: {
+        analogy: "Di balik setiap pertengkaran besar, sebenarnya ada 3 film berbeda yang diputar sekaligus: film 'Siapa Benar', film 'Perasaanku', dan film 'Siapa Diriku'.",
+        points: [
+          "Pisahkan 'niat' dari 'dampak': bisa jadi niat dia baik, tapi dampaknya melukaimu—jangan langsung menuduh dia jahat.",
+          "Akui peranmu sendiri dalam masalah itu (walau cuma 10%), karena itu langsung menurunkan sikap defensif lawan.",
+          "Ubah tujuan dari 'Membujuk dia berubah' menjadi 'Memahami kedua sisi supaya sama-sama belajar'."
+        ],
+        wrong: "Kamu sengaja bikin aku malu di depan semua orang!",
+        right: "Mungkin niatmu tadi cuma bercanda, tapi dampaknya aku jadi malu. Aku juga salah karena nggak langsung bilang.",
+        challenge: "Saat kesal hari ini, tanya pada diri sendiri: 'Jangan-jangan niatnya beda dengan dampaknya?'",
+        hook: "Pertengkaran berubah jadi pertumbuhan begitu kita berhenti menebak niat buruk orang lain."
+      },
+      237: {
+        analogy: "Dalam bela diri judo, kita tidak membalas pukulan dengan pukulan—kita mengarahkan tenaga lawan dengan lembut agar tidak ada yang terluka. Verbal Judo melakukan hal sama dengan kata-kata.",
+        points: [
+          "Jangan pernah bereaksi pada hinaan kasar; dengarkan pesan sebenarnya di balik amarah orang itu.",
+          "Gunakan rumus 5 langkah: Sapa → Dengarkan → Ulangi perasaannya → Beri alasan jelas → Tawarkan pilihan.",
+          "Orang hampir selalu lebih mau menurut ketika mereka tahu 'kenapa' suatu aturan perlu dilakukan."
+        ],
+        wrong: "Jangan teriak-teriak di sini! Keluar sana kalau nggak suka!",
+        right: "Saya mengerti Bapak kecewa menunggu lama. Saya bantu selesaikan sekarang—lebih nyaman kita cek di meja A atau via chat?",
+        challenge: "Saat ada orang yang nadanya agak ketus hari ini, tetap jawab dengan suara lebih pelan dan lebih lembut.",
+        hook: "Kata-kata tenang yang tepat lebih kuat daripada teriakan sekeras apa pun."
+      },
+      258: {
+        analogy: "Presentasi itu bukan memamerkan kepintaranmu, melainkan memberikan 'satu hadiah ide' yang bisa dirakit ulang di dalam kepala penonton.",
+        points: [
+          "Selalu tentukan 'Throughline' (1 kalimat benang merah): seluruh cerita dan datamu harus melayani kalimat itu.",
+          "Gunakan bahasa yang biasa dipakai temanmu sehari-hari; kalau pakai istilah asing, jelaskan dulu artinya.",
+          "Jaga keaslianmu—penonton memaafkan rasa gugup, tapi tidak suka orang yang berpura-pura hebat."
+        ],
+        wrong: "Mengisi 1 slide dengan 5 topik berbeda yang tidak saling nyambung.",
+        right: "Bangun seluruh presentasi dari 1 kalimat inti, lalu buang semua poin yang tidak mendukungnya.",
+        challenge: "Tulis 1 kalimat benang merah untuk rapat atau presentasimu berikutnya sebelum membuka PowerPoint.",
+        hook: "Ide hebat yang dikemas jelas bisa mengubah hidup siapa pun yang mendengarnya."
+      },
+      98: {
+        analogy: "Suaramu itu seperti alat musik paling berharga yang kamu punya gratis sejak lahir. Cara kamu mengaturnya membuat orang mengantuk atau langsung terpikat.",
+        points: [
+          "Hindari 7 dosa bicara (HAIL kebalikannya): jangan bergosip, menghakimi, terlalu negatif, mengeluh, menyalahkan, melebih-lebihkan, atau memaksa.",
+          "Berpegang pada HAIL: Honesty (jujur), Authenticity (apa adanya), Integrity (konsisten), Love (berniat baik).",
+          "Variasikan nada, kecepatan, volume, dan jeda diam supaya suaramu terasa hidup."
+        ],
+        wrong: "Bicara datar seperti membaca teks pengumuman tanpa jeda dan tanpa semangat.",
+        right: "Pelankan suara dan beri jeda 1 detik tepat sebelum mengucapkan kata yang paling penting.",
+        challenge: "Latih 1 hari penuh tanpa bergosip dan tanpa mengeluh hal kecil yang tidak perlu.",
+        hook: "Bicara dengan niat baik (HAIL) membuat setiap kata yang keluar dari mulutmu terasa menenangkan."
+      },
+      236: {
+        analogy: "Steve Jobs tidak menjual laptop dengan daftar angka teknis—ia menciptakan panggung cerita di mana penonton langsung merasa ingin ikut ke masa depan.",
+        points: [
+          "Aturan 3: kelompokkan penjelasanmu dalam 3 bagian besar agar otak penonton tidak kewalahan.",
+          "Tampilkan slide yang sangat bersih—1 gambar kuat + maksimal 1 kalimat pendek.",
+          "Ciptakan 'momen tak terlupakan' (1 demo nyata atau 1 kalimat pendek yang mudah dikutip, seperti '1.000 lagu di saku Anda')."
+        ],
+        wrong: "iPod ini memiliki hard drive berkapasitas 5 GB dengan antarmuka FireWire.",
+        right: "1.000 lagu di dalam saku celana Anda.",
+        challenge: "Ubah 1 fitur angka yang membosankan menjadi 1 kalimat manfaat yang langsung terbayang.",
+        hook: "Orang tidak membeli angka spesifikasi—mereka membeli gambaran hidup yang lebih baik."
+      },
+      193: {
+        analogy: "Data itu seperti mainan Lego yang berserakan di lantai. Storytelling with Data merapikannya supaya dalam 3 detik semua orang langsung melihat bentuk rumahnya.",
+        points: [
+          "Buang 'sampah visual' di grafik: garis kotak terlalu ramai, warna-warni berlebihan, dan teks miring.",
+          "Gunakan warna abu-abu untuk data latar belakang, lalu 1 warna mencolok HANYA untuk angka yang paling penting.",
+          "Tulis judul grafik sebagai KESIMPULAN ('Penjualan naik 25% di Q3'), bukan label polos ('Grafik Penjualan')."
+        ],
+        wrong: "Judul grafik: 'Data Laporan Q1–Q4' dengan 8 warna pelangi berbeda.",
+        right: "Judul grafik: 'Keterlambatan turun separuh sejak Maret' dengan hanya garis Maret ke atas yang diberi warna tegas.",
+        challenge: "Cek 1 slide/tabel terakhir yang kamu buat: hapus 1 hal yang tidak perlu agar intinya lebih menonjol.",
+        hook: "Grafik terbaik adalah grafik yang intinya langsung dipahami dalam 5 detik."
+      },
+      70: {
+        analogy: "Memerintah pakai daftar aturan itu seperti memberi kompas rusak. Memimpin pakai cerita itu seperti mengajak tim melihat langsung peta jalan dan tujuannya.",
+        points: [
+          "Cerita kerja yang bagus tidak perlu panjang—cukup 1–2 menit saja.",
+          "Struktur cepat CAR: Context (situasi awal) → Action (tindakan) → Result (hasil & pelajarannya).",
+          "Gunakan cerita untuk menanamkan nilai kerja, membangun semangat, dan menjelaskan arah baru."
+        ],
+        wrong: "Mulai besok kalian semua harus lebih peduli pada pelanggan!",
+        right: "Ceritakan 1 kisah nyata saat rekan tim membantu pelanggan sampai pelanggan itu terharu dan kembali lagi.",
+        challenge: "Ganti 1 nasihat abstrak hari ini dengan 1 contoh cerita pendek 60 detik.",
+        hook: "Orang sering melupakan perintah dari slide, tapi mereka mengingat cerita dari pemimpinnya."
+      },
+      10: {
+        analogy: "Cerita yang kuat selalu punya 3 bahan sederhana: Seorang tokoh, Satu keinginan/tujuan, dan Satu rintangan yang harus dilewati.",
+        points: [
+          "Mulai dari 'Apa yang dipertaruhkan?' supaya pendengar peduli dengan hasilnya.",
+          "Pakai detail indrawi kecil (suara, warna, perasaan singkat) supaya otak pendengar ikut menonton filmnya.",
+          "Akhiri cerita dengan perubahan atau pelajaran yang relevan untuk pendengar, bukan pamer tentang dirimu."
+        ],
+        wrong: "Aku ikut lomba dan akhirnya menang juara satu.",
+        right: "Sepuluh menit sebelum naik panggung, suaraku hampir hilang karena gugup. Aku memilih memotong setengah teksnya—dan ternyata...",
+        challenge: "Ceritakan 1 pengalaman belajarmu dengan alur: Tujuan → Rintangan → Pelajaran.",
+        hook: "Tanpa rintangan, sebuah kejadian cuma laporan; dengan rintangan, ia menjadi cerita."
+      },
+      234: {
+        analogy: "Kalau lawan berunding berkata 'TIDAK' sambil marah, itu belum akhir permainan—itu baru awal. Jangan membalas, 'naik dulu ke balkon' supaya pikiranmu tetap dingin.",
+        points: [
+          "Go to the Balcony: saat diprovokasi, ambil jeda mental seolah melihat dirimu sendiri dari balkon atas.",
+          "Step to Their Side: dengarkan, setujui poin kecil yang memang benar, lalu buat mereka ikut merasa dihargai.",
+          "Build Them a Golden Bridge: buat kesepakatan terasa seperti kemenangan dan ide yang menyelamatkan muka mereka."
+        ],
+        wrong: "Kalau kamu nggak setuju, ya udah proyeknya batal aja!",
+        right: "Aku paham kamu butuh kepastian biaya. Gimana kalau kita uji coba skala kecil dulu 2 minggu supaya risikomu minimal?",
+        challenge: "Saat mendengar kata 'Tidak' hari ini, tahan diri dan tanya: 'Apa yang paling kamu khawatirkan?'",
+        hook: "Tugas kita bukan mengalahkan lawan di meja perundingan, melainkan membantu mereka merasa aman untuk berkata 'ya'."
+      },
+      28: {
+        analogy: "Negosiasi bukan perang dengan pedang di ruang rapat—negosiasi adalah seni bertukar hal yang tidak terlalu penting bagimu dengan hal yang sangat berharga bagi lawan.",
+        points: [
+          "Mulai selalu dari gambar di kepala pihak lain (apa yang benar-benar penting buat mereka saat ini).",
+          "Bangun langkah kecil bertahap: lebih baik sepakat hal kecil dulu daripada memaksa langsung deal besar.",
+          "Hormati orang lain—orang yang merasa dihargai sering memberi kelonggaran jauh lebih besar."
+        ],
+        wrong: "Menuntut diskon besar tanpa memberi keuntungan apa pun bagi penjual.",
+        right: "Tawarkan sesuatu yang mudah buatmu (misalnya bayar lebih cepat / pesan rutin) sebagai tukar keringanan harga.",
+        challenge: "Dalam 1 kesepakatan kecil hari ini, tanyakan dulu: 'Apa hal paling penting buatmu di sini?'",
+        hook: "Di hampir setiap negosiasi, hubungan baik dan rasa hormat adalah mata uang terkuat."
+      },
+      309: {
+        analogy: "Ada kata-kata tertentu yang bekerja seperti tombol rahasia di otak—perbedaan satu kata saja bisa membuat orang langsung tertarik atau langsung menutup pintu.",
+        points: [
+          "Gunakan kata identitas ('Apakah kamu ingin jadi *pemilih* yang cerdas?' bukan cuma 'Ayo *memilih*').",
+          "Kata 'Karena' punya kekuatan besar—memberi alasan singkat (meski sederhana) membuat orang lebih siap membantu.",
+          "Tanyakan pertanyaan yang meminta saran ('Bagaimana pendapatmu...?'), bukan sekadar meminta persetujuan."
+        ],
+        wrong: "Boleh tolong bantu kerjakan ini?",
+        right: "Boleh tolong bantu cek bagian ini *karena* aku mau memastikan angkanya akurat sebelum dikirim siang ini?",
+        challenge: "Selipkan kata 'karena' (dengan alasan jujur) saat meminta bantuan hari ini.",
+        hook: "Satu kata yang tepat bisa mengubah jawaban 'nanti dulu' menjadi 'ayo sekarang'."
+      },
+      36: {
+        analogy: "Pembaca sibuk tidak membaca huruf demi huruf—mereka memindai (scanning) halamanmu seperti elang mencari mangsa. Buat intinya langsung menyala!",
+        points: [
+          "Tulis sesingkat mungkin: makin sedikit kata yang kamu tulis, makin besar peluang pesanmu dibaca sampai selesai.",
+          "Gunakan format ramah mata: kalimat pendek, jarak antar paragraf, dan huruf tebal hanya pada inti tindakan.",
+          "Jika kamu butuh tindakan spesifik, sebutkan 'Siapa melakukan Apa dan Kapan' dengan sangat jelas."
+        ],
+        wrong: "Paragraf rapat 10 baris di WhatsApp/email dengan tanggal deadline tersembunyi di tengah.",
+        right: "Tulis di baris paling atas: 'Mohon konfirmasi *Ya/Tidak* sebelum *Kamis jam 16.00*.'",
+        challenge: "Kirim 1 pesan kerja/belajar hari ini yang bisa dibaca dan dipahami dalam waktu kurang dari 10 detik.",
+        hook: "Jika pesanmu terlalu panjang untuk dibaca cepat, pesanmu sebenarnya tidak pernah terkirim."
+      },
+      137: {
+        analogy: "Di WhatsApp dan email, orang tidak bisa melihat senyummu. Jadi satu titik di belakang kata 'Oke.' bisa terdengar seperti orang yang sedang marah besar!",
+        points: [
+          "Singkat bukan selalu jelas—beri konteks hangat di pesan digital supaya nada bicaramu tidak disalahpahami.",
+          "Hargai waktu balas: balas singkat 'Sudah saya terima, saya cek besok pagi ya' jauh lebih baik daripada diam tanpa kabar.",
+          "Kalau pesan chat sudah bolak-balik 3 kali dan makin bingung, langsung pindah ke telepon 2 menit."
+        ],
+        wrong: "Membalas email panjang hanya dengan 1 kata: 'Oke.'",
+        right: "Terima kasih infonya! Sudah aku baca dan sangat jelas—nanti aku kirim revisinya jam 3 sore ya.",
+        challenge: "Saat terima pesan penting hari ini, balas konfirmasi ramah dalam 1 kalimat meskipun jawabannya baru siap nanti.",
+        hook: "Di layar HP, kejelasan dan kehangatan adalah bahasa tubuh barumu."
+      },
+      268: {
+        analogy: "Berbicara bertele-tele itu seperti mengajak teman jalan muter 5 kilometer padahal toko yang dituju ada di seberang jalan.",
+        points: [
+          "Rumus BRIEF: Background (latar singkat) → Reason (alasan) → Information (poin kunci) → End (kesimpulan) → Follow-up (langkah lanjut).",
+          "Siapkan cerita utama dalam ukuran 30 detik sebelum masuk rapat penting.",
+          "Hargai perhatian orang lain seperti uang—semakin sedikit kamu boroskan, semakin tinggi nilai setiap katamu."
+        ],
+        wrong: "Bercerita 10 menit soal proses panjang sebelum menjawab pertanyaan 'ya atau tidak'.",
+        right: "Jawab dulu dalam 1 kalimat jelas, lalu tanya: 'Mau saya jelaskan detail alasannya?'",
+        challenge: "Jawab 1 pertanyaan hari ini dengan maksimal 2 kalimat tajam sebelum menambah detail.",
+        hook: "Siapa yang mampu meringkas dengan jernih, dialah yang biasanya memimpin ruangan."
+      },
+      325: {
+        analogy: "Enam puluh detik pertama rapat itu seperti trailer film. Kalau menit pertamanya membosankan atau membingungkan, penonton langsung main HP di dalam hati.",
+        points: [
+          "Mulai dengan 3 bagian singkat: Konteks (topik apa) → Tujuan (kenapa kita bahas sekarang) → Hasil yang diminta (apa yang kamu butuhkan).",
+          "Jangan mulai dari cerita panjang dari masa lalu saat orang masih bertanya 'ini lagi bahas apa sih?'.",
+          "Latih kalimat pembukamu selama 15 detik sebelum menelepon atau masuk rapat."
+        ],
+        wrong: "Jadi begini, kemarin waktu saya buka file lama terus ngobrol sama si A...",
+        right: "Topiknya soal jadwal peluncuran minggu depan. Saya butuh keputusan kita soal 2 opsi ini dalam 10 menit.",
+        challenge: "Gunakan pola 'Konteks → Tujuan → Permintaan' saat memulai 1 obrolan kerja/belajar hari ini.",
+        hook: "Jika kamu memenangkan menit pertama, sisa percakapan akan berjalan dua kali lebih mudah."
+      },
+      322: {
+        analogy: "Menjual bukan berarti memaksa orang membeli barang mahal. Setiap kali kamu meyakinkan teman memilih tempat makan atau meyakinkan dosen soal idemu, kamu sedang 'menjual'.",
+        points: [
+          "Prinsip ABC baru: Attunement (selaraskan diri dengan lawan) → Buoyancy (tetap tangguh saat ditolak) → Clarity (bantu orang melihat masalah dengan jernih).",
+          "Tukar peran sejenak: bayangkan duduk di kursi lawan bicara dan lihat apa yang benar-benar mereka rasakan.",
+          "Gunakan pertanyaan jujur dan sederhana, bukan trik tekanan yang membuat orang kapok."
+        ],
+        wrong: "Memaksa teman/klien setuju dengan terus mengulang argumenmu sendiri.",
+        right: "Tanya tulus: 'Apa pertimbangan terbesarmu sebelum memutuskan ini?'",
+        challenge: "Saat menolak ide atau ditolak hari ini, tetap tersenyum dan anggap itu latihan ketangguhan (Buoyancy).",
+        hook: "Di era sekarang, penjual terbaik bukanlah yang paling lihai berjanji, melainkan yang paling jernih membantu."
+      },
+      82: {
+        analogy: "Tubuh manusia jarang berbohong tentang rasa tidak nyaman. Seperti termometer, begitu topik sensitif muncul, tubuh langsung memberi tanda 'panas' atau 'dingin'.",
+        points: [
+          "Jangan menghakimi dari 1 gerakan saja (orang melipat tangan bisa saja memang kedinginan!).",
+          "Cari 'perubahan mendadak' tepat setelah kamu mengucapkan 1 kalimat atau pertanyaan tertentu.",
+          "Amati arah tubuh: kaki dan dada yang menghadap ke arahmu menandakan ketertarikan; menjauh menandakan ingin berhenti."
+        ],
+        wrong: "Langsung curiga seseorang berbohong hanya karena dia sekali melihat ke kiri.",
+        right: "Amati perubahan sikapnya secara keseluruhan: apakah dia tiba-tiba jadi tegang saat topik X disebut?",
+        challenge: "Perhatikan apakah tubuhmu sendiri terbuka dan ramah saat sedang mendengar orang lain bicara.",
+        hook: "Jangan membaca satu kata tubuh—bacalah satu kalimat lengkap dari perubahan perilakunya."
+      },
+      243: {
+        analogy: "Nunchi adalah 'radar suasana' dari Korea. Sebelum masuk ruangan dan langsung bicara, kamu meluangkan 5 detik untuk merasakan: ruangan ini sedang ceria, tegang, atau lelah?",
+        points: [
+          "Jangan masuk ke ruangan lalu langsung jadi pusat perhatian—amati suasana dan siapa saja yang ada dulu.",
+          "Perhatikan apa yang TIDAK diucapkan orang (hening canggung, wajah lelah, topik yang dialihkan).",
+          "Sesuaikan energimu dengan ruangan: tenang saat tegang, hangat saat santai."
+        ],
+        wrong: "Masuk rapat yang sedang serius lalu langsung bercanda keras tanpa membaca situasi.",
+        right: "Hening 5 detik saat masuk, amati ekspresi tim, lalu sesuaikan sapaan dan nada bicaramu.",
+        challenge: "Masuk ke 1 ruangan hari ini, tunggu 5 detik sebelum bicara, dan tebak suasana hatinya.",
+        hook: "Orang dengan radar suasana (Nunchi) selalu tahu kapan harus bicara dan kapan harus diam."
+      },
+      269: {
+        analogy: "Mantan petugas CIA tahu bahwa orang yang sedang menyembunyikan sesuatu biasanya tidak langsung menjawab 'Ya/Tidak'—mereka muter-muter dulu seperti mobil yang mencari jalan memutar.",
+        points: [
+          "Perhatikan jawaban 5 detik pertama setelah pertanyaan penting—saat itulah tanda menghindar paling mudah terlihat.",
+          "Waspadai tanda tidak langsung: mengulang pertanyaan untuk mengulur waktu, menjawab dengan pertanyaan balik, atau menyerang penanya.",
+          "Satu tanda belum tentu bohong; perhatikan kluster (minimal 2–3 perubahan yang muncul bersamaan)."
+        ],
+        wrong: "Langsung menuduh orang berbohong saat dia ragu-ragu menjawab satu pertanyaan.",
+        right: "Catat dalam hati saat jawaban tidak langsung, lalu tanyakan pertanyaan lanjutan yang tenang dan spesifik.",
+        challenge: "Latih mendengarkan apakah jawaban orang langsung menjawab inti pertanyaan atau malah memutar topik.",
+        hook: "Tanda paling jelas dari kebohongan sering bukan pada apa yang dikatakan, melainkan pada apa yang dihindari."
+      }
+    };
+
+    // =========================================================================
+    // 3. ALL 364 BOOKS FROM F15 LIBRARY ([id, title, author, tagline, slug, pillar])
+    // =========================================================================
+    const RAW_BOOKS = [[1,"Powerful Phrases for Dealing with Difficult People","Renée Evenson","Kalimat Tepat untuk Menghadapi Orang Sulit","powerful-phrases-for-dealing-with-difficult-people","conflict"],[2,"Relationship Currency","Ravi Rajani","Kepercayaan, Mata Uang Termahal dalam Bisnis","relationship-currency","connect"],[3,"Relationships at Work","Rachel B. Simon","Membangun jejaring tulus di dalam kantor sendiri","relationships-at-work","connect"],[4,"Business Writing Tips","Robert Bullard","Menulis Bisnis yang Mudah dan Mengena","business-writing-tips","work_write"],[5,"Can We Talk?","Roberta Chinsky Matuson","Tujuh Kunci Menghadapi Percakapan Sulit di Kantor","can-we-talk","conflict"],[6,"Conflict Resilience","Robert Bordone, Joel Salinas","Berselisih Tanpa Menyerah, Tanpa Memaksa","conflict-resilience","conflict"],[7,"Secrets of Power Negotiating","Roger Dawson","Seni Menang Tanpa Membuat Lawan Kalah","secrets-of-power-negotiating","negotiate"],[8,"Sizing People Up","Robin Dreeke","Cara Membaca dan Memprediksi Perilaku Orang","sizing-people-up","sales_read"],[9,"Story","Robert McKee","Rahasia di Balik Cerita yang Tak Terlupakan","story","story"],[10,"Unleash the Power of Storytelling","Rob Biesenbach","Seni Bercerita yang Menggerakkan Orang","unleash-the-power-of-storytelling","story"],[11,"Entrepreneurial Negotiation","Samuel Dinnar & Lawrence Susskind","Seni Bernegosiasi bagi Para Pendiri Startup","entrepreneurial-negotiation","negotiate"],[12,"Got Your Attention?","Sam Horn","Seni Memikat Perhatian dan Terhubung dengan Siapa Saja","got-your-attention","speak"],[13,"How the World Sees You","Sally Hogshead","Temukan Cara Dunia Melihat Anda di Titik Terbaik","how-the-world-sees-you","speak"],[14,"How to Untie a Balloon","Ryan Dunlap","Cara Tetap Tenang Saat Tekanan Hampir Meledak","how-to-untie-a-balloon","conflict"],[15,"How to Work with Complicated People","Ryan Leak","Bekerja Bareng Orang Rumit Tanpa Ikut Jadi Rumit","how-to-work-with-complicated-people","work_write"],[16,"POP!","Sam Horn","Rahasia Nama, Slogan, dan Pitch yang Melekat di Kepala","pop","speak"],[17,"The Art of Explanation","Ros Atkins","Seni Menjelaskan dengan Jernih dan Percaya Diri","the-art-of-explanation","speak"],[18,"Words Like Loaded Pistols","Sam Leith","Seni retorika yang diam-diam mengatur hidup kita","words-like-loaded-pistols","negotiate"],[19,"Works Well with Others","Ross McCammon","Aturan Tak Tertulis agar Sukses di Tempat Kerja","works-well-with-others","work_write"],[20,"How to Hug a Porcupine","Sean K. Smith","Merangkul Orang Sulit Tanpa Ikut Tertusuk","how-to-hug-a-porcupine","conflict"],[21,"How to Say Anything to Anyone","Shari Harley","Seni Berterus Terang Tanpa Melukai","how-to-say-anything-to-anyone","connect"],[22,"The Apology Impulse","Sean O'Meara","Ketika Kata Maaf Kehilangan Maknanya","the-apology-impulse","conflict"],[23,"The Storytelling Edge","Shane Snow, Joe Lazauskas","Kenapa Cerita Selalu Menang atas Fakta","the-storytelling-edge","story"],[24,"Don't Take Yes for an Answer","Steve Herz","Jangan Puas dengan Pujian Kosong","don-t-take-yes-for-an-answer","connect"],[25,"Habits of a Peacemaker","Steven T. Collis","Sepuluh Kebiasaan Peredam Debat Panas","habits-of-a-peacemaker","conflict"],[26,"The Art of the Tale","Steven James, Tom Morrisey","Seni Bercerita untuk Memikat Pendengar","the-art-of-the-tale","story"],[27,"The Small BIG","Steve J. Martin, Noah J. Goldstein, Robert B. Cialdini","Perubahan Kecil, Pengaruh Besar","the-small-big","negotiate"],[28,"Getting More","Stuart Diamond","Seni Negosiasi untuk Hidup Sehari-hari","getting-more","negotiate"],[29,"Magic Words","Tim David","Tujuh Kata Kecil yang Menggerakkan Orang","magic-words-2","negotiate"],[30,"Say It Well","Terry Szuplat","Temukan Suara Sendiri, Pikat Audiens Mana Pun","say-it-well","speak"],[31,"Say What They Can't Unhear","Tamsen Webster","Sembilan Prinsip Perubahan yang Bertahan Lama","say-what-they-can-t-unhear","speak"],[32,"Speak Like a CEO","Suzanne Bates","Bicara yang Membuat Orang Mau Mengikuti","speak-like-a-ceo","speak"],[33,"The Lost Art of Connecting","Susan McPherson, Jackie Ashton","Seni Menjalin Relasi yang Benar-Benar Bermakna","the-lost-art-of-connecting","connect"],[34,"Winning at Sales","Taylor A. Welch","Menjual Hingga Pembeli Berterima Kasih","winning-at-sales","sales_read"],[35,"The Exceptional Presenter","Timothy Koegel","Rumus OPEN UP untuk Menguasai Panggung","the-exceptional-presenter","speak"],[36,"Writing for Busy Readers","Todd Rogers, Jessica Lasky-Fink","Enam Prinsip Menulis untuk Pembaca Sibuk","writing-for-busy-readers","work_write"],[37,"All You Have to Do Is Ask","Wayne Baker","Kunci sukses yang sering terlupakan—berani meminta bantuan","all-you-have-to-do-is-ask","connect"],[38,"Brilliance by Design","Vicki Halsey","Merancang Pengalaman Belajar yang Menyala","brilliance-by-design","work_write"],[39,"Influence Is Your Superpower","Zoe Chance","Seni Memengaruhi Tanpa Memaksa","influence-is-your-superpower","negotiate"],[40,"Possible","William Ury","Seni Mengubah Konflik Menjadi Peluang","possible","conflict"],[41,"Wired for Story","Lisa Cron","Rahasia Otak di Balik Cerita yang Memikat","wired-for-story","story"],[42,"Women Don't Ask","Linda Babcock dan Sara Laschever","Harga Mahal dari Satu Permintaan yang Tak Diucapkan","women-don-t-ask","negotiate"],[43,"Feedback (and Other Dirty Words)","M. Tamra Chandler, Laura Dowling Grealish","Mengubah Feedback dari Ancaman Jadi Hadiah","feedback-and-other-dirty-words","conflict"],[44,"Talking to Crazy","Mark Goulston","Cara Menjangkau Orang yang Tak Bisa Dinalar","talking-to-crazy","conflict"],[45,"The Discomfort Zone","Marcia Reynolds","Seni Mengubah Percakapan Sulit Jadi Terobosan","the-discomfort-zone-2","conflict"],[46,"Unforgettable Presence","Lorraine K. Lee","Agar Kerja Kerasmu Benar-Benar Terlihat","unforgettable-presence","work_write"],[47,"Craft in the Real World","Matthew Salesses","Craft, Budaya, dan Workshop yang Lebih Adil","craft-in-the-real-world","connect"],[48,"From Conflict to Courage","Marlene Chism","Berhenti Menghindar, Mulai Memimpin","from-conflict-to-courage","conflict"],[49,"Storyworthy","Matthew Dicks","Seni Menemukan dan Menceritakan Kisah Hidup Kita","storyworthy","story"],[50,"The Introvert's Edge to Networking","Matthew Pollard","Jurus Jejaring untuk Si Pendiam","the-introvert-s-edge-to-networking","connect"],[51,"Customer Centric Selling","Michael T. Bosworth & John R. Holland","Berhenti Menjual, Bantu Pembeli Membeli","customer-centric-selling","sales_read"],[52,"Don't Say Um","Michael Chad Hoeppner","Bicara Memukau Dimulai dari Tubuh, Bukan Kepala","don-t-say-um","speak"],[53,"How to Work with (Almost) Anyone","Michael Bungay Stanier","Lima Pertanyaan untuk Hubungan Kerja Terbaik","how-to-work-with-almost-anyone","work_write"],[54,"Saving Face","Maya Hu-Chan","Menjaga Martabat, Membangun Kepercayaan","saving-face","conflict"],[55,"Steal the Show","Michael Port","Rahasia Aktor untuk Tampil Memukau","steal-the-show","speak"],[56,"The Art of Negotiation","Michael Wheeler","Seni Berimprovisasi di Meja Perundingan","the-art-of-negotiation","negotiate"],[57,"The Practical Negotiation Handbook","Melissa Davies","Lima Langkah Menuju Kesepakatan yang Langgeng","the-practical-negotiation-handbook","negotiate"],[58,"Win Every Argument","Mehdi Hasan","Seni Menang Debat Tanpa Harus Berteriak","win-every-argument","negotiate"],[59,"Conversations That Sell","Nancy Bleeke","Seni Menjual Lewat Percakapan Kolaboratif","conversations-that-sell","sales_read"],[60,"HBR Guide to Persuasive Presentations","Nancy Duarte","Seni Memikat Audiens hingga Mereka Mau Bertindak","hbr-guide-to-persuasive-presentations","negotiate"],[61,"Reach Out","Molly Beck","Satu Email Sehari, Jaringan Seumur Hidup","reach-out","work_write"],[62,"The 11 Laws of Likability","Michelle Tillis Lederman","Orang Berbisnis dengan Orang yang Mereka Sukai","the-11-laws-of-likability","connect"],[63,"Time to Think","Nancy Kline","Mendengar untuk Menyalakan Pikiran Manusia","time-to-think","listen"],[64,"Cold Calling Sucks (And That's Why It Works)","Nick Cegelski, Armand Farrokh","Seni Menelepon Orang Asing hingga Mendapat Meeting","cold-calling-sucks-and-that-s-why-it-works","sales_read"],[65,"How to Listen","Oscar Trimboli","Lima Tingkat Mendengar yang Sebenarnya","how-to-listen","listen"],[66,"The Art of Influencing Anyone","Niall Cassidy","Seni Membujuk Lewat Psikologi, Bukan Sekadar Logika","the-art-of-influencing-anyone","negotiate"],[67,"Flip-Flops and Microwaved Fish","Peter Yawitz","Aturan Tak Tertulis di Dunia Kerja","flip-flops-and-microwaved-fish","work_write"],[68,"Good Writing","Neal Allen dan Anne Lamott","36 Cara Menajamkan Setiap Kalimat yang Kita Tulis","good-writing","work_write"],[69,"How Highly Effective People Speak","Peter Andrei","Rahasia Psikologi di Balik Kata yang Memikat","how-highly-effective-people-speak","negotiate"],[70,"Lead with a Story","Paul Smith","Memimpin Lewat Cerita, Bukan Lewat Slide","lead-with-a-story","story"],[71,"Pitch Like Hollywood","Peter Desberg, Jeffrey Davis","Seni Menjual Ide ala Ruang Rapat Hollywood","pitch-like-hollywood","sales_read"],[72,"The Art of Witty Banter","Patrick King","Seni Obrolan yang Cerdas, Cepat, dan Memikat","the-art-of-witty-banter","connect"],[73,"The Humor Habit","Paul Osincup","Tertawa Itu Kebiasaan, Bukan Bakat","the-humor-habit","speak"],[74,"Conversations Worth Having","Jackie Stavros & Cheri Torres","Pertanyaan yang Mengubah Arah Percakapan","conversations-worth-having","connect"],[75,"How to Do Things with Words","J. L. Austin","Ketika Mengucapkan Berarti Melakukan Sesuatu","how-to-do-things-with-words","negotiate"],[76,"Ask","Jeff Wetzler","Kekuatan Tersembunyi di Balik Pertanyaan","ask","connect"],[77,"Find Out Anything From Anyone, Anytime","James O. Pyle, Maryann Karinch","Seni Bertanya ala Interogator Militer","find-out-anything-from-anyone-anytime","connect"],[78,"Follow Up and Close the Sale","Jeff Shore","Rahasia Penjualan Ada di Tindak Lanjut","follow-up-and-close-the-sale","sales_read"],[79,"Mastermind Dinners","Jayson Gaignard","Membangun Relasi Seumur Hidup di Meja Makan","mastermind-dinners","speak"],[80,"Objections: The Ultimate Guide for Mastering the Art and Science of Getting Past No","Jeb Blount","Seni Melewati Kata \"Tidak","objections-the-ultimate-guide-for-mastering-the-art-and-science-of-getting-past-no","negotiate"],[81,"Simply Said","Jay Sullivan","Komunikasi Jelas Dimulai dari Orang Lain","simply-said","connect"],[82,"You Say More Than You Think","Janine Driver","Rahasia Bahasa Tubuh dalam Tujuh Hari","you-say-more-than-you-think","sales_read"],[83,"5 Voices","Jeremie Kubicek, Steve Cockram","Setiap Orang Punya Suara, Tak Semua Didengar","5-voices","work_write"],[84,"Agile Selling","Jill Konrath","Jurus Belajar Cepat bagi Tenaga Penjual","agile-selling","sales_read"],[85,"Sell Like a Spy","Jeremy Hurewitz","Seni Membujuk dari Dunia Mata-Mata","sell-like-a-spy","negotiate"],[86,"Speaker, Leader, Champion","Jeremey Donovan, Ryan Avery","Rahasia Pidato Para Juara Dunia","speaker-leader-champion","speak"],[87,"The Communication Code","Jeremie Kubicek, Steve Cockram","Lima Kata Kunci di Balik Setiap Percakapan","the-communication-code","negotiate"],[88,"The Dragonfly Effect","Jennifer Aaker, Andy Smith","Empat Sayap Kecil yang Bisa Menggerakkan Ribuan Orang","the-dragonfly-effect","speak"],[89,"The Mediator's Handbook","Jennifer Beer","Seni Mendamaikan Orang yang Sedang Bertikai","the-mediator-s-handbook","conflict"],[90,"Get to the Point!","Joel Schwartzberg","Punya Topik Belum Tentu Punya Poin","get-to-the-point","speak"],[91,"Language Intelligence","Joseph J. Romm","Rahasia Kata-Kata yang Menggerakkan Hati","language-intelligence","negotiate"],[92,"Mastering Connections","Joe Navarro","Cara Agen FBI Merebut Hati Orang","mastering-connections","connect"],[93,"Negotiation Made Simple","John Lowry","Menang Berunding Tanpa Merusak Hubungan","negotiation-made-simple","negotiate"],[94,"The Power of Strangers","Joe Keohane","Mengapa Orang Asing Bisa Membuat Kita Bahagia","the-power-of-strangers","connect"],[95,"You're Invited","Jon Levy","Seni Membangun Pengaruh Lewat Sebuah Undangan","you-re-invited","negotiate"],[96,"Design for How People Learn","Julie Dirksen","Merancang Belajar yang Benar-Benar Menempel","design-for-how-people-learn","work_write"],[97,"Difficult Conversations Don't Have to Be Difficult","Jon Gordon, Amy P. Kelly","Percakapan Sulit Bisa Menyatukan Tim","difficult-conversations-don-t-have-to-be-difficult","conflict"],[98,"How to Be Heard","Julian Treasure","Rahasia Bicara yang Benar-Benar Didengar","how-to-be-heard","speak"],[99,"Lawyers, Liars and the Art of Storytelling","Jonathan Shapiro","Seni Bercerita yang Memenangkan Ruang Sidang","lawyers-liars-and-the-art-of-storytelling","story"],[100,"Noise","Joseph McCormack","Merebut Kembali Fokus di Tengah Banjir Gangguan","noise-2","work_write"],[101,"Positive Communication for Leaders","Julien C. Mirivel & Alexander Lyon","Enam Kebiasaan Kecil Pemimpin Pemersatu","positive-communication-for-leaders","connect"],[102,"The New Comedy Bible","Judy Carter","Mengubah Masalah Menjadi Tawa","the-new-comedy-bible","speak"],[103,"What We Say Matters","Judith Hanson Lasater & Ike K. Lasater","Kata yang Menyembuhkan, Bukan Melukai","what-we-say-matters","listen"],[104,"Writing for Decision Makers","Marya W. Holcombe, Judith K. Stein","Menulis Agar Atasan Berkata Ya","writing-for-decision-makers","negotiate"],[105,"Bad Meetings Happen to Good People","Leigh Espy","Seni Memimpin Rapat yang Membuahkan Hasil","bad-meetings-happen-to-good-people","work_write"],[106,"Business Chemistry","Kim Christfort","Empat Gaya Kerja dan Seni Meracik Tim Hebat","business-chemistry","work_write"],[107,"Conversational Intelligence","Judith E. Glaser","Seni Membangun Kepercayaan Lewat Percakapan","conversational-intelligence","connect"],[108,"Everybody Has a Podcast (Except You)","Justin McElroy, Travis McElroy, Griffin McElroy","Panduan Jujur Memulai Podcast Sendiri","everybody-has-a-podcast-except-you","speak"],[109,"Flipnosis","Kevin Dutton","Seni Mengubah Pikiran Orang dalam Sekejap","flipnosis","negotiate"],[110,"I Respectfully Disagree","Justin Jones-Fosu","Seni Berbeda Pendapat Tanpa Saling Melukai","i-respectfully-disagree","conflict"],[111,"Secrets of Dynamic Communication","Ken Davis","Rahasia Bicara yang Fokus dan Mengena","secrets-of-dynamic-communication","speak"],[112,"Communicate in a Crisis","Kate Hartley","Menjaga Kepercayaan Saat Badai Melanda","communicate-in-a-crisis","work_write"],[113,"Designing & Leading Life-Changing Workshops","Ken Nelson","Ruang Aman Tempat Orang Berani Berubah","designing-leading-life-changing-workshops","work_write"],[114,"How to Be a People Magnet","Leil Lowndes","Cara Memikat Teman dan Kekasih Seumur Hidup","how-to-be-a-people-magnet","speak"],[115,"Presentation Advantage","Kory Kogon, Breck England & Julie Schmidt","Presentasi yang Menggerakkan, Bukan Menidurkan","presentation-advantage","speak"],[116,"Writing That Works","Kenneth Roman","Menulis Singkat, Jelas, dan Menggerakkan","writing-that-works","work_write"],[117,"Yes, And","Kelly Leonard","Dua Kata Panggung Komedi yang Mengubah Cara Kita Bekerja Sama","yes-and","negotiate"],[118,"The Pause Principle","Cynthia Kane","Seni Tetap Tenang di Situasi Sulit","the-pause-principle","conflict"],[119,"Visual Thinking for Design","Colin Ware","Cara Otak Melihat dan Desain yang Bekerja","visual-thinking-for-design","connect"],[120,"Pitch","Danny Fontaine","Seni memikat dan meyakinkan audiens mana pun","pitch","speak"],[121,"The Art of Saying NO","Damon Zahariades","Berani Menolak Tanpa Rasa Bersalah","the-art-of-saying-no","conflict"],[122,"Write Your Book in a Flash","Dan Janal","Sistem Cepat Menulis Buku Impian Anda","write-your-book-in-a-flash","work_write"],[123,"Economical Writing","Deirdre Nansen McCloskey","35 Aturan Menulis Jernih dan Meyakinkan","economical-writing","work_write"],[124,"Effective HR Communication","Debra Corey","Agar Program HR Benar-Benar Didengar","effective-hr-communication","work_write"],[125,"Making a Point","David Crystal","Kisah Rewel Tanda Baca Bahasa Inggris","making-a-point","work_write"],[126,"Powershift","Daymond John, Daniel Paisner","Seni Menggeser Kekuasaan ke Pihak Kita","powershift","negotiate"],[127,"The Bullseye Principle","David Lewis & G. Riley Mills","Rahasia Aktor agar Pesan Selalu Kena Sasaran","the-bullseye-principle","speak"],[128,"The Cactus and Snowflake at Work","Devora Zack","Saat Si Logis dan Si Perasa Bekerja Bersama","the-cactus-and-snowflake-at-work","work_write"],[129,"The Science of Selling","David Hoffeld","Menjual Selaras dengan Cara Otak Membeli","the-science-of-selling","sales_read"],[130,"Deep Listening","Emily Kasriel","Seni Mendengar yang Mengubah Hubungan","deep-listening","listen"],[131,"Helping","Edgar H Schein","Seni Menolong Tanpa Merendahkan Orang Lain","helping","listen"],[132,"Humble Inquiry","Edgar H Schein","Seni Bertanya, Bukan Sekadar Memberi Tahu","humble-inquiry","speak"],[133,"Talk","Elizabeth Stokoe","Rahasia Kecil di Balik Setiap Obrolan","talk","connect"],[134,"The Crisis Casebook","Edward Segal","Pelajaran Krisis dari Brand Terbesar Dunia","the-crisis-casebook","work_write"],[135,"The Power of Visual Storytelling","Ekaterina Walter, Jessica Gioglio","Saat Gambar Bicara Lebih Keras dari Kata","the-power-of-visual-storytelling","story"],[136,"Conversations That Win the Complex Sale","Erik Peterson & Tim Riesterer","Musuh Terbesar Penjual Bukan Pesaingnya","conversations-that-win-the-complex-sale","sales_read"],[137,"Digital Body Language","Erica Dhawan","Membaca Isyarat di Balik Layar","digital-body-language","sales_read"],[138,"Mastering Communication at Work","Ethan F. Becker, Jon Wortmann","Bicara di Kantor agar Benar-Benar Didengar","mastering-communication-at-work","work_write"],[139,"Reading Like a Writer","Francine Prose","Belajar Menulis dari Membaca Kata demi Kata","reading-like-a-writer","negotiate"],[140,"Stories for Work","Gabrielle Dolan","Seni Bercerita yang Menggerakkan Orang di Kantor","stories-for-work","story"],[141,"The Secret Language of Work","Erin McGoff","Kata yang Tepat, Karier yang Melesat","the-secret-language-of-work","negotiate"],[142,"Words That Work","Frank Luntz","Bukan yang Kita Ucapkan, tetapi yang Orang Dengar","words-that-work","negotiate"],[143,"How to Fix Meetings","Graham Allcott & Hayley Watts","Rapat Lebih Sedikit, Hasil Lebih Nyata","how-to-fix-meetings","work_write"],[144,"Once Upon a Stranger","Gillian Sandstrom","Kekuatan obrolan kecil dengan orang asing","once-upon-a-stranger","connect"],[145,"Sell or Be Sold","Grant Cardone","Semua Orang Menjual, Sadar atau Tidak","sell-or-be-sold","sales_read"],[146,"Spin Sucks","Gini Dietrich","Membangun reputasi dengan jujur di era digital","spin-sucks","connect"],[147,"The Orderly Conversation","Dale Ludwig & Greg Owen-Boger","Presentasi Bisnis Bukan Pidato, Melainkan Percakapan","the-orderly-conversation","speak"],[148,"Beyond Reason","Roger Fisher, Daniel Shapiro","Emosi, Senjata Rahasia Saat Bernegosiasi","beyond-reason","negotiate"],[149,"Co-Active Coaching","Henry Kimsey-House, Karen Kimsey-House","Rahasia Percakapan yang Mengubah Hidup","co-active-coaching","connect"],[150,"Do I Make Myself Clear?","Harold Evans","Kalimat Jernih, Pikiran Jernih","do-i-make-myself-clear","connect"],[151,"Coffee Lunch Coffee","Alana Muller","Seni Membangun Jejaring Lewat Secangkir Kopi","coffee-lunch-coffee","connect"],[152,"Hello, My Name Is Awesome","Alexandra Watkins","Rahasia Menciptakan Nama Merek yang Melekat di Ingatan","hello-my-name-is-awesome","connect"],[153,"If I Understood You, Would I Have This Look on My Face?","Alan Alda","Seni Memahami Orang Lain Sebelum Ingin Dipahami","if-i-understood-you-would-i-have-this-look-on-my-face","listen"],[154,"Talk Lean","Alan Palmer","Lugas Tanpa Kasar, Rapat Cepat Tuntas","talk-lean","work_write"],[155,"Don't Buy It","Anat Shenker-Osorio","Bahasa yang Diam-Diam Membentuk Ekonomi Kita","don-t-buy-it","connect"],[156,"Get It","AmyK Hutchens","Lima Langkah Meraih Apa yang Kita Inginkan","get-it","work_write"],[157,"Interviewology","Anna Papalia","Menang Wawancara dengan Mengenal Diri Sendiri","interviewology","work_write"],[158,"Persuasive Copywriting","Andy Maslen","Menulis untuk Menyentuh Hati, Lalu Menjual","persuasive-copywriting","negotiate"],[159,"Power Questions","Andrew Sobel, Jerold Panas","Kekuatan Pertanyaan yang Tepat","power-questions","connect"],[160,"Power Relationships","Andrew Sobel, Jerold Panas","Hukum Tak Tertulis Hubungan yang Luar Biasa","power-relationships","speak"],[161,"Strategic Connections","Anne Baber, Lynne Waymon, André Alphonso, Jim Wylde","Membangun Jejaring yang Berlandaskan Kepercayaan","strategic-connections","connect"],[162,"Strategic Storytelling","Anjali Sharma","Cerita yang Menggerakkan Orang di Tempat Kerja","strategic-storytelling","story"],[163,"Weekend Language","Andy Craig, Dave Yewman","Bahasa Akhir Pekan untuk Presentasi","weekend-language","speak"],[164,"What To Do If...?","Anne-Maartje Oud","Kartu contekan untuk momen sulit di kantor","what-to-do-if","conflict"],[165,"Words Can Change Your Brain","Andrew Newberg, Mark Robert Waldman","Saat Kata-Kata Mengubah Isi Kepala","words-can-change-your-brain","negotiate"],[166,"Communicate to Influence","Ben Decker & Kelly Decker","Dari Sekadar Menyampaikan ke Menggerakkan Orang","communicate-to-influence","negotiate"],[167,"Elite Sales Strategies","Anthony Iannarino","Berhenti Jadi Penjual, Mulailah Jadi Penunjuk Jalan","elite-sales-strategies","sales_read"],[168,"Sales Pitch","April Dunford","Seni Bercerita agar Pembeli Berani Memilih Anda","sales-pitch","story"],[169,"Smart Calling","Art Sobczak","Menelepon Orang Asing Tanpa Takut Ditolak","smart-calling","sales_read"],[170,"Split the Pie","Barry Nalebuff","Cara Baru Berunding—Bagi Kuenya Sama Rata","split-the-pie","negotiate"],[171,"The Pyramid Principle","Barbara Minto","Mulai dari jawaban, pembaca pun langsung paham","the-pyramid-principle","work_write"],[172,"Good Arguments","Bo Seo","Belajar Berdebat untuk Mendengar dan Didengar","good-arguments","listen"],[173,"Pitch Perfect","Bill McGowan, Alisa Bowman","Tujuh Prinsip agar Ucapan Kita Langsung Kena","pitch-perfect","speak"],[174,"Raise Your Voice","Brian Sooy","Menyuarakan Misi agar Didengar Dunia","raise-your-voice","speak"],[175,"Speak, Memorably","Bill McGowan, Juliana Silva","Seni Bicara yang Tak Mudah Dilupakan","speak-memorably","speak"],[176,"The 3-Minute Rule","Brant Pinvidic","Bicara Lebih Singkat, Hasil Lebih Besar","the-3-minute-rule","speak"],[177,"The Art of Persuasion","Bob Burg","Memenangkan Hati Orang Tanpa Harus Mengintimidasi","the-art-of-persuasion","negotiate"],[178,"The Bartering Mindset","Brian C. Gunia","Seni Bernegosiasi dengan Pola Pikir Barter","the-bartering-mindset","negotiate"],[179,"The Etiquette Edge","Beverly Langford","Sopan Santun, Senjata Rahasia Karier Modern","the-etiquette-edge","work_write"],[180,"Five Stars","Carmine Gallo","Rahasia Komunikasi dari Baik ke Hebat","five-stars","speak"],[181,"Gravitas","Caroline Goyder","Bicara Tenang, Didengar, dan Dipercaya","gravitas","speak"],[182,"Made You Look","Carmen Simon","Rahasia Sains agar Pesan Kita Dilirik","made-you-look","speak"],[183,"No Explanation Required!","Carol Sankar","Berhenti Menjelaskan, Mulai Didengar","no-explanation-required","speak"],[184,"People Skills","Robert Bolton","Seni Mendengar, Bersuara, dan Berdamai","people-skills","listen"],[185,"The Seven Tensions of Negotiation","Cash Nickerson","Tujuh Ketegangan di Balik Setiap Negosiasi","the-seven-tensions-of-negotiation","negotiate"],[186,"The Silent Language of Leaders","Carol Kinsey Goman","Tubuh Pemimpin Bicara Lebih Keras","the-silent-language-of-leaders","sales_read"],[187,"Why Are We Yelling?","Buster Benson","Seni Berbeda Pendapat yang Produktif","why-are-we-yelling","conflict"],[188,"Effective Meetings","Chris Fenning","Rapat Lebih Singkat, Hasil Jauh Lebih Nyata","effective-meetings","work_write"],[189,"Every Job Is a Sales Job","Cindy McGovern","Seni Menjual untuk Menang di Tempat Kerja","every-job-is-a-sales-job","sales_read"],[190,"Human Hacking","Christopher Hadnagy","Seni Memikat Hati Tanpa Menipu Siapa Pun","human-hacking","sales_read"],[191,"Humor Me","Chris Duffy","Tertawa Lebih Sering, Hidup Lebih Utuh","humor-me","speak"],[192,"Managing Online Reputation","Charlie Pownall","Saat satu unggahan bisa meruntuhkan nama baik","managing-online-reputation","work_write"],[193,"Storytelling with Data","Cole Nussbaumer Knaflic","Seni Bercerita Lewat Data","storytelling-with-data","story"],[194,"The Art of Conscious Conversations","Chuck Wisner","Mengubah Cara Kita Bicara dan Mendengar","the-art-of-conscious-conversations","listen"],[195,"The Art of Influence","Chris Widener","Pengaruh Sejati Dimulai dari Siapa Diri Kita","the-art-of-influence","negotiate"],[196,"The Yes Book","Clive Rich","Seni Bernegosiasi yang Lebih Baik","the-yes-book","negotiate"],[197,"Public Relations","Edward L. Bernays","Sejarah dan Cara Kerja Hubungan Masyarakat","public-relations","work_write"],[198,"The Engineering of Consent","Edward L. Bernays","Merancang Dukungan Publik Selangkah demi Selangkah","the-engineering-of-consent","negotiate"],[199,"Smart, Not Loud","Jessica Chen","Cara Cerdas Bersinar di Kantor Tanpa Harus Berisik","smart-not-loud","work_write"],[200,"Draft No. 4","John McPhee","Rahasia Tulisan Bagus Ada di Draf Keempat","draft-no-4","work_write"],[201,"Endless Referrals","Bob Burg","Rahasia Jaringan yang Tak Pernah Kering","endless-referrals","sales_read"],[202,"Smart Brevity","Jim VandeHei, Mike Allen & Roy Schwartz","Seni Mengatakan Lebih Banyak dengan Lebih Sedikit","smart-brevity","work_write"],[203,"The Sense of Style","Steven Pinker","Seni Menulis Jernih untuk Pembaca yang Tak Terlihat","the-sense-of-style","work_write"],[204,"We Need to Talk","Celeste Headlee","Seni Bercakap yang Benar-benar Didengar","we-need-to-talk","connect"],[205,"Writing Down the Bones","Natalie Goldberg","Menulis sebagai Latihan untuk Benar-Benar Hadir","writing-down-the-bones","work_write"],[206,"Better Small Talk","Patrick King","Dari Basa-Basi Menuju Obrolan yang Bermakna","better-small-talk","connect"],[207,"Connect","David Bradford & Carole Robin","Membangun Hubungan yang Benar-Benar Dalam","connect","connect"],[208,"Conversationally Speaking","Alan Garner","Rahasia Mengobrol yang Teruji Riset Puluhan Tahun","conversationally-speaking","speak"],[209,"Crucial Accountability","Kerry Patterson, Joseph Grenny, Ron McMillan, Al Switzler & David Maxfield","Menagih Janji Tanpa Merusak Hubungan","crucial-accountability","conflict"],[210,"Flip the Script","Oren Klaff","Biarkan Mereka Merasa Itu Ide Sendiri","flip-the-script","negotiate"],[211,"Gap Selling","Keenan","Menjual Lewat Celah Masalah Pembeli","gap-selling","sales_read"],[212,"Get the Truth","Philip Houston, Michael Floyd, Susan Carnicero & Peter Romary","Seni Membuat Orang Mengaku Tanpa Tekanan","get-the-truth","sales_read"],[213,"Goodbye to Shy","Leil Lowndes","Langkah Kecil Mengusir Rasa Malu","goodbye-to-shy","connect"],[214,"How to Instantly Connect with Anyone","Leil Lowndes","Seni Membaca Perasaan Sebelum Berbicara","how-to-instantly-connect-with-anyone","speak"],[215,"How to Talk to Anyone at Work","Leil Lowndes","Trik Kecil agar Bersinar di Tempat Kerja","how-to-talk-to-anyone-at-work","connect"],[216,"Improve Your Social Skills","Daniel Wendler","Membangun Kemampuan Sosial dari Fondasinya","improve-your-social-skills","connect"],[217,"Listen Like You Mean It","Ximena Vengoechea","Dari Mendengar Sekilas ke Mendengar Sepenuh Hati","listen-like-you-mean-it","listen"],[218,"Little Red Book of Selling","Jeffrey Gitomer","12,5 Prinsip Menjadi Penjual Hebat","little-red-book-of-selling","sales_read"],[219,"Love Your Enemies","Arthur C. Brooks","Menang Berdebat Tanpa Membenci Lawan","love-your-enemies","conflict"],[220,"New Sales. Simplified.","Mike Weinberg","Cara Sederhana Memburu Pelanggan Baru","new-sales-simplified","sales_read"],[221,"Sales EQ","Jeb Blount","Kecerdasan Emosi Penentu Kesepakatan Besar","sales-eq","negotiate"],[222,"Say What You Mean","Oren Jay Sofer","Seni Berbicara dengan Sadar, Jujur, dan Hangat","say-what-you-mean","connect"],[223,"The JOLT Effect","Matthew Dixon & Ted McKenna","Saat Pembeli Takut Salah Pilih","the-jolt-effect","sales_read"],[224,"The Laws of Connection","David Robson","Sains Menjalin Hubungan yang Menyehatkan","the-laws-of-connection","connect"],[225,"The Lost Art of Listening","Michael P. Nichols","Mengapa Kita Paling Tuli pada Orang Terdekat","the-lost-art-of-listening","listen"],[226,"The Truth Detector","Jack Schafer & Marvin Karlins","Cara Membuat Orang Jujur Tanpa Bertanya","the-truth-detector","sales_read"],[227,"How to Master the Art of Selling","Tom Hopkins","Menjadi Juara di Dunia Penjualan","how-to-master-the-art-of-selling","sales_read"],[228,"Reclaiming Conversation","Sherry Turkle","Letakkan Ponsel, Mulailah Bicara Lagi","reclaiming-conversation","connect"],[229,"The 3rd Alternative","Stephen R. Covey","Mencari Jalan Ketiga di Tengah Konflik","the-3rd-alternative","conflict"],[230,"The Full Fee Agent","Chris Voss & Steve Shull","Cara Agen Properti Berhenti Memangkas Komisi","the-full-fee-agent","sales_read"],[231,"Novelist as a Vocation","Haruki Murakami","Cara Bertahan Puluhan Tahun sebagai Penulis Novel","novelist-as-a-vocation","story"],[232,"Ask for It","Linda Babcock & Sara Laschever","Seni meminta apa yang pantas kamu dapatkan","ask-for-it","negotiate"],[233,"Cues","Vanessa Van Edwards","Bahasa rahasia di balik orang yang karismatik","cues","sales_read"],[234,"Getting Past No","William Ury","Lima Langkah Mengubah Lawan Jadi Mitra","getting-past-no","negotiate"],[235,"Negotiation Genius","Deepak Malhotra & Max H. Bazerman","Menjadi Jenius di Meja Perundingan","negotiation-genius","negotiate"],[236,"The Presentation Secrets of Steve Jobs","Carmine Gallo","Rahasia presentasi yang memukau seperti Steve Jobs","the-presentation-secrets-of-steve-jobs","speak"],[237,"Verbal Judo","George J. Thompson & Jerry B. Jenkins","Seni Menenangkan Konflik dengan Kata-Kata","verbal-judo","conflict"],[238,"Social Intelligence","Daniel Goleman","Otak kita tercipta untuk saling terhubung","social-intelligence","connect"],[239,"Bird by Bird","Anne Lamott","Menulis dan Menjalani Hidup, Satu Burung demi Satu Burung","bird-by-bird","work_write"],[240,"On Writing","Stephen King","Memoar Seorang Pendongeng dan Kotak Perkakas untuk Siapa Pun yang Ingin Menulis","on-writing","story"],[241,"On Writing Well","William Zinsser","Seni menulis jernih, hangat, dan manusiawi","on-writing-well","work_write"],[242,"How Minds Change","David McRaney","Sains di balik berubahnya keyakinan dan pendirian","how-minds-change","negotiate"],[243,"The Power of Nunchi","Euny Hong","Seni Membaca Suasana Ruangan","the-power-of-nunchi","sales_read"],[244,"The Like Switch","Jack Schafer","Rahasia agen FBI menyalakan rasa suka pada siapa saja","the-like-switch","connect"],[245,"Fanatical Prospecting","Jeb Blount","Pipeline Penuh Adalah Nyawa Seorang Penjual","fanatical-prospecting","sales_read"],[246,"How I Raised Myself from Failure to Success in Selling","Frank Bettger","Dari Pemain Buangan Menjadi Salesman Legendaris","how-i-raised-myself-from-failure-to-success-in-selling","sales_read"],[247,"Thanks for the Feedback","Douglas Stone & Sheila Heen","Seni Menerima Feedback Tanpa Merasa Diserang","thanks-for-the-feedback","conflict"],[248,"Big Talk","Kalina Silverman","Seni Melewati Basa-basi Menuju Percakapan yang Berarti","big-talk","connect"],[249,"The Fine Art of Small Talk","Debra Fine","Obrolan Ringan yang Diam-diam Membentuk Seluruh Hidupmu","the-fine-art-of-small-talk","connect"],[250,"Never Eat Alone","Keith Ferrazzi & Tahl Raz","Membangun Jaringan yang Tulus—Karena Tak Ada Orang Sukses yang Sampai di Sana Sendirian","never-eat-alone","connect"],[251,"Validation","Caroline Fleck","Cara Mengubah Orang Bukan dengan Membantah, Tapi dengan Menerima","validation","listen"],[252,"4 Essential Keys to Effective Communication","Bento C. Leal III","Bukan Cintanya yang Kurang, Melainkan Cara Bicaranya","4-essential-keys-to-effective-communication","work_write"],[253,"Difficult Conversations","Douglas Stone, Bruce Patton & Sheila Heen","Tiga Percakapan Tersembunyi di Balik Setiap Pertengkaran","difficult-conversations","conflict"],[254,"Exactly What to Say","Phil M. Jones","Kata-Kata Ajaib yang Mengubah Percakapan","exactly-what-to-say","negotiate"],[255,"Words That Change Minds","Shelle Rose Charvet","Kata yang Sama Bisa Menyalakan Satu Orang dan Mematikan Orang Lain","words-that-change-minds","negotiate"],[256,"You Can Read Anyone","David J. Lieberman","Firasat Sering Salah, dan Membaca Orang Ternyata Bisa Dilatih","you-can-read-anyone","sales_read"],[257,"This Book Will Teach You How To Write Better","Neville Medhora","Dua Amplop yang Sama Persis, Isinya Menentukan Segalanya","this-book-will-teach-you-how-to-write-better","work_write"],[258,"TED Talks","Chris Anderson","Idemu Tidak Berguna Kalau Cuma Tinggal di Kepalamu","ted-talks","speak"],[259,"The Power Of A Positive No","William Ury","Menolak Tanpa Merusak Hubungan Dimulai dari Ya pada Dirimu Sendiri","the-power-of-a-positive-no","conflict"],[260,"How To Get On With Anyone","Catherine Stothart","Empat Gaya Bicara di Satu Ruangan, dan Kenapa Rapatmu Buntu","how-to-get-on-with-anyone","work_write"],[261,"Active Listening Techniques","Nixaly Leonardo","Sebagian Besar Pertengkaran Bukan Soal yang Sedang Diributkan","active-listening-techniques","listen"],[262,"Let’s Talk","Therese Huston","Kunci Supaya Masukanmu Didengar Ternyata Mendengarkan Lebih Dulu","let-s-talk","listen"],[263,"Fierce Conversations","Susan Scott","Hubunganmu Persis Sebagus Percakapan yang Berani Kamu Lakukan","fierce-conversations","conflict"],[264,"Pitch Anything","Oren Klaff","Otak yang Memutuskan Bukan Otak yang Kamu Ajak Bicara","pitch-anything","negotiate"],[265,"I Hear You","Michael S. Sorensen","Saat Orang Curhat, yang Dibutuhkan Cuma Merasa Dipahami, Bukan Solusi","i-hear-you","listen"],[266,"Negotiation Hacks","Simon Rycraft","Enam Teknik Bernegosiasi yang Bisa Dipelajari Siapa Saja, Bukan Bakat Lahir","negotiation-hacks","negotiate"],[267,"Win Bigly","Scott Adams","Kenapa Persuasi Mengalahkan Fakta, dan Cara Memakainya dengan Jujur","win-bigly","negotiate"],[268,"Brief","Joseph McCormack","Di Dunia yang Kebanjiran Informasi, Bicara Sedikit Justru Lebih Berdampak","brief","work_write"],[269,"Spy The Lie","Philip Houston, Michael Floyd & Susan Carnicero","Kenapa Kita Payah Mengenali Kebohongan, dan Apa yang Diperhatikan Para Ahli","spy-the-lie","sales_read"],[270,"Doesn’t Hurt To Ask","Trey Gowdy","Cara Terbaik Meyakinkan Seseorang Bukan dengan Memberitahu, Tapi dengan Bertanya","doesn-t-hurt-to-ask","negotiate"],[271,"The Successful Speaker","Grant Baldwin","Tepuk Tangan Berdiri, Amplop Kosong","the-successful-speaker","speak"],[272,"Neuro-Linguistic Programming For Dummies","Romilla Ready & Kate Burton","Terdengar Seperti Ilmu, Ternyata Bukan","neuro-linguistic-programming-for-dummies","speak"],[273,"If You're Not First, You're Last","Grant Cardone","Empat Pilihan Ketika Pasar Ambruk, dan Kenapa Tiga di Antaranya Kalah","if-you-re-not-first-you-re-last","connect"],[274,"HBR Guide to Better Business Writing","Bryan A. Garner","Ide Bagusmu Mati di Kotak Masuk Orang Lain","hbr-guide-to-better-business-writing","work_write"],[275,"TED Talks Storytelling","Akash Karia","Delapan Belas Menit, Tanpa Podium, Tanpa Slide","ted-talks-storytelling","story"],[276,"Start With No","Jim Camp","Kenapa Mengejar \"Sama-Sama Untung\" Justru Bikin Kamu Rugi","start-with-no","negotiate"],[277,"Thank You for Arguing","Jay Heinrichs","Seni Menang Tanpa Membuat Lawan Kalah","thank-you-for-arguing","negotiate"],[278,"Because Internet","Gretchen McCulloch","Ketika LOL Menjadi Kata","because-internet","negotiate"],[279,"No Hard Feelings","Liz Fosslien & Mollie West Duffy","Email Jam 8 Malam dari Boss","no-hard-feelings","conflict"],[280,"Negotiating the Nonnegotiable","Daniel Shapiro","Ketika Negosiasi Bukan Pilihan","negotiating-nonnegotiable","negotiate"],[281,"Politics and the English Language","George Orwell","Kalimat yang Tidak Berarti Apa-Apa","politics-and-english-language","connect"],[282,"The Culture Map","Erin Meyer","Email yang Menghancurkan Kemitraan","culture-map","work_write"],[283,"Areopagitica","John Milton","Ketika Kata-Kata Membutuhkan Izin","areopagitica","negotiate"],[284,"Common Sense","Thomas Paine","Pamflet yang Mengubah Dunia","common-sense","negotiate"],[285,"The Elements of Style","William Strunk Jr. & E. B. White","Buku Kecil yang Mengubah Cara Dunia Menulis","elements-style","work_write"],[286,"Resolve Conflicts in Your Life","Dale Carnegie","Pertengkaran yang Mengubah Segalanya","resolve-conflicts-your-life","conflict"],[287,"Negotiation","Brian Tracy","Meja Negosiasi Sepanjang Hidup","negotiation","negotiate"],[288,"Speak to Win","Brian Tracy","Ketakutan yang Mengalahkan Kematian","speak-win","speak"],[289,"How to Remember Names and Faces","Dale Carnegie","Momen Memalukan yang Kita Semua Alami","how-remember-names-and-faces","connect"],[290,"Sell!: The Way Your Customers Want to Buy","Dale Carnegie","Hari Ketika Saya Benci Penjual","sell","sales_read"],[291,"The Art of Closing the Sale","Brian Tracy","Detik-Detik yang Memisahkan Pemenang dari yang Lain","art-closing-sale","sales_read"],[292,"Public Speaking to Win","Dale Carnegie","Ketakutan yang Mengalahkan Kematian","public-speaking-win","speak"],[293,"The Power of Charm","Brian Tracy","Rahasia yang Dimiliki Orang-Orang Paling Berpengaruh","power-charm","negotiate"],[294,"How to Have Rewarding Relationships","Dale Carnegie","Rahasia Kepribadian Magnetik","how-have-rewarding-relationships","connect"],[295,"The Sales Advantage","Dale Carnegie Training","Dua Salesman di Satu Kantor","sales-advantage","sales_read"],[296,"Stand and Deliver","Dale Carnegie","Mimpi Buruk yang Dialami 75% Orang","stand-and-deliver","speak"],[297,"The Psychology of Selling","Brian Tracy","Dua Penjual, Dua Nasib Berbeda","psychology-selling","sales_read"],[298,"The 16 Undeniable Laws of Communication","John C. Maxwell","Ketika Kata-Kata Mengubah Takdir","16-undeniable-laws-communication","negotiate"],[299,"Selling You!","Napoleon Hill","Produk Terpenting yang Pernah Anda Jual","selling-you-seni-menjual-diri-anda-sendiri","sales_read"],[300,"Relationships 101","John C. Maxwell","Pertanyaan yang Mengubah Karir","relationships-101","connect"],[301,"How to Sell Your Way Through Life","Napoleon Hill","Kita Semua adalah Salesman","how-sell-your-way-through-life","sales_read"],[302,"Be a People Person","John C. Maxwell","Kejeniusan yang Gagal","be-people-person","connect"],[303,"Perennial Seller","Ryan Holiday","Buku yang Masih Terjual Setelah 2.500 Tahun","perennial-seller","sales_read"],[304,"25 Ways to Win with People","John C. Maxwell","Pertanyaan yang Mengubah Segalanya","25-cara-memenangkan-hati-orang","connect"],[305,"The Big Red Fez","Seth Godin","Monyet, Pisang, dan Topi Merah","big-red-fez","sales_read"],[306,"Everyone Communicates, Few Connect","John C. Maxwell","Perbedaan Antara Didengar dan Diingat","everyone-communicates-few-connect","connect"],[307,"Trust Me, I'm Lying","Ryan Holiday","Hari Saya Menghancurkan Reputasi Seseorang dengan $500","trust-me-i-m-lying","sales_read"],[308,"The Art of Social Media","Guy Kawasaki & Peg Fitzpatrick","Tweet yang Mengubah Segalanya","art-social-media","sales_read"],[309,"Magic Words","Jonah Berger","Satu Kata yang Mengubah Jutaan Dolar","magic-words","negotiate"],[310,"Winning with People","John C. Maxwell","Rahasia yang Mengubah Segalanya","winning-people","connect"],[311,"The Story Factor","Annette Simmons","Pertempuran yang Tidak Pernah Anda Menangkan","story-factor","story"],[312,"The Catalyst","Jonah Berger","Mengapa Mendorong Lebih Keras Tidak Bekerja","catalyst","negotiate"],[313,"Unleashing the Ideavirus","Seth Godin","Iklan TV Seharga $2 Juta yang Tidak Ada yang Tonton","unleashing-ideavirus","sales_read"],[314,"How to Know a Person","David Brooks","Pertanyaan yang Mengubah Percakapan","how-know-person","listen"],[315,"Humor, Seriously","Jennifer Aaker & Naomi Bagdonas","Presentasi yang Mengubah Karir","humor-seriously","speak"],[316,"You're Not Listening","Kate Murphy","Percakapan yang Tidak Terjadi","you-re-not-listening","listen"],[317,"How to Win an Argument","Marcus Tullius Cicero","Ketika Kata-Kata Menyelamatkan Nyawa","how-win-argument","negotiate"],[318,"The Art of Rhetoric","Aristotle","Ketika Kata-Kata Mengubah Sejarah","art-rhetoric","negotiate"],[319,"Poetics","Aristotle","Buku Tertua tentang Storytelling yang Masih Dipakai Hollywood","poetics","story"],[320,"How to Tell a Story","Aristotle","Kebijaksanaan 2.300 Tahun yang Masih Hidup","how-tell-story","story"],[321,"How to Win an Election","Quintus Tullius Cicero","Surat dari 2000 Tahun Lalu yang Mengubah Permainan","how-win-election","negotiate"],[322,"To Sell Is Human","Daniel H. Pink","Anda Seorang Penjual (Dan Anda Tidak Tahu Itu)","sell-human","sales_read"],[323,"Supercommunicators","Charles Duhigg","Dua Percakapan di FBI","supercommunicators","connect"],[324,"The Next Conversation","Jefferson Fisher","Kemenangan yang Menghancurkan Segalanya","next-conversation","connect"],[325,"The First Minute","Chris Fenning","Pitch 60 Detik yang Mengubah Hidup","first-minute","work_write"],[326,"How to Talk to Anyone, Anytime, Anywhere","Larry King","Anak Pemalu dari Brooklyn yang Bicara dengan Dunia","how-talk-anyone-anytime-anywhere","connect"],[327,"The Art of Public Speaking","Dale Carnegie","Tiga Menit yang Mengubah Hidup","art-public-speaking","speak"],[328,"How to Develop Self-Confidence & Influence People by Public Speaking","Dale Carnegie","Malam yang Mengubah Hidup","berbicara-dengan-percaya-diri","negotiate"],[329,"The Quick & Easy Way to Effective Speaking","Dale Carnegie","Rahasia yang Mengubah Segalanya","quick-easy-way-effective-speaking","speak"],[330,"Managing Up","Rosanne Badowski","Hari Pertama dengan Jack Welch","managing","work_write"],[331,"The Science of Storytelling","Will Storr","Ketika Otak Anda Berbohong—Dan Anda Percaya","science-storytelling","story"],[332,"Radical Candor","Kim Scott","\"Um\"—Kata yang Mengubah Segalanya","radical-candor","conflict"],[333,"The Art of Reading Minds","Henrik Fexeus","Kesalahan yang Mengubah Segalanya","art-reading-minds","sales_read"],[334,"Rapport","Emily Alison & Laurence Alison","Percakapan yang Menyelamatkan Nyawa","rapport","connect"],[335,"How to Become a People Magnet","Marc Reklau","Pertanyaan yang Mengubah Segalanya","how-become-people-magnet","connect"],[336,"What Every Body is Saying","Joe Navarro","Ruang Interogasi yang Sunyi","what-every-body-is-saying","sales_read"],[337,"The Art of Communicating","Thich Nhat Hanh","Kesepian di Tengah Keramaian","art-communicating","listen"],[338,"Captivate","Vanessa Van Edwards","Sumpah Keheningan yang Mengubah Segalanya","captivate","speak"],[339,"Nonviolent Communication","Marshall Rosenberg","Satu Kalimat yang Mengubah Segalanya","nonviolent-communication","listen"],[340,"How to Have Confidence and Power in Dealing with People","Les Giblin","Percakapan Lima Menit yang Mengubah Karir","how-have-confidence-and-power-dealing-people","connect"],[341,"The Empathy Effect","Helen Riess","Ketika Dokter Melihat Detak Jantung Pasiennya","empathy-effect","listen"],[342,"Talk Like TED","Carmine Gallo","18 Menit yang Mengubah Hidup","talk-ted","speak"],[343,"Collaborating with the Enemy","Adam Kahane","Pertanyaan yang Tidak Nyaman","collaborating-enemy","conflict"],[344,"How to Read a Person Like a Book","Gerard Nierenberg & Henry Calero","Kebohongan di Ruang Meeting","how-read-person-book","sales_read"],[345,"Just Listen","Mark Goulston","Ketika Kata-Kata Tidak Lagi Cukup","just-listen","listen"],[346,"Enchantment","Guy Kawasaki","Ketika Satu Cangkir Kopi Mengubah Segalanya","enchantment","negotiate"],[347,"7L: The Seven Levels of Communication","Michael J. Maher","Makan Siang yang Mengubah Segalanya","7l-tujuh-level-komunikasi","connect"],[348,"Selling the Dream","Guy Kawasaki","Pengalaman Religius di Ruangan Kecil","selling-dream","sales_read"],[349,"Little Black Book of Connections","Jeffrey Gitomer","Pertanyaan yang Akan Mengubah Karir Anda","little-black-book-connections","connect"],[350,"Zig Ziglar's Secrets of Closing the Sale","Zig Ziglar","Semua Orang adalah Salesperson","rahasia-menutup-penjualan-ala-zig-ziglar","sales_read"],[351,"Bargaining for Advantage","G. Richard Shell","Dua Negosiator, Dua Dunia yang Berbeda","bargaining-advantage","negotiate"],[352,"SPIN Selling","Neil Rackham","Ketika Segalanya yang Anda Tahu Tentang Penjualan Ternyata Salah","spin-selling","sales_read"],[353,"How to Talk to Anyone","Leil Lowndes","Ketika Kata-Kata Menghilang","how-talk-anyone","negotiate"],[354,"How to Make People Like You in 90 Seconds or Less","Nicholas Boothman","Rahasia Fotografer yang Mengubah Segalanya","how-make-people-you-90-seconds-or-less","connect"],[355,"You Can Negotiate Anything","Herb Cohen","Malam yang Memalukan di Restoran","you-can-negotiate-anything","negotiate"],[356,"Getting to Yes","Roger Fisher & William Ury","Tawar-Menawar yang Memecah Hubungan","getting-yes","negotiate"],[357,"The Charisma Myth","Olivia Fox Cabane","Ketika Marilyn Monroe Menghilang di Kerumunan","charisma-myth","speak"],[358,"Never Split The Difference","Chris Voss","Panggilan Telepon yang Mengubah Segalanya","never-split-difference","negotiate"],[359,"The Sales Bible","Jeffrey Gitomer","Pertemuan dengan 10 Penerbit","sales-bible","sales_read"],[360,"Crucial Conversations","Kerry Patterson, Joseph Grenny, Ron McMillan, & Al Switzler","Momen yang Menentukan Segalanya","crucial-conversations","conflict"],[361,"Made to Stick","Chip Heath & Dan Heath","Kisah yang Tidak Akan Pernah Anda Lupakan","made-stick","story"],[362,"Way of The Wolf","Jordan Belfort","Dari Kejatuhan ke Bangkit Kembali","way-wolf","sales_read"],[363,"How to Win Friends and Influence People","Dale Carnegie","Pelajaran dari Penjahat Paling Dicari","how-win-friends-and-influence-people","negotiate"],[364,"Building a StoryBrand","Donald Miller","Website Indah yang Tidak Menjual Apa-Apa","building-storybrand","story"]];
+    const BOOKS = RAW_BOOKS.map(r => ({
+      id: r[0], t: r[1], a: r[2], g: r[3], s: r[4], c: r[5],
+      url: "https://www.f15library.com/books/" + r[4]
+    }));
+    const BOOK_BY_ID = Object.fromEntries(BOOKS.map(b => [b.id, b]));
+    const MASTER_IDS = Object.keys(MASTERCLASS).map(Number);
+
+    // =========================================================================
+    // 4. STATE & LOCALSTORAGE PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEY = "buku_saku_komunikasi_v1";
+    const defaultState = {
+      status: {},     // { [id]: 'unread'|'reading'|'done' }
+      fav: {},        // { [id]: true }
+      notes: {},      // { [id]: { text: '', updated: timestamp } }
+      streak: 0,
+      lastSession: null, // 'YYYY-MM-DD'
+      dailyBookId: null,
+      dailyDate: null
+    };
+
+    function cloneDefaultState() {
+      return JSON.parse(JSON.stringify(defaultState));
+    }
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return cloneDefaultState();
+        const parsed = JSON.parse(raw);
+        return { ...cloneDefaultState(), ...parsed };
+      } catch (e) {
+        return cloneDefaultState();
+      }
+    }
+    let state = loadState();
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function todayISO() {
+      const d = new Date();
+      return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.style.opacity = "1";
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => { el.style.opacity = "0"; }, 2200);
+    }
+
+    // =========================================================================
+    // 5. STATS & HEADER
+    // =========================================================================
+    function getStats() {
+      let done = 0, reading = 0, fav = 0, notes = 0;
+      const byPillar = {};
+      for (const k of Object.keys(PILLARS)) byPillar[k] = { total: 0, done: 0 };
+      for (const b of BOOKS) {
+        byPillar[b.c].total++;
+        const st = state.status[b.id] || "unread";
+        if (st === "done") { done++; byPillar[b.c].done++; }
+        if (st === "reading") reading++;
+        if (state.fav[b.id]) fav++;
+        if (state.notes[b.id] && state.notes[b.id].text.trim()) notes++;
+      }
+      return { done, reading, fav, notes, byPillar };
+    }
+
+    function updateHeaderAndOverview() {
+      const s = getStats();
+      document.getElementById("done-count").textContent = s.done;
+      document.getElementById("reading-count").textContent = s.reading;
+      document.getElementById("fav-count").textContent = s.fav;
+      document.getElementById("notes-count").textContent = s.notes;
+      document.getElementById("streak-count").textContent = state.streak || 0;
+      const pct = Math.round((s.done / BOOKS.length) * 100);
+      document.getElementById("overall-pct").textContent = pct + "%";
+      document.getElementById("overall-bar").style.width = pct + "%";
+
+      const markBtn = document.getElementById("mark-today-btn");
+      if (state.lastSession === todayISO()) {
+        markBtn.textContent = "✓ Sesi Hari Ini Selesai";
+        markBtn.classList.add("opacity-75");
+      } else {
+        markBtn.textContent = "Tandai Sesi Hari Ini";
+        markBtn.classList.remove("opacity-75");
+      }
+
+      // Pillar overview grid
+      const pGrid = document.getElementById("pillar-overview-grid");
+      pGrid.innerHTML = Object.entries(PILLARS).map(([key, p]) => {
+        const st = s.byPillar[key];
+        const pp = Math.round((st.done / st.total) * 100);
+        return `
+          <button data-jump-pillar="${key}" class="text-left rounded-xl bg-[var(--card)] border border-[var(--border)] p-3 hover:border-[var(--primary)] transition cursor-pointer space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-base">${p.icon}</span>
+              <span class="text-xs font-mono text-[var(--muted-foreground)] tabular-nums">${st.done}/${st.total}</span>
+            </div>
+            <div class="text-xs font-bold leading-snug">${p.name}</div>
+            <div class="w-full h-1.5 rounded-full bg-[var(--secondary)] overflow-hidden">
+              <div class="h-full rounded-full" style="width:${pp}%; background:${p.color}"></div>
+            </div>
+          </button>
+        `;
+      }).join("");
+      pGrid.querySelectorAll("[data-jump-pillar]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.getElementById("pillar-filter").value = btn.dataset.jumpPillar;
+          document.getElementById("status-filter").value = "all";
+          switchTab("library");
+          renderLibrary(true);
+        });
+      });
+
+      // Pillar progress list in Notes tab
+      const pList = document.getElementById("pillar-progress-list");
+      pList.innerHTML = Object.entries(PILLARS).map(([key, p]) => {
+        const st = s.byPillar[key];
+        const pp = Math.round((st.done / st.total) * 100);
+        return `
+          <div class="space-y-1">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-medium">${p.icon} ${p.name}</span>
+              <span class="text-[var(--muted-foreground)] tabular-nums">${st.done}/${st.total} buku (${pp}%)</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-[var(--secondary)] overflow-hidden">
+              <div class="h-full rounded-full" style="width:${pp}%; background:${p.color}"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // Mark Daily Session
+    document.getElementById("mark-today-btn").addEventListener("click", () => {
+      const today = todayISO();
+      if (state.lastSession === today) {
+        showToast("Sesi hari ini sudah tercatat! Hebat 🔥");
+        return;
+      }
+      const yesterday = new Date();
+      yesterday.setDate(yesterday.getDate() - 1);
+      const yISO = yesterday.getFullYear() + "-" + String(yesterday.getMonth()+1).padStart(2,"0") + "-" + String(yesterday.getDate()).padStart(2,"0");
+      state.streak = (state.lastSession === yISO) ? (state.streak || 0) + 1 : 1;
+      state.lastSession = today;
+      saveState();
+      updateHeaderAndOverview();
+      showToast("Mantap! Streak baca kamu sekarang " + state.streak + " hari 🔥");
+    });
+
+    // =========================================================================
+    // 6. DAILY BOOK & 1-MINUTE REVIEW CARD
+    // =========================================================================
+    function pickDailyBook(forceNew = false) {
+      const today = todayISO();
+      if (!forceNew && state.dailyDate === today && state.dailyBookId && BOOK_BY_ID[state.dailyBookId]) {
+        return BOOK_BY_ID[state.dailyBookId];
+      }
+      // Prefer unread Masterclass first so user gets richest experience early!
+      let pool = MASTER_IDS.filter(id => (state.status[id] || "unread") !== "done");
+      if (pool.length === 0) pool = BOOKS.filter(b => (state.status[b.id] || "unread") !== "done").map(b => b.id);
+      if (pool.length === 0) pool = BOOKS.map(b => b.id);
+      const chosen = pool[Math.floor(Math.random() * pool.length)];
+      state.dailyBookId = chosen;
+      state.dailyDate = today;
+      saveState();
+      return BOOK_BY_ID[chosen];
+    }
+
+    function renderDailyBook(forceNew = false) {
+      const b = pickDailyBook(forceNew);
+      const p = PILLARS[b.c];
+      const isMaster = !!MASTERCLASS[b.id];
+      document.getElementById("daily-book-card").innerHTML = `
+        <div class="flex flex-wrap items-center gap-1.5 text-xs">
+          <span class="px-2 py-0.5 rounded-full border border-[var(--border)] bg-[var(--background)]">${p.icon} ${p.name}</span>
+          ${isMaster ? `<span class="px-2 py-0.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">Masterclass Mentor</span>` : ""}
+        </div>
+        <h3 class="text-base sm:text-lg font-bold leading-snug">${b.t}</h3>
+        <div class="text-xs text-[var(--muted-foreground)]">${b.a}</div>
+        <p class="text-sm text-[var(--foreground)] mt-1">${b.g}</p>
+        ${isMaster ? `<p class="text-xs text-[var(--muted-foreground)] mt-1">💡 <em>"${MASTERCLASS[b.id].hook}"</em></p>` : ""}
+      `;
+      document.getElementById("daily-f15-link").href = b.url;
+      document.getElementById("daily-open-btn").onclick = () => openBookModal(b.id);
+    }
+    document.getElementById("shuffle-daily-btn").addEventListener("click", () => renderDailyBook(true));
+
+    let reviewIdx = Math.floor(Math.random() * MASTER_IDS.length);
+    function renderReviewCard(advance = false) {
+      const noteBooks = BOOKS.filter(b => state.notes[b.id] && state.notes[b.id].text.trim());
+      const pool = noteBooks.length > 0 && Math.random() < 0.5
+        ? noteBooks.map(b => ({ type: "note", b }))
+        : MASTER_IDS.map(id => ({ type: "master", b: BOOK_BY_ID[id] }));
+      if (advance) reviewIdx++;
+      const item = pool[reviewIdx % pool.length];
+      const el = document.getElementById("review-card-body");
+      if (item.type === "note") {
+        el.innerHTML = `
+          <div class="text-xs text-[var(--muted-foreground)] mb-1">Dari catatanmu sendiri — <strong>${item.b.t}</strong></div>
+          <p class="whitespace-pre-wrap">${escapeHtml(state.notes[item.b.id].text)}</p>
+        `;
+      } else {
+        const m = MASTERCLASS[item.b.id];
+        el.innerHTML = `
+          <div class="text-xs text-[var(--muted-foreground)] mb-1"><strong>${item.b.t}</strong> — ${item.b.a}</div>
+          <p><strong>Ingat 1 kalimat ini:</strong> "${m.hook}"</p>
+          <p class="text-xs text-[var(--muted-foreground)] mt-1"><strong>Tantangan ringan:</strong> ${m.challenge}</p>
+        `;
+      }
+    }
+    document.getElementById("next-review-btn").addEventListener("click", () => renderReviewCard(true));
+
+    // =========================================================================
+    // 7. 15-MINUTE FOCUS TIMER
+    // =========================================================================
+    const TOTAL_SECONDS = 15 * 60;
+    let remaining = TOTAL_SECONDS;
+    let timerInterval = null;
+
+    function updateTimerUI() {
+      const m = Math.floor(remaining / 60);
+      const s = remaining % 60;
+      document.getElementById("timer-display").textContent = String(m).padStart(2,"0") + ":" + String(s).padStart(2,"0");
+      const pct = Math.round(((TOTAL_SECONDS - remaining) / TOTAL_SECONDS) * 100);
+      document.getElementById("timer-bar").style.width = pct + "%";
+    }
+
+    function playChime() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+        osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.2);
+        gain.gain.setValueAtTime(0.12, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.9);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.9);
+      } catch (e) {}
+    }
+
+    document.getElementById("timer-start").addEventListener("click", (e) => {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        e.target.textContent = "Lanjutkan";
+        return;
+      }
+      e.target.textContent = "Jeda";
+      timerInterval = setInterval(() => {
+        if (remaining > 0) {
+          remaining--;
+          updateTimerUI();
+        } else {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          e.target.textContent = "Mulai 15 Menit";
+          playChime();
+          document.getElementById("timer-hint").textContent = "🎉 15 menit selesai! Sekarang tulis 1–3 poin emas di Catatan Pribadi biar nggak lupa.";
+          showToast("🎉 Sesi 15 menit selesai! Saatnya mencatat poin emas.");
+        }
+      }, 1000);
+    });
+
+    document.getElementById("timer-reset").addEventListener("click", () => {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      remaining = TOTAL_SECONDS;
+      updateTimerUI();
+      document.getElementById("timer-start").textContent = "Mulai 15 Menit";
+      document.getElementById("timer-hint").textContent = "Ritme ideal: 10 menit baca + 3 menit catat poin emas + 2 menit bayangkan 1 contoh nyata.";
+    });
+
+    // =========================================================================
+    // 8. TAB NAVIGATION
+    // =========================================================================
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.setAttribute("aria-selected", btn.dataset.tab === tabName ? "true" : "false");
+      });
+      ["today", "library", "flashcard", "notes"].forEach(name => {
+        document.getElementById("tab-" + name).classList.toggle("hidden", name !== tabName);
+      });
+      if (tabName === "library") renderLibrary(false);
+      if (tabName === "flashcard") renderFlashcard();
+      if (tabName === "notes") { updateHeaderAndOverview(); renderSavedNotes(); }
+    }
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    // =========================================================================
+    // 9. LIBRARY (364 BOOKS) WITH SEARCH, FILTER & LAZY PAGINATION
+    // =========================================================================
+    const pillarSelect = document.getElementById("pillar-filter");
+    for (const [k, p] of Object.entries(PILLARS)) {
+      const opt = document.createElement("option");
+      opt.value = k;
+      opt.textContent = `${p.icon} ${p.name}`;
+      pillarSelect.appendChild(opt);
+    }
+
+    let visibleLimit = 36;
+    function getFilteredBooks() {
+      const q = document.getElementById("search-input").value.trim().toLowerCase();
+      const pf = document.getElementById("pillar-filter").value;
+      const sf = document.getElementById("status-filter").value;
+      return BOOKS.filter(b => {
+        if (pf !== "all" && b.c !== pf) return false;
+        const st = state.status[b.id] || "unread";
+        const noteText = (state.notes[b.id]?.text || "").toLowerCase();
+        if (sf === "masterclass" && !MASTERCLASS[b.id]) return false;
+        if (sf === "unread" && st !== "unread") return false;
+        if (sf === "reading" && st !== "reading") return false;
+        if (sf === "done" && st !== "done") return false;
+        if (sf === "fav" && !state.fav[b.id]) return false;
+        if (sf === "hasnote" && !noteText.trim()) return false;
+        if (q) {
+          const hay = (b.t + " " + b.a + " " + b.g + " " + noteText).toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderLibrary(resetLimit = false) {
+      if (resetLimit) visibleLimit = 36;
+      const list = getFilteredBooks();
+      document.getElementById("result-count").textContent = list.length;
+      const slice = list.slice(0, visibleLimit);
+      const grid = document.getElementById("book-grid");
+      if (slice.length === 0) {
+        grid.innerHTML = `<div class="col-span-full rounded-xl bg-[var(--card)] border border-[var(--border)] p-6 text-center text-xs text-[var(--muted-foreground)]">Tidak ada buku yang cocok dengan pencarianmu.</div>`;
+      } else {
+        grid.innerHTML = slice.map(b => {
+          const p = PILLARS[b.c];
+          const st = state.status[b.id] || "unread";
+          const isMaster = !!MASTERCLASS[b.id];
+          const hasNote = !!(state.notes[b.id]?.text?.trim());
+          const stBadge = st === "done"
+            ? `<span class="text-xs text-[var(--success)] font-semibold">✅ Selesai</span>`
+            : st === "reading"
+              ? `<span class="text-xs text-[var(--warning)] font-semibold">📖 Sedang</span>`
+              : "";
+          return `
+            <button data-open-book="${b.id}" class="text-left rounded-xl bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] p-3.5 flex flex-col justify-between gap-2 transition cursor-pointer">
+              <div class="space-y-1.5 w-full">
+                <div class="flex items-center justify-between gap-1.5 text-xs">
+                  <span class="truncate text-[var(--muted-foreground)]">${p.icon} ${p.name}</span>
+                  <div class="flex items-center gap-1 shrink-0">
+                    ${state.fav[b.id] ? `<span>⭐</span>` : ""}
+                    ${isMaster ? `<span class="px-1.5 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold" style="font-size:11px">Inti</span>` : ""}
+                  </div>
+                </div>
+                <div class="text-sm font-bold leading-snug line-clamp-2">${escapeHtml(b.t)}</div>
+                <div class="text-xs text-[var(--muted-foreground)] truncate">${escapeHtml(b.a)}</div>
+                <div class="text-xs text-[var(--foreground)] line-clamp-2 pt-0.5">${escapeHtml(b.g)}</div>
+              </div>
+              <div class="flex items-center justify-between gap-2 pt-2 border-t border-[var(--card-border)] w-full text-xs">
+                <span class="text-[var(--link)] font-medium">Buka ringkasan</span>
+                <div class="flex items-center gap-2">
+                  ${hasNote ? `<span title="Punya catatan pribadi">📝</span>` : ""}
+                  ${stBadge}
+                </div>
+              </div>
+            </button>
+          `;
+        }).join("");
+        grid.querySelectorAll("[data-open-book]").forEach(btn => {
+          btn.addEventListener("click", () => openBookModal(Number(btn.dataset.openBook)));
+        });
+      }
+      document.getElementById("load-more-wrap").classList.toggle("hidden", list.length <= visibleLimit);
+    }
+
+    document.getElementById("load-more-btn").addEventListener("click", () => {
+      visibleLimit += 36;
+      renderLibrary(false);
+    });
+    document.getElementById("search-input").addEventListener("input", () => renderLibrary(true));
+    document.getElementById("pillar-filter").addEventListener("change", () => renderLibrary(true));
+    document.getElementById("status-filter").addEventListener("change", () => renderLibrary(true));
+    document.getElementById("reset-filters-btn").addEventListener("click", () => {
+      document.getElementById("search-input").value = "";
+      document.getElementById("pillar-filter").value = "all";
+      document.getElementById("status-filter").value = "all";
+      renderLibrary(true);
+    });
+
+    // =========================================================================
+    // 10. BOOK READER MODAL (Mentor Guide + Personal Notes)
+    // =========================================================================
+    let activeBookId = null;
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[s]));
+    }
+
+    function openBookModal(id) {
+      const b = BOOK_BY_ID[id];
+      if (!b) return;
+      activeBookId = id;
+      const p = PILLARS[b.c];
+      const m = MASTERCLASS[b.id];
+
+      document.getElementById("modal-pillar-badge").textContent = `${p.icon} ${p.name}`;
+      document.getElementById("modal-master-badge").classList.toggle("hidden", !m);
+      document.getElementById("modal-title").textContent = b.t;
+      document.getElementById("modal-author").textContent = `Oleh ${b.a} • Buku #${b.id} dari 364`;
+      document.getElementById("modal-tagline").textContent = `"${b.g}"`;
+      document.getElementById("modal-f15-link").href = b.url;
+
+      updateModalStatusButtons();
+      document.getElementById("modal-fav-btn").textContent = state.fav[id] ? "⭐ Favorit" : "☆ Simpan";
+      document.getElementById("modal-note-input").value = state.notes[id]?.text || "";
+      document.getElementById("note-saved-msg").style.opacity = "0";
+
+      const content = document.getElementById("modal-mentor-content");
+      if (m) {
+        content.innerHTML = `
+          <div class="rounded-xl bg-[var(--background)] border border-[var(--border)] p-3.5 space-y-1.5">
+            <div class="text-xs font-bold text-[var(--link)]">🧒 Analogi Sederhana (Bahasa Anak 10 Tahun)</div>
+            <p class="text-sm leading-relaxed">${m.analogy}</p>
+          </div>
+          <div class="rounded-xl bg-[var(--background)] border border-[var(--border)] p-3.5 space-y-2">
+            <div class="text-xs font-bold">🔑 3 Poin Emas Anti-Lupa</div>
+            <ol class="list-decimal list-inside space-y-1.5 text-sm leading-relaxed">
+              ${m.points.map(pt => `<li>${pt}</li>`).join("")}
+            </ol>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div class="rounded-xl bg-[var(--background)] border border-[var(--border)] p-3 space-y-1">
+              <div class="text-xs font-bold text-[var(--error)]">❌ Contoh Kurang Tepat</div>
+              <p class="text-xs leading-relaxed">"${m.wrong}"</p>
+            </div>
+            <div class="rounded-xl bg-[var(--background)] border border-[var(--border)] p-3 space-y-1">
+              <div class="text-xs font-bold text-[var(--success)]">✅ Contoh Lebih Baik</div>
+              <p class="text-xs leading-relaxed">"${m.right}"</p>
+            </div>
+          </div>
+          <div class="rounded-xl bg-[var(--background)] border border-[var(--border)] p-3.5 space-y-1">
+            <div class="text-xs font-bold text-[var(--warning)]">🎯 Tantangan 15 Menit Hari Ini</div>
+            <p class="text-xs sm:text-sm leading-relaxed">${m.challenge}</p>
+          </div>
+          <div class="text-xs italic text-[var(--muted-foreground)] px-1">
+            💡 <strong>Kalimat Pengingat:</strong> "${m.hook}"
+          </div>
+        `;
+      } else {
+        content.innerHTML = `
+          <div class="rounded-xl bg-[var(--background)] border border-[var(--border)] p-3.5 space-y-1.5">
+            <div class="text-xs font-bold text-[var(--link)]">🧭 Panduan Cepat Mentor (${p.icon} ${p.name})</div>
+            <p class="text-sm leading-relaxed">
+              Buku <strong>${escapeHtml(b.t)}</strong> karya <strong>${escapeHtml(b.a)}</strong> membahas topik: <em>"${escapeHtml(b.g)}"</em>.
+              Dalam peta komunikasi, buku ini termasuk pilar <strong>${p.name}</strong> — yaitu <em>${p.simple.toLowerCase()}</em>
+            </p>
+          </div>
+          <div class="rounded-xl bg-[var(--background)] border border-[var(--border)] p-3.5 space-y-1.5">
+            <div class="text-xs font-bold">🧒 Analogi Pilar untuk Pemula</div>
+            <p class="text-xs sm:text-sm leading-relaxed">${p.analogy}</p>
+            <p class="text-xs leading-relaxed pt-1"><strong>Aturan Emas Pilar Ini:</strong> ${p.rule}</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div class="rounded-xl bg-[var(--background)] border border-[var(--border)] p-3 space-y-1">
+              <div class="text-xs font-bold text-[var(--error)]">❌ Contoh Kurang Tepat</div>
+              <p class="text-xs leading-relaxed">"${p.exampleWrong}"</p>
+            </div>
+            <div class="rounded-xl bg-[var(--background)] border border-[var(--border)] p-3 space-y-1">
+              <div class="text-xs font-bold text-[var(--success)]">✅ Contoh Lebih Baik</div>
+              <p class="text-xs leading-relaxed">"${p.exampleRight}"</p>
+            </div>
+          </div>
+          <div class="rounded-xl bg-[var(--background)] border border-[var(--border)] p-3 text-xs text-[var(--muted-foreground)] leading-relaxed">
+            💡 Klik tombol <strong>"Baca Ringkasan Asli di F15 Library ↗"</strong> di bawah untuk membaca ringkasan 15 menitnya. Selesai membaca, langsung tulis 1–3 poin penting di kotak <strong>Catatan Anti-Lupa</strong> supaya tidak pernah lupa lagi!
+            <br/><span class="text-[var(--foreground)] mt-1 inline-block"><strong>Pertanyaan pemandu:</strong> ${p.prompt}</span>
+          </div>
+        `;
+      }
+
+      const shell = document.getElementById("app-shell");
+      const modal = document.getElementById("book-modal");
+      window._lastScrollY = window.scrollY || 0;
+      shell.style.display = "none";
+      modal.style.display = "block";
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
+
+    function closeBookModal() {
+      const shell = document.getElementById("app-shell");
+      const modal = document.getElementById("book-modal");
+      modal.style.display = "none";
+      shell.style.display = "block";
+      activeBookId = null;
+      updateHeaderAndOverview();
+      if (!document.getElementById("tab-library").classList.contains("hidden")) renderLibrary(false);
+      if (!document.getElementById("tab-notes").classList.contains("hidden")) renderSavedNotes();
+      window.scrollTo({ top: window._lastScrollY || 0, behavior: "auto" });
+    }
+
+    function updateModalStatusButtons() {
+      const current = state.status[activeBookId] || "unread";
+      document.querySelectorAll(".status-opt").forEach(btn => {
+        const active = btn.dataset.setStatus === current;
+        btn.style.background = active ? "var(--primary)" : "var(--background)";
+        btn.style.color = active ? "var(--primary-foreground)" : "var(--foreground)";
+        btn.style.borderColor = active ? "var(--primary)" : "var(--border)";
+      });
+    }
+
+    document.querySelectorAll(".status-opt").forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (!activeBookId) return;
+        state.status[activeBookId] = btn.dataset.setStatus;
+        saveState();
+        updateModalStatusButtons();
+        updateHeaderAndOverview();
+        showToast(btn.dataset.setStatus === "done" ? "✅ Ditandai selesai!" : "Status diperbarui");
+      });
+    });
+
+    document.getElementById("modal-fav-btn").addEventListener("click", () => {
+      if (!activeBookId) return;
+      state.fav[activeBookId] = !state.fav[activeBookId];
+      if (!state.fav[activeBookId]) delete state.fav[activeBookId];
+      saveState();
+      document.getElementById("modal-fav-btn").textContent = state.fav[activeBookId] ? "⭐ Favorit" : "☆ Simpan";
+      updateHeaderAndOverview();
+    });
+
+    document.getElementById("modal-note-input").addEventListener("input", (e) => {
+      if (!activeBookId) return;
+      const val = e.target.value;
+      if (val.trim()) {
+        state.notes[activeBookId] = { text: val, updated: Date.now() };
+      } else {
+        delete state.notes[activeBookId];
+      }
+      saveState();
+      const msg = document.getElementById("note-saved-msg");
+      msg.style.opacity = "1";
+      clearTimeout(window._saveT);
+      window._saveT = setTimeout(() => { msg.style.opacity = "0"; }, 1200);
+    });
+
+    document.getElementById("modal-done-next-btn").addEventListener("click", () => {
+      if (!activeBookId) return;
+      state.status[activeBookId] = "done";
+      saveState();
+      closeBookModal();
+      showToast("Mantap! Buku ditandai selesai dibaca ✅");
+    });
+
+    document.getElementById("modal-close-btn").addEventListener("click", closeBookModal);
+    document.getElementById("book-modal").addEventListener("click", (e) => {
+      if (e.target.id === "book-modal") closeBookModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && activeBookId) closeBookModal();
+    });
+
+    // =========================================================================
+    // 11. FLASHCARD ANTI-LUPA
+    // =========================================================================
+    let fcIndex = 0;
+    function getFlashcardDeck() {
+      const mode = document.getElementById("fc-mode").value;
+      if (mode === "notes") {
+        return BOOKS
+          .filter(b => state.notes[b.id] && state.notes[b.id].text.trim())
+          .map(b => ({
+            pillar: PILLARS[b.c],
+            label: "CATATAN PRIBADIMU",
+            front: `Apa poin penting yang kamu catat dari buku "${b.t}" (${b.a})?`,
+            back: `<p class="whitespace-pre-wrap">${escapeHtml(state.notes[b.id].text)}</p>`,
+            source: b.t
+          }));
+      }
+      return MASTER_IDS.map(id => {
+        const b = BOOK_BY_ID[id];
+        const m = MASTERCLASS[id];
+        return {
+          pillar: PILLARS[b.c],
+          label: `BUKU: ${b.t.toUpperCase()}`,
+          front: `Menurut buku "${b.t}", apa inti paling mudah diingat untuk: "${b.g}"?`,
+          back: `
+            <p><strong>Analogi:</strong> ${m.analogy}</p>
+            <p><strong>✅ Contoh baik:</strong> "${m.right}"</p>
+            <p><em>"${m.hook}"</em></p>
+          `,
+          source: `${b.t} — ${b.a}`
+        };
+      });
+    }
+
+    function renderFlashcard() {
+      const deck = getFlashcardDeck();
+      const stage = document.getElementById("fc-stage");
+      const empty = document.getElementById("fc-empty");
+      if (deck.length === 0) {
+        stage.classList.add("hidden");
+        empty.classList.remove("hidden");
+        return;
+      }
+      stage.classList.remove("hidden");
+      empty.classList.add("hidden");
+      fcIndex = ((fcIndex % deck.length) + deck.length) % deck.length;
+      const card = deck[fcIndex];
+      document.getElementById("flashcard").classList.remove("flipped");
+      document.getElementById("fc-index").textContent = fcIndex + 1;
+      document.getElementById("fc-total").textContent = deck.length;
+      document.getElementById("fc-pillar-badge").textContent = `${card.pillar.icon} ${card.pillar.name}`;
+      document.getElementById("fc-front-label").textContent = card.label;
+      document.getElementById("fc-front-text").textContent = card.front;
+      document.getElementById("fc-back-text").innerHTML = card.back;
+      document.getElementById("fc-back-source").textContent = "Sumber: " + card.source;
+    }
+
+    document.getElementById("flashcard").addEventListener("click", () => {
+      document.getElementById("flashcard").classList.toggle("flipped");
+    });
+    document.getElementById("fc-flip-btn").addEventListener("click", () => {
+      document.getElementById("flashcard").classList.toggle("flipped");
+    });
+    document.getElementById("fc-prev").addEventListener("click", () => { fcIndex--; renderFlashcard(); });
+    document.getElementById("fc-next").addEventListener("click", () => { fcIndex++; renderFlashcard(); });
+    document.getElementById("fc-mode").addEventListener("change", () => { fcIndex = 0; renderFlashcard(); });
+
+    // =========================================================================
+    // 12. SAVED NOTES & EXPORT / IMPORT BACKUP
+    // =========================================================================
+    function renderSavedNotes() {
+      const container = document.getElementById("saved-notes-list");
+      const list = BOOKS
+        .filter(b => state.notes[b.id] && state.notes[b.id].text.trim())
+        .sort((a, b) => (state.notes[b.id].updated || 0) - (state.notes[a.id].updated || 0));
+
+      if (list.length === 0) {
+        container.innerHTML = `<div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-6 text-center text-xs text-[var(--muted-foreground)]">Belum ada catatan pribadi. Mulai dari 1 buku di tab <strong>Hari Ini</strong>, lalu tulis 1–3 kalimat intinya!</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(b => {
+        const p = PILLARS[b.c];
+        return `
+          <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-3.5 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="text-xs font-semibold text-[var(--muted-foreground)]">${p.icon} ${p.name}</div>
+              <button data-edit-note="${b.id}" class="text-xs text-[var(--link)] underline cursor-pointer">Buka / Edit</button>
+            </div>
+            <div class="text-sm font-bold">${escapeHtml(b.t)} <span class="text-xs font-normal text-[var(--muted-foreground)]">— ${escapeHtml(b.a)}</span></div>
+            <p class="text-xs sm:text-sm leading-relaxed whitespace-pre-wrap">${escapeHtml(state.notes[b.id].text)}</p>
+          </div>
+        `;
+      }).join("");
+      container.querySelectorAll("[data-edit-note]").forEach(btn => {
+        btn.addEventListener("click", () => openBookModal(Number(btn.dataset.editNote)));
+      });
+    }
+
+    function downloadFile(filename, content, type) {
+      const blob = new Blob([content], { type });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    document.getElementById("export-json-btn").addEventListener("click", () => {
+      downloadFile("backup-buku-saku-komunikasi.json", JSON.stringify(state, null, 2), "application/json");
+      showToast("Backup JSON berhasil diunduh!");
+    });
+
+    document.getElementById("export-md-btn").addEventListener("click", () => {
+      const list = BOOKS.filter(b => state.notes[b.id] && state.notes[b.id].text.trim());
+      let md = "# Catatan Pribadi — Buku Saku Komunikasi (F15 Library)\n\n";
+      md += `Total buku selesai: ${getStats().done}/364 • Streak: ${state.streak || 0} hari\n\n`;
+      if (list.length === 0) {
+        md += "_Belum ada catatan pribadi yang ditulis._\n";
+      } else {
+        for (const b of list) {
+          md += `## ${b.t} — ${b.a}\n`;
+          md += `- Pilar: ${PILLARS[b.c].name}\n`;
+          md += `- Link: ${b.url}\n\n`;
+          md += state.notes[b.id].text.trim() + "\n\n---\n\n";
+        }
+      }
+      downloadFile("catatan-komunikasi-saya.md", md, "text/markdown");
+      showToast("Catatan Markdown berhasil diunduh!");
+    });
+
+    document.getElementById("import-json-input").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const imported = JSON.parse(reader.result);
+          state = { ...cloneDefaultState(), ...imported };
+          saveState();
+          updateHeaderAndOverview();
+          renderSavedNotes();
+          renderDailyBook(false);
+          showToast("Backup berhasil dipulihkan! ✅");
+        } catch (err) {
+          showToast("File backup tidak valid.");
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    // =========================================================================
+    // INIT
+    // =========================================================================
+    try {
+      const hostBg = getComputedStyle(document.documentElement).getPropertyValue("--background").trim();
+      if (!hostBg) {
+        document.body.classList.add("standalone-theme");
+      }
+    } catch (e) {
+      document.body.classList.add("standalone-theme");
+    }
+    updateHeaderAndOverview();
+    renderDailyBook(false);
+    renderReviewCard(false);
+    updateTimerUI();
+  </script>
+</body>
+</html>
